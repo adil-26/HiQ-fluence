@@ -67,9 +67,9 @@ const CREATOR_CAMPAIGNS: Record<
 const TABS: Array<{ id: StudioTab; label: string; badge: string }> = [
   { id: "protoarc", label: "ProtoArc Creators", badge: "50" },
   { id: "ceptics", label: "Ceptics Travel", badge: "70" },
-  { id: "tech-brands", label: "Tech & Desk Brand Leads", badge: "37" },
-  { id: "travel-brands", label: "Travel Brand Leads", badge: "7" },
-  { id: "sponsor-audits", label: "1-Yr Sponsor Audits", badge: "5 + 22" },
+  { id: "tech-brands", label: "Tech & Desk Brand Leads", badge: "48" },
+  { id: "travel-brands", label: "Travel Brand Leads", badge: "18" },
+  { id: "sponsor-audits", label: "1-Yr Sponsor Audits", badge: "5 + 32" },
 ];
 
 function formatSubs(value: number): string {
@@ -1096,7 +1096,7 @@ export function PitchStudioClient() {
             <div>
               <p className="eyebrow text-slate">Dec 2025 – Dec 2026 Sponsor Audit</p>
               <h2 className="display mt-2 text-2xl">
-                5 Tech Channels &amp; 22 ProtoArc Creators
+                5 Tech Channels &amp; 32 ProtoArc Creators
               </h2>
             </div>
             <div className="flex flex-wrap items-center gap-2">
@@ -1109,9 +1109,9 @@ export function PitchStudioClient() {
               />
               {(
                 [
-                  { id: "all", label: "All (27)" },
+                  { id: "all", label: "All (37)" },
                   { id: "tech5", label: "5 Tech Channels" },
-                  { id: "protoarc", label: "22 ProtoArc Creators" },
+                  { id: "protoarc", label: "32 ProtoArc Creators" },
                 ] as const
               ).map((g) => (
                 <button

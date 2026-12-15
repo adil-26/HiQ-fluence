@@ -34,227 +34,307 @@ export type BrandLead = {
 export const tech5AuditData: TechChannelAudit[] = [
   {
     "id": 1,
-    "channel": "ScatterVolt (Marc Aranibar)",
+    "channel": "ScatterVolt",
     "youtubeUrl": "https://www.youtube.com/@ScatterVolt",
     "contact": "contact@scattervolt.com",
-    "scale": "~310K subs | 20K–123K+ views",
-    "sponsors": "• Prebuilt PCs I'd Actually Buy (Oct 31, 2026 — 123K): Anker Nano Smart Charger, Jawa.gg\n• Best GPUs Black Friday (Nov 3, 2026 — 247K): Boot.dev (Code: SCATTERVOLT)\n• Best $2000 Gaming PC (Nov 14, 2026 — 96K): WOLFBOX (Code: WBBESTGEAR)\n• Best $1200 / $3000 PCs (Oct–Dec 2026): WinProKeys (Code: PCBUILDSGG), Phanteks EX6 Ultra\n• Sim Racing / AI LLM Builds (Jul–Aug 2026): NZXT H2, Samsung 9100 Pro SSD\n• Dec 2026 & 2026 Recurring: Newegg, Corsair, Holafly, Intel, HP Omen (Code: FEAST100), Seagate",
-    "sources": "RSS Dec 2026 + solo.to/scattervolt + SponsorRadar"
+    "scale": "~310K subs | 63 videos (12 mo)",
+    "sponsors": "API 12-Mo Top Detections: boot.dev (3x), hp.com (1x), obsbot.com (1x), ‪@Norton Security (1x)\nVerified Codes/Partners: Anker, Boot.dev (SCATTERVOLT), WOLFBOX (WBBESTGEAR), Corsair, Holafly, NZXT, WinProKeys (PCBUILDSGG), Jawa.gg, Newegg, Samsung, Intel, Phanteks, HP Omen",
+    "sources": "YouTube Data API v3 (12 mo) + SponsorRadar + RSS"
   },
   {
     "id": 2,
-    "channel": "Toasty Bros (Matt & Jackson)",
+    "channel": "Toasty Bros",
     "youtubeUrl": "https://www.youtube.com/@ToastyBros",
     "contact": "thetoastyexperience@gmail.com",
-    "scale": "~580K subs | 25K–90K+ views",
-    "sponsors": "• There's No Excuse NOT to Use Linux Anymore (Dec 14, 2026): PrettyLitter (Code: EOY25), CachyOS\n• STOP Gaming at 1080p... KTC H27E6S (Dec 12, 2026): KTC Monitor (Codes: E6STOASTY / TOASTYBROS)\n• Black Friday / Late 2026 PC Deals: GVGMall (Code: TB20), Zip\n• 2025–2026 Recurring Partners: Micro Center, Newegg, Microsoft, AliExpress, Wondershare Recoverit\n• Own Storefront: PCBros (pcbros.tech, Code: ToastyBros)",
-    "sources": "RSS Dec 2026 + toastybros.tech + SponsorRadar / Babbl"
+    "scale": "~580K subs | 600 videos (12 mo)",
+    "sponsors": "API 12-Mo Top Detections: obsbot.com (3x), Opera GX (3x), operagx.gg (3x), jawa.link (2x), Mint Mobile (2x), SURI (2x), 7tiv.net (1x), aluratek.com (1x), amarancreators.com (1x), antec.com (1x), blueapron.com (1x), cyberghostvpn.com (1x)\nVerified Codes/Partners: KTC (E6STOASTY/TOASTYBROS), PrettyLitter, GVGMall (TB20), Micro Center, Opera GX (3x), Mint Mobile (2x), Saily, Secretlab, Jawa, OBSBOT",
+    "sources": "YouTube Data API v3 (12 mo) + SponsorRadar + RSS"
   },
   {
     "id": 3,
     "channel": "Fluxphy",
     "youtubeUrl": "https://www.youtube.com/@fluxphy",
     "contact": "fluxphybusiness@gmail.com ; fluxphy@influencersgenius.com",
-    "scale": "Gaming Setups & Budget PC Builds",
-    "sponsors": "• Setup Videos (Late 2026): INIU Pocket Rocket P50 Mini Power Bank\n• AR Glasses Integration (Jul 2026): INMO Air 3 Standalone 1080P AR Glasses (Code: FLUXPHYNE15)\n• 2025–2026 Gear & Store Partners: OBSBOT cameras, Ulanzi D200h Deck Dock, Jawa.gg, Newegg\n• Own Storefront: Fluxphy Fourthwall Shop (Code: BFCM26)",
-    "sources": "RSS Dec 2026 + solo.to/fluxphy + YouTube descriptions"
+    "scale": "Gaming Setups | 158 videos (12 mo)",
+    "sponsors": "API 12-Mo Top Detections: obsbot.com (4x), amz.do (1x), keysfan.com (1x), STRONG (1x), temu (1x), TP-Link (1x), upf.ai (1x)\nVerified Codes/Partners: INIU (Pocket Rocket P50), INMO Air 3 (FLUXPHYNE15), OBSBOT, Ulanzi, Jawa.gg, Newegg",
+    "sources": "YouTube Data API v3 (12 mo) + SponsorRadar + RSS"
   },
   {
     "id": 4,
-    "channel": "TechSource (Edgar Oganesyan)",
+    "channel": "TechSource",
     "youtubeUrl": "https://www.youtube.com/@TechSource",
     "contact": "edgar.techsource@gmail.com ; techsource@theblendedgroup.com",
-    "scale": "~4.2M subs | Setup & PC Builds",
-    "sponsors": "• Building the Most Insane Gaming PC (Dec 10, 2026): Phanteks EX6, VIP-URCDkey (TS11/TS30)\n• Secretlab Speaker Stands & Boom Arm (Dec 9, 2026): Secretlab\n• We are Moving Again - Part 3 (Dec 5, 2026): Mammouth.ai\n• FOF38 / Setup Cleanups (Dec 4, 2026): VIP-URCDkey / WPS Office (TS25 / TS10), Fanttik\n• 2025–2026 Hardware Partners: ASUS ROG, Lian Li, Lexar, Corsair, AORUS, Gamdias",
-    "sources": "RSS Dec 2026 + The Blended Group + ViralMango"
+    "scale": "~4.2M subs | 127 videos (12 mo)",
+    "sponsors": "API 12-Mo Top Detections: ROG (7x), expressvpn.com (3x), vip-urcdkey.com (3x), AMD (1x), boot.dev (1x), epomaker.com (1x), fosiaudioshop.com (1x), Insta360 (1x), OMEN (1x), Origin PC (1x), rebrand.ly (1x), temu.to (1x)\nVerified Codes/Partners: VIP-URCDkey (TS11/TS30), ROG / ASUS (7x), ExpressVPN (3x), Boot.dev, Phanteks, Secretlab, Mammouth.ai, Fanttik, AMD",
+    "sources": "YouTube Data API v3 (12 mo) + SponsorRadar + RSS"
   },
   {
     "id": 5,
-    "channel": "Linus Tech Tips (LMG)",
+    "channel": "Linus Tech Tips",
     "youtubeUrl": "https://www.youtube.com/@LinusTechTips",
     "contact": "https://lmg.gg/partners (LMG Partnerships)",
-    "scale": "~16M+ subs | 600K–700K+ avg views",
-    "sponsors": "• Dec 2026 Uploads: HexOS, Boot.dev (Code: LTT), MSI (Prestige N16 Flip AI+ & 14 Flip AI+), DJI Enterprise (Dock 4)\n• Late 2026 Hardware & SaaS: UGREEN (NAS DXP4800 GT), XGIMI Projectors, Meter\n• 2025–2026 Core Recurring LMG Sponsors: dbrand, Private Internet Access (PIA), Bitdefender, Tello, Secretlab, Dell",
-    "sources": "RSS Dec 2026 + lmg.gg/partners + SponsorRadar / Babbl"
+    "scale": "~16M+ subs | 384 videos (12 mo)",
+    "sponsors": "API 12-Mo Top Detections: vessi.com (22x), squarespace.com (20x), UGREEN (19x), boot.dev (13x), joindeleteme.com (13x), Meter (13x), MSI (10x), Tello (7x), saily.com (6x), msi.gm (5x), ASUS (4x), cape.co (4x)\nVerified Codes/Partners: Vessi (22x), Squarespace (20x), UGREEN (19x), DeleteMe (13x), Meter (13x), MSI (15x), Boot.dev (11x), Tello (7x), Saily (5x), Deltahub (4x), Factor (3x), Wispr Flow (3x), dbrand, PIA, Bitdefender",
+    "sources": "YouTube Data API v3 (12 mo) + SponsorRadar + RSS"
   }
 ];
 
 export const protoarcSponsorAuditData: ProtoArcSponsorAudit[] = [
   {
     "id": 1,
-    "creator": "Josh Fenn",
-    "contact": "jshfenn@gmail.com",
-    "viewRange": "25K–56K views",
-    "sponsors": "INIU Rugged Power Bank (Dec 10, 2026), RayNeo GT Max (Nov 27, 2026), Sterling Pacific (Nov 20, 2026), Anker Smart Display Charger/Hub (Oct 30, 2026), Levoit Smart Humidifier (Code: JFENN), TP-Link (15TPLINK), Mchose, Bellroy",
-    "source": "YouTube RSS Dec 2026 + SponsorRadar"
+    "creator": "Roger Seng",
+    "contact": "roger@rogerseng.me",
+    "viewRange": "35K–85K",
+    "sponsors": "Insta360 (29x, 2026-12-03), Antigravity_Global (4x, 2026-11-25), digierastorage (4x, 2026-11-24), MagBak (4x, 2026-12-04), OBSBOT (4x, 2026-12-08), PGYTECH (4x, 2026-12-10), SmallRigGlobal (4x, 2026-12-15), Antigravity (3x, 2026-11-26), SmallRig (3x, 2026-12-15), Adobe (2x, 2026-09-17)",
+    "source": "YouTube Data API v3 (12 mo)"
   },
   {
     "id": 2,
-    "creator": "Andrew Clare",
-    "contact": "andrewclaretech@gmail.com",
-    "viewRange": "20K–60K views",
-    "sponsors": "ESR, Hinomi (Ergonomic Chairs), Moft (+12 desk & WFH brands)",
-    "source": "Verified 2026 Sponsor Audit"
+    "creator": "Max Tech",
+    "contact": "https://www.youtube.com/@MaxTechOfficial/about",
+    "viewRange": "35K–95K",
+    "sponsors": "Antigravity_Global (4x, 2026-05-16), getmerlin.in (4x, 2026-10-03), ASUS (2x, 2026-10-18), Dreame_us (2x, 2026-04-30), Memoket (2x, 2026-08-18), nuphy.com (2x, 2026-08-25), sonyelectronics (2x, 2026-02-12), SoundcoreAudio (2x, 2026-05-24), vessi.com (2x, 2026-03-30), wisprflow.ai (2x, 2026-11-21)",
+    "source": "YouTube Data API v3 (12 mo)"
   },
   {
     "id": 3,
-    "creator": "BigE",
-    "contact": "https://www.bige.co",
-    "viewRange": "15K–45K views",
-    "sponsors": "Anthros (Ergonomic Chair, Sep 2026)",
-    "source": "YouTube Sep 2026"
+    "creator": "Toasty Bros",
+    "contact": "thetoastyexperience@gmail.com",
+    "viewRange": "25K–90K",
+    "sponsors": "obsbot.com (3x, 2026-09-29), Opera GX (3x, 2026-09-18), operagx.gg (3x, 2026-09-18), jawa.link (2x, 2025-12-29), Mint Mobile (2x, 2026-05-12), SURI (2x, 2026-03-04), 7tiv.net (1x, 2026-09-16), aluratek.com (1x, 2026-07-18), amarancreators.com (1x, 2026-10-27), antec.com (1x, 2026-01-07)",
+    "source": "YouTube Data API v3 (12 mo)"
   },
   {
     "id": 4,
-    "creator": "Tom Buck",
-    "contact": "https://himynameistom.com/contact",
-    "viewRange": "15K–55K views",
-    "sponsors": "Epidemic Sound (Dec 10, 2026) + 12 Studio/Tech Hardware Brands (Note: Physical hardware welcome; NO AI pitches)",
-    "source": "SponsorRadar Dec 2026"
+    "creator": "Josh Fenn",
+    "contact": "jshfenn@gmail.com",
+    "viewRange": "25K–56K",
+    "sponsors": "INIU (5x, 2026-12-10), Bellroy (3x, 2026-07-31), Anker (2x, 2026-10-30), ESR (2x, 2026-04-27), TP-Link (2x, 2026-09-30), Aeropress (1x, 2026-06-12), Arcade Belts (1x, 2026-04-13), aspr.app (1x, 2026-10-16), Aulumu (1x, 2026-02-27), leion.glass (1x, 2026-01-16)",
+    "source": "YouTube Data API v3 (12 mo)"
   },
   {
     "id": 5,
-    "creator": "Alex Armitage",
-    "contact": "business.armitage@gmail.com",
-    "viewRange": "15K–80K views",
-    "sponsors": "TourBox (Desk Controller), Freewell Gear, Epson, Hasselblad",
-    "source": "Babbl Labs 2026"
+    "creator": "Hardware Canucks",
+    "contact": "https://www.hardwarecanucks.com",
+    "viewRange": "40K–95K",
+    "sponsors": "a9yw.net (8x, 2026-12-13), Thermaltake (6x, 2026-10-15), Razer (5x, 2026-12-13), ???? (4x, 2026-08-25), Phanteks (4x, 2026-12-10), Lenovo (3x, 2026-07-01), NZXT (2x, 2026-12-01), vzew.net (2x, 2026-07-19), Alienware (1x, 2026-01-06), Anker (1x, 2026-06-25)",
+    "source": "YouTube Data API v3 (12 mo)"
   },
   {
     "id": 6,
-    "creator": "Christopher Lawley",
-    "contact": "https://chrislawley.me",
-    "viewRange": "25K–80K views",
-    "sponsors": "Rapid Pro (2026), Paperlike, Mobile Workspace Brands",
-    "source": "Verified 2026 Audit"
+    "creator": "Hipyo Tech",
+    "contact": "hipyotech@gmail.com",
+    "viewRange": "35K–95K",
+    "sponsors": "Epomaker (4x, 2026-11-28), WOBKEY (3x, 2026-11-14), wooting.io (3x, 2026-05-10), Iqunix (2x, 2026-06-06), Libernovo (2x, 2026-06-28), ASUS (1x, 2026-03-07), attribuly.com (1x, 2026-05-10), Fanttik (1x, 2026-03-27), kickstarter.com (1x, 2026-11-14), Meletrix/WS - Bundle here (1x, 2026-05-10)",
+    "source": "YouTube Data API v3 (12 mo)"
   },
   {
     "id": 7,
-    "creator": "Work From Hype",
-    "contact": "https://www.youtube.com/@WorkFromHype/about",
-    "viewRange": "22K–95K views",
-    "sponsors": "Anker Soundcore Space 2 Pros, Anker Nano Charging Strip, Anker Prime, MasterClass, Genspark, Opera Neon, Libernovo Omni (Ergonomic Chair), Morning Brew, TORRAS Flexline Charger, Govee Backlight 3 Lite, AWOL Vision, Bambu Lab, TourBox, Elgato",
-    "source": "YouTube RSS Dec 2026 + Babbl Labs"
+    "creator": "Zollotech",
+    "contact": "aaron@zollotech.com",
+    "viewRange": "40K–95K",
+    "sponsors": "Anker (4x, 2026-10-23), Paperlike (4x, 2026-09-16), Incogni (3x, 2026-06-21), CASEKOO (2x, 2026-09-22), Dbrand (2x, 2026-02-26), OPPO (2x, 2026-10-29), CleanMyMac (1x, 2026-03-27), ESR (1x, 2026-09-18), Insta360 (1x, 2026-03-20), linksynergy.com (1x, 2026-10-09)",
+    "source": "YouTube Data API v3 (12 mo)"
   },
   {
     "id": 8,
-    "creator": "Patrick Rambles",
-    "contact": "https://linktr.ee/patrickrambles",
-    "viewRange": "20K–97K views",
-    "sponsors": "Anker Nano, CASEKOO, ESR, OBSBOT Tiny 2 Lite, Paperlike (Oct 2026) + 30 Tech & Desk Brands",
-    "source": "YouTube RSS Dec 2026 + SponsorRadar"
+    "creator": "Ahnestly",
+    "contact": "Dan@AhntourageMedia.com ; Ahntouragemedia@gmail.com",
+    "viewRange": "20K–85K",
+    "sponsors": "desk.haus (16x, 2026-11-27), Monarch (6x, 2026-10-09), LiberNovo (3x, 2026-11-19), Ecovacs (1x, 2026-06-05), Fractal (1x, 2026-09-04), Govee (1x, 2026-09-11), Nouhaus (1x, 2026-11-27), ProtoArc (1x, 2026-08-14), SIHOO (1x, 2026-09-18), The Mattress Shop (1x, 2026-05-29)",
+    "source": "YouTube Data API v3 (12 mo)"
   },
   {
     "id": 9,
-    "creator": "Nick Beckett",
-    "contact": "alfina@stride-social.com",
-    "viewRange": "25K–61K views",
-    "sponsors": "Vernal Desks (Standing Desks, Dec 2026 — Code: H32NBT), MacBook Desk Accessories",
-    "source": "YouTube RSS Dec 2026"
+    "creator": "Andrew Clare",
+    "contact": "andrewclaretech@gmail.com",
+    "viewRange": "20K–60K",
+    "sponsors": "buddydesign.co (21x, 2026-12-13), grovemade.com (21x, 2026-08-14), shln.top (21x, 2026-12-13), MOFT (2x, 2026-02-16), Anker (1x, 2026-02-20), casetify.com (1x, 2026-10-12), gotourl.es (1x, 2026-10-09), HollyLand (1x, 2026-01-23), kuxiu.co (1x, 2026-07-08), Paperlike (1x, 2026-01-30)",
+    "source": "YouTube Data API v3 (12 mo)"
   },
   {
     "id": 10,
-    "creator": "TwoByteThomas",
-    "contact": "https://www.youtube.com/@TwoByteThomas/about",
-    "viewRange": "25K–47K views",
-    "sponsors": "Displate (Code: TWOBYTETHOMAS), SteelSeries / Razer (review seeding), Desk Accessories Under $50/$100",
-    "source": "YouTube RSS Dec 2026"
+    "creator": "BadSeed Tech",
+    "contact": "https://linktr.ee/badseedtech",
+    "viewRange": "25K–85K",
+    "sponsors": "ASUS (4x, 2026-10-15), DeltaHub (2x, 2026-09-06), Alienware (1x, 2026-09-02), AMD (1x, 2026-03-26), AMD & ASUS (1x, 2025-12-27), Anker (1x, 2026-11-08), Fosi (1x, 2026-12-14), fosiaudioshop.com (1x, 2026-07-28), HyperX (1x, 2026-10-23), rog.gg (1x, 2026-09-17)",
+    "source": "YouTube Data API v3 (12 mo)"
   },
   {
     "id": 11,
-    "creator": "BTODtv",
-    "contact": "info@btod.com",
-    "viewRange": "25K–90K views",
-    "sponsors": "Already reviewing ProtoArc EC200 (Dec 9, 2026), Steelcase, Gabrylly, Herman Miller Aeron",
-    "source": "YouTube RSS Dec 2026"
+    "creator": "Alex Armitage",
+    "contact": "business.armitage@gmail.com",
+    "viewRange": "15K–80K",
+    "sponsors": "skl.sh (2x, 2026-03-15), AeroPress (1x, 2026-06-30), Canon (1x, 2025-12-28), mpb.com (1x, 2026-04-19), planetwild.com (1x, 2026-05-31), rosettastone.com (1x, 2026-04-26), saal-digital.com (1x, 2026-09-17), skylum.com (1x, 2026-03-30), Xiaomi (1x, 2026-03-30)",
+    "source": "YouTube Data API v3 (12 mo)"
   },
   {
     "id": 12,
-    "creator": "Canoopsy",
-    "contact": "canoopsybusinessyt@gmail.com",
-    "viewRange": "30K–95K views",
-    "sponsors": "Daisy Sound (Daisy One Headphones, Dec 2026), Airalo (Nov 2026), TELUS Scam Protection (Dec 2, 2026)",
-    "source": "YouTube RSS Dec 2026"
+    "creator": "Boardzy",
+    "contact": "https://linktr.ee/boardzy",
+    "viewRange": "20K–70K",
+    "sponsors": "lethal.gg (42x, 2026-12-15), atk.store (3x, 2026-12-07), wlmouse.com (3x, 2026-08-19), g-wolves.com (2x, 2026-10-18), nvsiongear.com (2x, 2026-09-12), wallhack.com (2x, 2026-11-20), exitl.ag (1x, 2026-06-30), pmm.gg (1x, 2026-01-27), temu.com (1x, 2026-04-20)",
+    "source": "YouTube Data API v3 (12 mo)"
   },
   {
     "id": 13,
-    "creator": "Zollotech",
-    "contact": "aaron@zollotech.com",
-    "viewRange": "40K–95K views",
-    "sponsors": "RayNeo, INIU, SIHOO (Ergonomic Chairs), Insta360 (Dec 2026)",
-    "source": "YouTube RSS Dec 2026"
+    "creator": "Canoopsy",
+    "contact": "canoopsybusinessyt@gmail.com",
+    "viewRange": "30K–95K",
+    "sponsors": "Airalo (1x, 2026-11-21), Anker (1x, 2026-02-07), ankerfast.club (1x, 2026-02-07), codeweavers.com (1x, 2026-01-08), Daisy Sound but thoughts (1x, 2026-11-27), daisysound.com (1x, 2026-11-27), kickstarter.com (1x, 2026-08-08), LiberNovo (1x, 2026-05-16), telus.com (1x, 2026-12-02)",
+    "source": "YouTube Data API v3 (12 mo)"
   },
   {
     "id": 14,
-    "creator": "Max Tech",
-    "contact": "https://www.youtube.com/@MaxTechOfficial/about",
-    "viewRange": "35K–95K views",
-    "sponsors": "LG Electronics, StarDesk Remote Control App (Dec 2026)",
-    "source": "YouTube RSS Dec 2026"
+    "creator": "Brandon Butch",
+    "contact": "contact@support.brandonbutch.com ; https://brandonbutch.com",
+    "viewRange": "35K–90K",
+    "sponsors": "incogni.com (3x, 2026-04-21), antigravity.tech (1x, 2026-04-09), Antigravity/Insta360 (1x, 2026-04-09), CASEKOO (1x, 2026-03-09), memoket.ai (1x, 2026-11-25), rhinoshield.io (1x, 2026-03-11), TORRAS (1x, 2026-09-19)",
+    "source": "YouTube Data API v3 (12 mo)"
   },
   {
     "id": 15,
-    "creator": "Hardware Canucks",
-    "contact": "https://www.hardwarecanucks.com",
-    "viewRange": "40K–95K views",
-    "sponsors": "Razer Cooling Pad, Phanteks EX5, NZXT Cases (Dec 2026) + ASUS, Lenovo, Dell",
-    "source": "YouTube RSS Dec 2026"
+    "creator": "Christopher Lawley",
+    "contact": "https://chrislawley.me",
+    "viewRange": "25K–80K",
+    "sponsors": "surfshark.com (8x, 2026-08-31), paperlike.com (4x, 2026-11-04), autonomous.ai (1x, 2026-01-16), dreame.shopping (1x, 2026-03-20), getrecall.ai (1x, 2026-01-27), heypolo.com (1x, 2026-05-24), obsbot.com (1x, 2026-04-25)",
+    "source": "YouTube Data API v3 (12 mo)"
   },
   {
     "id": 16,
-    "creator": "BadSeed Tech",
-    "contact": "https://linktr.ee/badseedtech",
-    "viewRange": "25K–85K views",
-    "sponsors": "Secretlab Magnus Pro Desk (Nov 30, 2026), Samsung Foldables (Nov 24, 2026), Fosi Audio, Anker, HyperX, ASUS",
-    "source": "YouTube RSS Dec 2026"
+    "creator": "Patrick Rambles",
+    "contact": "https://linktr.ee/patrickrambles",
+    "viewRange": "20K–97K",
+    "sponsors": "ugreen.com (4x, 2026-11-25), obsbot.com (2x, 2026-11-25), soundcore.tech (2x, 2026-11-28), dbrand.com (1x, 2026-02-25), maono.com (1x, 2026-11-25), nuki.io (1x, 2026-03-24), torraslife.com (1x, 2026-09-18)",
+    "source": "YouTube Data API v3 (12 mo)"
   },
   {
     "id": 17,
-    "creator": "Hipyo Tech",
-    "contact": "hipyotech@gmail.com",
-    "viewRange": "35K–95K views",
-    "sponsors": "RK Royal Kludge, WOBKEY (Rainy75 v2), NuPhy (Air75 v3, Code: hipyo-moonbow), Epomaker, Makera",
-    "source": "YouTube RSS Dec 2026"
+    "creator": "Tom Buck",
+    "contact": "https://himynameistom.com/contact",
+    "viewRange": "15K–55K",
+    "sponsors": "himynameistom.com (90x, 2026-12-12), epidemicsound.com (78x, 2026-12-10), OBSBOT (4x, 2026-11-19), Buzzsprout (3x, 2026-11-12), EMEET (1x, 2026-06-18), YoloLiv (1x, 2026-09-24), YoloLivTech (1x, 2026-02-05)",
+    "source": "YouTube Data API v3 (12 mo)"
   },
   {
     "id": 18,
-    "creator": "Glarses",
-    "contact": "store@glarses.com ; https://glarses.com",
-    "viewRange": "40K–95K views",
-    "sponsors": "Lofree (Flow 2, Code: Glarses), Opera Neon, Shopify, Elegoo (2026)",
-    "source": "YouTube RSS 2026"
+    "creator": "TwoByteThomas",
+    "contact": "https://www.youtube.com/@TwoByteThomas/about",
+    "viewRange": "25K–47K",
+    "sponsors": "displate.com (21x, 2026-12-08), etsy.me (21x, 2026-12-08), Razer (3x, 2026-06-08), CalDigit (1x, 2026-03-26), MSI (1x, 2026-05-23), Peakzooc (1x, 2026-04-23)",
+    "source": "YouTube Data API v3 (12 mo)"
   },
   {
     "id": 19,
-    "creator": "Keybored",
-    "contact": "https://www.youtube.com/@Keybored/about",
-    "viewRange": "25K–80K views",
-    "sponsors": "PCBWay (Recurring 2026), Lofree Hyzen, Qwertykeys, ASUS ROG",
-    "source": "YouTube RSS 2026"
+    "creator": "BigE",
+    "contact": "https://www.bige.co",
+    "viewRange": "15K–45K",
+    "sponsors": "anthros.com (1x, 2026-09-25), Nuki (1x, 2026-10-01), OBSBOT (1x, 2026-11-22), Samsung (1x, 2026-12-15), thumbmagic.co (1x, 2026-05-28)",
+    "source": "YouTube Data API v3 (12 mo)"
   },
   {
     "id": 20,
-    "creator": "Boardzy",
-    "contact": "https://linktr.ee/boardzy",
-    "viewRange": "20K–70K views",
-    "sponsors": "Lethal Gaming Gear (Code: boardzy), Endgame Gear, ATK Gear, ZOWIE (Dec 2026)",
-    "source": "YouTube RSS Dec 2026"
+    "creator": "Fresh Reviews",
+    "contact": "https://www.youtube.com/@FreshReviewsYT/about",
+    "viewRange": "15K–55K",
+    "sponsors": "linsoul.com (90x, 2026-12-14), atk.store (1x, 2026-09-27), kickstarter.com (1x, 2026-05-01), lamzu.com (1x, 2026-09-01), orbitalworks.co (1x, 2026-08-09)",
+    "source": "YouTube Data API v3 (12 mo)"
   },
   {
     "id": 21,
-    "creator": "Jeff Su",
-    "contact": "support@jeffsu.org",
-    "viewRange": "35K–95K views",
-    "sponsors": "Dropbox (Nov–Dec 2026), Google Gemini / AI Workflow Tools",
-    "source": "YouTube RSS Dec 2026"
+    "creator": "JHawk (Johnny Hochstetler)",
+    "contact": "WorkWithJhawk@gmail.com",
+    "viewRange": "15K–45K",
+    "sponsors": "BestBuy (1x, 2026-12-07), cuts.team (1x, 2026-03-04), MSI_USA (1x, 2026-03-17), Region 13 (1x, 2026-11-18)",
+    "source": "YouTube Data API v3 (12 mo)"
   },
   {
     "id": 22,
+    "creator": "ScatterVolt",
+    "contact": "contact@scattervolt.com",
+    "viewRange": "20K–75K",
+    "sponsors": "boot.dev (3x, 2026-11-30), hp.com (1x, 2026-11-27), obsbot.com (1x, 2026-11-11), ‪@Norton Security (1x, 2026-03-16)",
+    "source": "YouTube Data API v3 (12 mo)"
+  },
+  {
+    "id": 23,
+    "creator": "Glarses",
+    "contact": "store@glarses.com ; https://glarses.com",
+    "viewRange": "40K–95K",
+    "sponsors": "glarses.com (4x, 2026-04-29), epomaker.com (1x, 2026-02-02), lofree.co (1x, 2026-02-27)",
+    "source": "YouTube Data API v3 (12 mo)"
+  },
+  {
+    "id": 24,
+    "creator": "Jeff Su",
+    "contact": "support@jeffsu.org",
+    "viewRange": "35K–95K",
+    "sponsors": "Dropbox (1x, 2026-09-29), ghost.org (1x, 2026-08-25), granola.ai (1x, 2026-08-12)",
+    "source": "YouTube Data API v3 (12 mo)"
+  },
+  {
+    "id": 25,
     "creator": "DailyTekk",
     "contact": "https://www.youtube.com/@DailyTekk/about",
-    "viewRange": "20K–70K views",
-    "sponsors": "VoiceOS, Skylum Luminar (Code: DAILYTEKK), DODOcase (Code: DAILYTEKK15), Ganella, Haptiker (Dec 2026)",
-    "source": "YouTube RSS Dec 2026"
+    "viewRange": "20K–70K",
+    "sponsors": "skylum.com (1x, 2026-11-18), VoiceOS (1x, 2026-12-11)",
+    "source": "YouTube Data API v3 (12 mo)"
+  },
+  {
+    "id": 26,
+    "creator": "Nick Beckett",
+    "contact": "alfina@stride-social.com",
+    "viewRange": "25K–61K",
+    "sponsors": "AutoFull (1x, 2026-06-23), obsbot.com (1x, 2026-09-18)",
+    "source": "YouTube Data API v3 (12 mo)"
+  },
+  {
+    "id": 27,
+    "creator": "SHELTECH",
+    "contact": "sheltech22@gmail.com",
+    "viewRange": "15K–61K",
+    "sponsors": "hexcal.com (3x, 2026-11-23), MelGeek (1x, 2026-06-21)",
+    "source": "YouTube Data API v3 (12 mo)"
+  },
+  {
+    "id": 28,
+    "creator": "BTODtv",
+    "contact": "info@btod.com",
+    "viewRange": "25K–90K",
+    "sponsors": "btodtv.com (90x, 2026-12-11)",
+    "source": "YouTube Data API v3 (12 mo)"
+  },
+  {
+    "id": 29,
+    "creator": "Keybored",
+    "contact": "https://www.youtube.com/@Keybored/about",
+    "viewRange": "25K–80K",
+    "sponsors": "PCBWay (5x, 2026-07-18)",
+    "source": "YouTube Data API v3 (12 mo)"
+  },
+  {
+    "id": 30,
+    "creator": "Maisy Leigh",
+    "contact": "maisyleighproductions@gmail.com",
+    "viewRange": "25K–85K",
+    "sponsors": "superhuman.com (1x, 2026-06-02)",
+    "source": "YouTube Data API v3 (12 mo)"
+  },
+  {
+    "id": 31,
+    "creator": "Work From Hype",
+    "contact": "https://www.youtube.com/@WorkFromHype/about",
+    "viewRange": "22K–95K",
+    "sponsors": "scribe.how (1x, 2026-04-30)",
+    "source": "YouTube Data API v3 (12 mo)"
+  },
+  {
+    "id": 32,
+    "creator": "Zach's Tech Turf",
+    "contact": "zach@zachstechturf.com",
+    "viewRange": "30K–95K",
+    "sponsors": "ElegooOfficial (1x, 2026-09-04)",
+    "source": "YouTube Data API v3 (12 mo)"
   }
 ];
 
@@ -739,99 +819,385 @@ export const techBrandLeadsData: BrandLead[] = [
     "subject": "US/UK Tech & Setup Creator Roster for Intel",
     "emailBody": "Hi Intel Partnerships Team,\n\nOur team saw your recent YouTube sponsorship (ScatterVolt 2026 PC build content). It was a super clean fit for US & UK PC gaming and tech audiences.\n\nI run HiQfluence, an influencer agency working directly with vetted US and UK YouTube creators in the desk-setup, PC build, and tech niche (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we can send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
     "status": "LinkedIn Outreach"
+  },
+  {
+    "id": 38,
+    "brand": "Deltahub",
+    "vertical": "Desk Setup & Ergonomic Wrist Rests",
+    "evidence": "Linus Tech Tips (4x in 12 mo — API verified)",
+    "decisionMakers": "• Search LinkedIn: Deltahub Community & Influencer Marketing Team",
+    "linkedinSearchUrl": "https://www.linkedin.com/search/results/people/?keywords=Deltahub%20Influencer%20OR%20Marketing%20OR%20Community",
+    "contact": "support@deltahub.io\nhttps://deltahub.io (Creators & Collabs)",
+    "priority": "Tier 1: Fast Reply",
+    "subject": "US/UK Creator Roster for Deltahub",
+    "emailBody": "Hi Deltahub Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (4x LTT integrations) and it looks like a strong fit for desk setup and ergonomic WFH audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
+    "status": "Ready to Pitch"
+  },
+  {
+    "id": 39,
+    "brand": "Maono",
+    "vertical": "Creator Microphones & Desk Audio",
+    "evidence": "Patrick Rambles & Toasty Bros (12-mo API verified)",
+    "decisionMakers": "• Mona — Press & Media Contact\n• Maono Influencer Partnerships Team",
+    "linkedinSearchUrl": "https://www.linkedin.com/search/results/people/?keywords=Maono%20Influencer%20OR%20Marketing%20OR%20PR",
+    "contact": "marketing@maono.com\nmona@maono.com",
+    "priority": "Tier 1: Fast Reply",
+    "subject": "US/UK Creator Roster for Maono",
+    "emailBody": "Hi Maono Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (Patrick Rambles & Toasty Bros spots) and it looks like a strong fit for desk setup and streaming audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
+    "status": "Ready to Pitch"
+  },
+  {
+    "id": 40,
+    "brand": "Vessi",
+    "vertical": "Footwear / Creator D2C",
+    "evidence": "Linus Tech Tips (22x in 12 mo — API verified)",
+    "decisionMakers": "• Search LinkedIn: Vessi Creator Partnerships Manager",
+    "linkedinSearchUrl": "https://www.linkedin.com/search/results/people/?keywords=Vessi%20Creator%20Partnerships%20OR%20Influencer%20Marketing",
+    "contact": "https://vessi.com (Creator Partnerships)",
+    "priority": "Tier 1: Fast Reply",
+    "subject": "US/UK Creator Roster for Vessi",
+    "emailBody": "Hi Vessi Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (22x LTT integrations in 2026) and it looks like a strong fit for tech and lifestyle audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
+    "status": "Portal Application"
+  },
+  {
+    "id": 41,
+    "brand": "DeleteMe",
+    "vertical": "Personal Data Removal / Privacy",
+    "evidence": "Linus Tech Tips (13x in 12 mo — API verified)",
+    "decisionMakers": "• Search LinkedIn: Abine / DeleteMe Influencer Program (also via Tercza agency)",
+    "linkedinSearchUrl": "https://www.linkedin.com/search/results/people/?keywords=DeleteMe%20Influencer%20OR%20Marketing%20OR%20Partnerships",
+    "contact": "https://joindeleteme.com/influencers/",
+    "priority": "Tier 1: Fast Reply",
+    "subject": "US/UK Creator Roster for DeleteMe",
+    "emailBody": "Hi DeleteMe Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (13x LTT integrations in 2026) and it looks like a strong fit for tech and privacy audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
+    "status": "Portal Application"
+  },
+  {
+    "id": 42,
+    "brand": "ExpressVPN",
+    "vertical": "VPN & Digital Privacy",
+    "evidence": "TechSource (3x in 12 mo — API verified)",
+    "decisionMakers": "• Search LinkedIn: ExpressVPN Influencer / Acquisition Team",
+    "linkedinSearchUrl": "https://www.linkedin.com/search/results/people/?keywords=ExpressVPN%20Influencer%20Marketing%20OR%20Creator%20Partnerships",
+    "contact": "affiliate-support@expressvpn.com\nhttps://www.expressvpn.com (Influencer Program)",
+    "priority": "Tier 1: Fast Reply",
+    "subject": "US/UK Creator Roster for ExpressVPN",
+    "emailBody": "Hi ExpressVPN Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (3x TechSource spots) and it looks like a strong fit for PC gaming and tech audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
+    "status": "Portal Application"
+  },
+  {
+    "id": 43,
+    "brand": "Squarespace",
+    "vertical": "Website Builder / Creator SaaS",
+    "evidence": "Linus Tech Tips (20x), Sailing Uma, Strictly Dumpling, Wild We Roam",
+    "decisionMakers": "• Search LinkedIn: Squarespace Creator Partnerships / Brand Marketing",
+    "linkedinSearchUrl": "https://www.linkedin.com/search/results/people/?keywords=Squarespace%20Creator%20Partnerships%20OR%20Influencer%20Marketing",
+    "contact": "https://www.squarespace.com/affiliates (Creator & Influencer Partnerships)",
+    "priority": "Tier 1: Fast Reply",
+    "subject": "US/UK Creator Roster for Squarespace",
+    "emailBody": "Hi Squarespace Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (20x LTT & top travel channels) and it looks like a strong fit for tech and creator business audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
+    "status": "Portal Application"
+  },
+  {
+    "id": 44,
+    "brand": "Opera GX / Opera Neon",
+    "vertical": "Gaming & Creator Browser",
+    "evidence": "Toasty Bros (3x), Work From Hype, Glarses, Xander Budnick",
+    "decisionMakers": "• Search LinkedIn: Opera GX Influencer Marketing / Gaming Partnerships",
+    "linkedinSearchUrl": "https://www.linkedin.com/search/results/people/?keywords=Opera%20Opera%20GX%20Influencer%20OR%20Partnerships",
+    "contact": "https://www.opera.com/gx (Creator Sponsorships via Opera Marketing)",
+    "priority": "Tier 1: Fast Reply",
+    "subject": "US/UK Creator Roster for Opera GX",
+    "emailBody": "Hi Opera GX Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (Toasty Bros, Glarses & Work From Hype) and it looks like a strong fit for PC gaming and desk setup audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
+    "status": "LinkedIn Outreach"
+  },
+  {
+    "id": 45,
+    "brand": "Tello",
+    "vertical": "Mobile / Wireless MVNO",
+    "evidence": "Linus Tech Tips (7x in 12 mo — API verified)",
+    "decisionMakers": "• Search LinkedIn: Tello Marketing / Affiliate Partnerships (via Zage Media)",
+    "linkedinSearchUrl": "https://www.linkedin.com/search/results/people/?keywords=Tello%20Mobile%20Marketing%20OR%20Influencer%20OR%20Affiliate",
+    "contact": "https://tello.com (Affiliate & Creator Portal)",
+    "priority": "Tier 2: High Fit",
+    "subject": "US/UK Creator Roster for Tello",
+    "emailBody": "Hi Tello Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (7x LTT spots in 2026) and it looks like a strong fit for budget tech and US consumers audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
+    "status": "Portal Application"
+  },
+  {
+    "id": 46,
+    "brand": "Wispr Flow",
+    "vertical": "AI Voice-to-Text Productivity",
+    "evidence": "Linus Tech Tips (3x in 12 mo — API verified)",
+    "decisionMakers": "• Search LinkedIn: Wispr Flow Growth & Creator Marketing",
+    "linkedinSearchUrl": "https://www.linkedin.com/search/results/people/?keywords=Wispr%20Flow%20Growth%20OR%20Marketing%20OR%20Partnerships",
+    "contact": "Via wisprflow.ai / Founder & Growth Team",
+    "priority": "Tier 2: High Fit",
+    "subject": "US/UK Creator Roster for Wispr Flow",
+    "emailBody": "Hi Wispr Flow Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (3x LTT integrations) and it looks like a strong fit for productivity and WFH tech audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
+    "status": "LinkedIn Outreach"
+  },
+  {
+    "id": 47,
+    "brand": "LiberNovo",
+    "vertical": "Dynamic Ergonomic Chairs",
+    "evidence": "Ahnestly, Canoopsy, Josh Fenn, Work From Hype (2026 API verified)",
+    "decisionMakers": "• Search LinkedIn: LiberNovo Influencer & Brand Marketing",
+    "linkedinSearchUrl": "https://www.linkedin.com/search/results/people/?keywords=LiberNovo%20Influencer%20OR%20Marketing%20OR%20Partnerships",
+    "contact": "https://libernovo.com (Creator / Affiliate Program)",
+    "priority": "Tier 1: Fast Reply",
+    "subject": "US/UK Creator Roster for LiberNovo",
+    "emailBody": "Hi LiberNovo Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (Ahnestly, Canoopsy, Josh Fenn & Work From Hype) and it looks like a strong fit for ergonomic WFH and desk setup audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
+    "status": "Ready to Pitch"
+  },
+  {
+    "id": 48,
+    "brand": "Paperlike",
+    "vertical": "iPad Screen Protectors & Desk Tech",
+    "evidence": "Andrew Clare, Zollotech, Patrick Rambles, Christopher Lawley",
+    "decisionMakers": "• Search LinkedIn: Paperlike Creator Partnerships / Influencer Manager",
+    "linkedinSearchUrl": "https://www.linkedin.com/search/results/people/?keywords=Paperlike%20Influencer%20OR%20Creator%20OR%20Marketing",
+    "contact": "https://paperlike.com (Creator & Affiliate Program)",
+    "priority": "Tier 2: High Fit",
+    "subject": "US/UK Creator Roster for Paperlike",
+    "emailBody": "Hi Paperlike Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (Andrew Clare, Zollotech & Christopher Lawley) and it looks like a strong fit for Apple and hybrid desk audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
+    "status": "Portal Application"
   }
 ];
 
 export const travelBrandLeadsData: BrandLead[] = [
   {
     "id": 1,
-    "brand": "Airalo",
-    "vertical": "Travel eSIM",
-    "evidence": "Mike Okay (MIKE20), Nomad Brad / Travel Roster",
-    "decisionMakers": "Search LinkedIn: 'Airalo' + 'Influencer Marketing' / 'Partnerships'",
-    "linkedinSearchUrl": "https://www.linkedin.com/search/results/people/?keywords=Airalo%20Influencer%20Marketing",
-    "contact": "partnerships@airalo.com",
-    "priority": "Tier 1: Active Travel Sponsor",
-    "subject": "US/Canada Travel Creators for Airalo (Saw Mike Okay)",
-    "emailBody": "Hi Airalo Partnerships Team,\n\nSaw your recent eSIM sponsorship with Mike Okay—great match for international travelers.\n\nWe manage vetted US & Canada travel vloggers and adventure creators (50K–1M views) whose audiences fly internationally year-round. Would you like a shortlist for Q1 2027?\n\nBest,\nAdil",
-    "status": "Ready to Pitch"
+    "brand": "Saily",
+    "vertical": "Travel eSIM (Nord Security)",
+    "evidence": "11 Travel Creators (21 videos) + LTT + Toasty Bros + Max Tech",
+    "decisionMakers": "• Search LinkedIn: Nord Security / Saily Creator Partnerships Manager",
+    "linkedinSearchUrl": "https://www.linkedin.com/search/results/people/?keywords=Saily%20Creator%20Partnerships%20OR%20Influencer%20Marketing",
+    "contact": "https://saily.com (Saily Creators Program)",
+    "priority": "Tier 1: Fast Reply",
+    "subject": "US/UK Creator Roster for Saily",
+    "emailBody": "Hi Saily Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (11 travel creators (21 videos) + LTT) and it looks like a strong fit for international travel and tech audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
+    "status": "Portal Application"
   },
   {
     "id": 2,
-    "brand": "Saily",
-    "vertical": "Travel eSIM (Nord Security)",
-    "evidence": "Xander Budnick (BUDNICK), Sailing Uma (SAILINGUMA), Gone with the Wynns (WYNNS), Peter Santenello",
-    "decisionMakers": "Search LinkedIn: 'Saily' + 'Influencer Marketing' / 'Partnerships'",
-    "linkedinSearchUrl": "https://www.linkedin.com/search/results/people/?keywords=Saily%20Influencer%20Marketing",
-    "contact": "https://saily.com (Saily Creators Program)",
-    "priority": "Tier 1: Active Travel Sponsor",
-    "subject": "North America Travel Roster for Saily",
-    "emailBody": "Hi Saily Partnerships Team,\n\nSaw your recent integrations across Xander Budnick, Sailing Uma, and Gone with the Wynns.\n\nWe represent vetted US & Canada travel, sailing, and vanlife creators (50K–1M views) open for Q1 2027 packages. Happy to send a curated shortlist with audience demos and rates if you're booking.\n\nBest,\nAdil",
+    "brand": "Surfshark",
+    "vertical": "VPN & Travel Security",
+    "evidence": "10 Travel Creators (43 videos) + Toasty Bros + Christopher Lawley",
+    "decisionMakers": "• Search LinkedIn: Surfshark Influencer Partnerships Team",
+    "linkedinSearchUrl": "https://www.linkedin.com/search/results/people/?keywords=Surfshark%20Influencer%20Partnerships%20OR%20Creator",
+    "contact": "influencers@surfshark.com\naffiliates@surfshark.com",
+    "priority": "Tier 1: Fast Reply",
+    "subject": "US/UK Creator Roster for Surfshark",
+    "emailBody": "Hi Surfshark Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (10 travel creators (43 videos)) and it looks like a strong fit for US/Canada international travel audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
     "status": "Ready to Pitch"
   },
   {
     "id": 3,
-    "brand": "Jackery",
-    "vertical": "Portable Power Stations",
-    "evidence": "Jim Baird (JIMADVENTURE), Greg Ovens (GREG5), Through My Lens, The Endless Adventure",
-    "decisionMakers": "Search LinkedIn: 'Jackery' + 'Influencer Marketing' / 'Partnerships'",
-    "linkedinSearchUrl": "https://www.linkedin.com/search/results/people/?keywords=Jackery%20Influencer%20Marketing",
-    "contact": "marketing@jackery.com",
-    "priority": "Tier 1: Active Travel Sponsor",
-    "subject": "US/Canada Outdoor & Vanlife Creators for Jackery",
-    "emailBody": "Hi Jackery Marketing Team,\n\nSaw your recent power station integrations with Through My Lens, Jim Baird, and Greg Ovens.\n\nWe work with vetted US & Canada overland, RV, and wilderness creators (50K–1M views) who test off-grid gear in the field. Want a Q1 2027 creator shortlist with rates?\n\nBest,\nAdil",
+    "brand": "Incogni",
+    "vertical": "Data Privacy (Nord Security)",
+    "evidence": "10 Travel Creators (33 videos) + Brandon Butch + Max Tech + Toasty Bros",
+    "decisionMakers": "• Search LinkedIn: Nord Security / Incogni Influencer Marketing (@nordsec.com)",
+    "linkedinSearchUrl": "https://www.linkedin.com/search/results/people/?keywords=Incogni%20Influencer%20OR%20Nord%20Security%20Partnerships",
+    "contact": "https://incogni.com (Nord Security Influencer Team)",
+    "priority": "Tier 1: Fast Reply",
+    "subject": "US/UK Creator Roster for Incogni",
+    "emailBody": "Hi Incogni Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (10 travel & 3 tech creators (38 videos)) and it looks like a strong fit for travel and digital privacy audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
     "status": "Ready to Pitch"
   },
   {
     "id": 4,
-    "brand": "EcoFlow",
-    "vertical": "Portable Power & Solar",
-    "evidence": "The Chrome Project (26EFHSCP), Vanlife / Overlanding Roster",
-    "decisionMakers": "Search LinkedIn: 'EcoFlow' + 'Influencer Marketing' / 'Partnerships'",
-    "linkedinSearchUrl": "https://www.linkedin.com/search/results/people/?keywords=EcoFlow%20Influencer%20Marketing",
-    "contact": "Influencer@ecoflow.com\naffiliate@ecoflow.com",
-    "priority": "Tier 1: Active Travel Sponsor",
-    "subject": "North America Vanlife & Overland Creators for EcoFlow",
-    "emailBody": "Hi EcoFlow Influencer Team,\n\nSaw your recent camper-power sponsorship with The Chrome Project.\n\nWe rep vetted US & Canada vanlife, RV, and off-grid travel creators (50K–1M views) looking for Q1 2027 hardware partners. Can I send over a short list with rates?\n\nBest,\nAdil",
+    "brand": "BetterHelp",
+    "vertical": "Online Therapy",
+    "evidence": "17 Travel Creators (59 videos) across US & Canada",
+    "decisionMakers": "• Search LinkedIn: BetterHelp Creator Partnerships / Media Buying Team",
+    "linkedinSearchUrl": "https://www.linkedin.com/search/results/people/?keywords=BetterHelp%20Creator%20Partnerships%20OR%20Influencer%20Marketing",
+    "contact": "https://www.betterhelp.com (Creator Partnerships @betterhelp.com)",
+    "priority": "Tier 1: Fast Reply",
+    "subject": "US/UK Creator Roster for BetterHelp",
+    "emailBody": "Hi BetterHelp Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (17 travel creators (59 videos)) and it looks like a strong fit for travel documentary and lifestyle audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
     "status": "Ready to Pitch"
   },
   {
     "id": 5,
-    "brand": "BLUETTI",
-    "vertical": "Portable Power Stations",
-    "evidence": "Work Less Enjoy Life More (WLELM20265)",
-    "decisionMakers": "Search LinkedIn: 'BLUETTI' + 'Influencer Marketing' / 'Partnerships'",
-    "linkedinSearchUrl": "https://www.linkedin.com/search/results/people/?keywords=BLUETTI%20Influencer%20Marketing",
-    "contact": "https://www.bluettipower.com (Creator / CJ Affiliate Program)",
-    "priority": "Tier 1: Active Travel Sponsor",
-    "subject": "US Overlanding & RV Creators for BLUETTI",
-    "emailBody": "Hi BLUETTI Partnerships Team,\n\nSaw your recent truck-camper integration with Work Less Enjoy Life More.\n\nWe represent vetted North American RV, overlanding, and vanlife creators (50K–1M views) for Q1 2027 campaigns. Happy to share a tailored roster and rates.\n\nBest,\nAdil",
+    "brand": "Aura Frames",
+    "vertical": "Smart Digital Frames",
+    "evidence": "Ordinary Adventures, TheTimTracker, Trent & Allie (20 videos)",
+    "decisionMakers": "• Search LinkedIn: Aura Frames Influencer & Affiliate Partnerships",
+    "linkedinSearchUrl": "https://www.linkedin.com/search/results/people/?keywords=Aura%20Frames%20Influencer%20OR%20Partnerships%20OR%20Marketing",
+    "contact": "partnerships@auraframes.com\npress@auraframes.com",
+    "priority": "Tier 1: Fast Reply",
+    "subject": "US/UK Creator Roster for Aura Frames",
+    "emailBody": "Hi Aura Frames Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (20 videos across Trent & Allie, TimTracker, Ordinary Adventures) and it looks like a strong fit for family and travel vlog audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
     "status": "Ready to Pitch"
   },
   {
     "id": 6,
-    "brand": "Surfshark",
-    "vertical": "VPN / Travel Security",
-    "evidence": "Gone with the Wynns (WYNNS), Strictly Dumpling (DUMPLING), Kara and Nate",
-    "decisionMakers": "Search LinkedIn: 'Surfshark' + 'Influencer Marketing' / 'Partnerships'",
-    "linkedinSearchUrl": "https://www.linkedin.com/search/results/people/?keywords=Surfshark%20Influencer%20Marketing",
-    "contact": "influencers@surfshark.com\naffiliates@surfshark.com",
-    "priority": "Tier 1: Active Travel Sponsor",
-    "subject": "US/Canada Travel Creators for Surfshark",
-    "emailBody": "Hi Surfshark Influencer Team,\n\nSaw your recent travel integrations on Kara and Nate, Gone with the Wynns, and Strictly Dumpling.\n\nWe work directly with vetted US & Canada international travel creators (50K–1M views) open for Q1 2027 slots. Want me to send over our shortlist with demographics and rates?\n\nBest,\nAdil",
+    "brand": "Bombas",
+    "vertical": "Travel Socks & Apparel",
+    "evidence": "Discover Connection, Ordinary Adventures, Sailing Uma (8 videos)",
+    "decisionMakers": "• Search LinkedIn: Bombas Brand Partnerships & Influencer Marketing",
+    "linkedinSearchUrl": "https://www.linkedin.com/search/results/people/?keywords=Bombas%20Partnerships%20OR%20Influencer%20Marketing",
+    "contact": "partnerships@bombas.com\naffiliates@bombas.com",
+    "priority": "Tier 1: Fast Reply",
+    "subject": "US/UK Creator Roster for Bombas",
+    "emailBody": "Hi Bombas Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (Discover Connection, Sailing Uma & Ordinary Adventures) and it looks like a strong fit for travel and adventure audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
     "status": "Ready to Pitch"
   },
   {
     "id": 7,
+    "brand": "SURI",
+    "vertical": "Sustainable Travel Electric Toothbrush",
+    "evidence": "The Endless Adventure, Through My Lens, Trent & Allie (9 videos)",
+    "decisionMakers": "• Search LinkedIn: SURI Community & Influencer Marketing",
+    "linkedinSearchUrl": "https://www.linkedin.com/search/results/people/?keywords=SURI%20toothbrush%20Influencer%20OR%20Community%20OR%20Marketing",
+    "contact": "community@trysuri.com\npress@trysuri.com",
+    "priority": "Tier 1: Fast Reply",
+    "subject": "US/UK Creator Roster for SURI",
+    "emailBody": "Hi SURI Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (Through My Lens, Endless Adventure & Trent & Allie) and it looks like a strong fit for US travel and packing audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
+    "status": "Ready to Pitch"
+  },
+  {
+    "id": 8,
+    "brand": "Airalo",
+    "vertical": "Travel eSIM",
+    "evidence": "Mike Okay, Yes Theory (13 videos)",
+    "decisionMakers": "• Search LinkedIn: Airalo Partnerships Coordinator / Influencer Marketing",
+    "linkedinSearchUrl": "https://www.linkedin.com/search/results/people/?keywords=Airalo%20Influencer%20OR%20Partnerships",
+    "contact": "partnerships@airalo.com",
+    "priority": "Tier 1: Fast Reply",
+    "subject": "US/UK Creator Roster for Airalo",
+    "emailBody": "Hi Airalo Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (Mike Okay & Yes Theory (13 videos)) and it looks like a strong fit for international backpacking and travel audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
+    "status": "Ready to Pitch"
+  },
+  {
+    "id": 9,
+    "brand": "Jackery",
+    "vertical": "Portable Power Stations",
+    "evidence": "Jim Baird, Greg Ovens, Through My Lens, The Endless Adventure",
+    "decisionMakers": "• Search LinkedIn: Jackery PR & Influencer Marketing Team",
+    "linkedinSearchUrl": "https://www.linkedin.com/search/results/people/?keywords=Jackery%20Influencer%20OR%20Marketing%20OR%20PR",
+    "contact": "marketing@jackery.com",
+    "priority": "Tier 1: Fast Reply",
+    "subject": "US/UK Creator Roster for Jackery",
+    "emailBody": "Hi Jackery Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (Jim Baird, Greg Ovens & Through My Lens) and it looks like a strong fit for overland, camping, and RV audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
+    "status": "Ready to Pitch"
+  },
+  {
+    "id": 10,
+    "brand": "EcoFlow",
+    "vertical": "Portable Power & Solar",
+    "evidence": "The Chrome Project (26EFHSCP), Vanlife / Overlanding Roster",
+    "decisionMakers": "• Search LinkedIn: EcoFlow North America Influencer Team",
+    "linkedinSearchUrl": "https://www.linkedin.com/search/results/people/?keywords=EcoFlow%20Influencer%20OR%20Affiliate%20OR%20Marketing",
+    "contact": "Influencer@ecoflow.com\naffiliate@ecoflow.com",
+    "priority": "Tier 1: Fast Reply",
+    "subject": "US/UK Creator Roster for EcoFlow",
+    "emailBody": "Hi EcoFlow Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (The Chrome Project vanlife campaign) and it looks like a strong fit for North America vanlife and off-grid audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
+    "status": "Ready to Pitch"
+  },
+  {
+    "id": 11,
+    "brand": "Monarch Money",
+    "vertical": "Personal Finance App",
+    "evidence": "5 Travel Creators (16 videos: Ordinary Adventures, Nomad Brad, JoJo's World)",
+    "decisionMakers": "• Search LinkedIn: Monarch Money Creator Partnerships (@monarchmoney.com only)",
+    "linkedinSearchUrl": "https://www.linkedin.com/search/results/people/?keywords=Monarch%20Money%20Influencer%20OR%20Creator%20Partnerships",
+    "contact": "https://www.monarchmoney.com (@monarchmoney.com / @monarch.com)",
+    "priority": "Tier 1: Fast Reply",
+    "subject": "US/UK Creator Roster for Monarch Money",
+    "emailBody": "Hi Monarch Money Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (5 travel creators (16 videos)) and it looks like a strong fit for US lifestyle and travel audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
+    "status": "Ready to Pitch"
+  },
+  {
+    "id": 12,
+    "brand": "Zocdoc",
+    "vertical": "Healthcare Booking",
+    "evidence": "5 Travel Creators (13 videos: Exploring With Josh, Mav, Sailing Uma)",
+    "decisionMakers": "• Search LinkedIn: Zocdoc Influencer Marketing / Brand Media",
+    "linkedinSearchUrl": "https://www.linkedin.com/search/results/people/?keywords=Zocdoc%20Influencer%20OR%20Brand%20Marketing",
+    "contact": "https://www.zocdoc.com (@zocdoc.com)",
+    "priority": "Tier 1: Fast Reply",
+    "subject": "US/UK Creator Roster for Zocdoc",
+    "emailBody": "Hi Zocdoc Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (5 travel creators (13 videos)) and it looks like a strong fit for US lifestyle and adventure audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
+    "status": "Ready to Pitch"
+  },
+  {
+    "id": 13,
+    "brand": "Ground News",
+    "vertical": "Media Literacy App",
+    "evidence": "Johnny Harris, Mike Okay, Sabbatical, Peter Santenello (11 videos)",
+    "decisionMakers": "• Search LinkedIn: Ground News Creator Partnerships",
+    "linkedinSearchUrl": "https://www.linkedin.com/search/results/people/?keywords=Ground%20News%20Creator%20Partnerships%20OR%20Influencer",
+    "contact": "https://ground.news (Creator Partnership Form)",
+    "priority": "Tier 1: Fast Reply",
+    "subject": "US/UK Creator Roster for Ground News",
+    "emailBody": "Hi Ground News Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (Johnny Harris, Mike Okay, Sabbatical & Peter Santenello) and it looks like a strong fit for travel documentary audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
+    "status": "Portal Application"
+  },
+  {
+    "id": 14,
     "brand": "Holafly",
     "vertical": "Travel eSIM",
-    "evidence": "DownieLive (6x), Drew Binsky (3x), Best Ever Food Review Show (4x), The Endless Adventure",
-    "decisionMakers": "Search LinkedIn: 'Holafly' + 'Influencer Marketing' / 'Partnerships'",
-    "linkedinSearchUrl": "https://www.linkedin.com/search/results/people/?keywords=Holafly%20Influencer%20Marketing",
+    "evidence": "Drew Binsky, The Endless Adventure, DownieLive, ScatterVolt",
+    "decisionMakers": "• Daniela Casale — Influencer Marketing Manager\n• Karen Rodriguez Lara — Influencer Exec",
+    "linkedinSearchUrl": "https://www.linkedin.com/search/results/people/?keywords=Holafly%20Daniela%20Casale%20OR%20Influencer%20Marketing",
     "contact": "https://esim.holafly.com/affiliate-program/",
-    "priority": "Tier 1: Active Travel Sponsor",
-    "subject": "US & Canada Travel Roster for Holafly",
-    "emailBody": "Hi Holafly Partnerships Team,\n\nSaw your strong run across DownieLive, Drew Binsky, and Best Ever Food Review Show.\n\nWe represent vetted US & Canada international travel vloggers (50K–1M views) ready for Q1 2027 integrations. Happy to share a curated shortlist and rates.\n\nBest,\nAdil",
+    "priority": "Tier 1: Fast Reply",
+    "subject": "US/UK Creator Roster for Holafly",
+    "emailBody": "Hi Holafly Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (Drew Binsky, DownieLive & Endless Adventure) and it looks like a strong fit for international travel audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
     "status": "Ready to Pitch"
+  },
+  {
+    "id": 15,
+    "brand": "Unbound Merino",
+    "vertical": "Merino Travel Apparel",
+    "evidence": "Strictly Dumpling, The Endless Adventure, Through My Lens (10 videos)",
+    "decisionMakers": "• Search LinkedIn: Unbound Merino Brand & Affiliate Marketing",
+    "linkedinSearchUrl": "https://www.linkedin.com/search/results/people/?keywords=Unbound%20Merino%20Marketing%20OR%20Partnerships%20OR%20Influencer",
+    "contact": "https://unboundmerino.com (Affiliate / Creator Portal)",
+    "priority": "Tier 2: High Fit",
+    "subject": "US/UK Creator Roster for Unbound Merino",
+    "emailBody": "Hi Unbound Merino Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (Strictly Dumpling, Endless Adventure & Through My Lens) and it looks like a strong fit for carry-on travel audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
+    "status": "Portal Application"
+  },
+  {
+    "id": 16,
+    "brand": "LMNT",
+    "vertical": "Electrolytes / Hydration",
+    "evidence": "Lexie Limitless, RyanTwomey, Through My Lens (12 videos)",
+    "decisionMakers": "• Search LinkedIn: LMNT Creator Partnerships / Influencer Marketing",
+    "linkedinSearchUrl": "https://www.linkedin.com/search/results/people/?keywords=LMNT%20drinklmnt%20Influencer%20OR%20Partnerships",
+    "contact": "https://drinklmnt.com (Partner Portal / Talent Agencies)",
+    "priority": "Tier 2: High Fit",
+    "subject": "US/UK Creator Roster for LMNT",
+    "emailBody": "Hi LMNT Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (Lexie Limitless, RyanTwomey & Through My Lens (12 videos)) and it looks like a strong fit for outdoor and road travel audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
+    "status": "Portal Application"
+  },
+  {
+    "id": 17,
+    "brand": "Revolut",
+    "vertical": "Global Travel Banking",
+    "evidence": "7 Travel Creators (11 videos: Drew Binsky, Best Ever Food Review, Bucket List Family)",
+    "decisionMakers": "• Search LinkedIn: Revolut Influencer Marketing / Growth Partnerships",
+    "linkedinSearchUrl": "https://www.linkedin.com/search/results/people/?keywords=Revolut%20Influencer%20Marketing%20OR%20Partnerships",
+    "contact": "https://www.revolut.com (Creator & Affiliate Program)",
+    "priority": "Tier 2: Enterprise",
+    "subject": "US/UK Creator Roster for Revolut",
+    "emailBody": "Hi Revolut Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (7 international travel creators (11 videos)) and it looks like a strong fit for global travel audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
+    "status": "LinkedIn Outreach"
+  },
+  {
+    "id": 18,
+    "brand": "BLUETTI",
+    "vertical": "Portable Power Stations",
+    "evidence": "Work Less Enjoy Life More (WLELM20265)",
+    "decisionMakers": "• Search LinkedIn: BLUETTI North America Influencer & Affiliate Manager",
+    "linkedinSearchUrl": "https://www.linkedin.com/search/results/people/?keywords=BLUETTI%20Influencer%20OR%20Affiliate%20OR%20Marketing",
+    "contact": "https://www.bluettipower.com (Creator / CJ Affiliate Program)",
+    "priority": "Tier 2: High Fit",
+    "subject": "US/UK Creator Roster for BLUETTI",
+    "emailBody": "Hi BLUETTI Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (Work Less Enjoy Life More truck camper spot) and it looks like a strong fit for RV and overlanding audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
+    "status": "Portal Application"
   }
 ];
