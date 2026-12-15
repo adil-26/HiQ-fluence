@@ -2,10 +2,13 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { creatorsData, type CreatorLead } from "@/lib/creators-data";
+import { protoarcCreatorsData } from "@/lib/protoarc-data";
 import {
   buildPitchFromBrief,
   defaultCepticsBrief,
+  defaultProtoarcBrief,
   extractPrimaryEmail,
+  type CampaignKey,
   type PitchBrief,
 } from "@/lib/pitch-builder";
 import { ArrowUpRight, Check } from "@/components/icons";
@@ -19,6 +22,32 @@ type FirefliesMeeting = {
   overview: string;
   actionItems: string[];
   keywords: string[];
+};
+
+const CAMPAIGNS: Record<
+  CampaignKey,
+  {
+    label: string;
+    subtitle: string;
+    csvName: string;
+    creators: CreatorLead[];
+    defaultBrief: PitchBrief;
+  }
+> = {
+  protoarc: {
+    label: "ProtoArc · 50 Desk Setup Creators",
+    subtitle: "USA desk setup, ergonomic & WFH creators (10K–100K view sweet spot)",
+    csvName: "ProtoArc_50_Creator_Pitches.csv",
+    creators: protoarcCreatorsData,
+    defaultBrief: defaultProtoarcBrief,
+  },
+  ceptics: {
+    label: "Ceptics · 70 Travel Creators",
+    subtitle: "USA & Canada travel vlog, hitchhiking, vanlife & sailing creators",
+    csvName: "Ceptics_70_Creator_Pitches.csv",
+    creators: creatorsData,
+    defaultBrief: defaultCepticsBrief,
+  },
 };
 
 function formatSubs(value: number): string {
@@ -40,6 +69,9 @@ function formatMeetingDate(value: number | string | null): string {
 }
 
 export function PitchStudioClient() {
+  const [campaign, setCampaign] = useState<CampaignKey>("protoarc");
+  const activeCampaign = CAMPAIGNS[campaign];
+
   const [serverKeyConfigured, setServerKeyConfigured] = useState<boolean | null>(
     null,
   );
@@ -50,17 +82,24 @@ export function PitchStudioClient() {
   const [meetings, setMeetings] = useState<FirefliesMeeting[]>([]);
   const [selectedMeetingId, setSelectedMeetingId] = useState<string | null>(null);
 
-  const [brief, setBrief] = useState<PitchBrief>(defaultCepticsBrief);
+  const [briefs, setBriefs] = useState<Record<CampaignKey, PitchBrief>>({
+    protoarc: defaultProtoarcBrief,
+    ceptics: defaultCepticsBrief,
+  });
+  const brief = briefs[campaign];
 
   const [search, setSearch] = useState("");
-  const [countryFilter, setCountryFilter] = useState<"All" | "USA" | "Canada">("All");
+  const [secondaryFilter, setSecondaryFilter] = useState<string>("All");
   const [statusFilter, setStatusFilter] = useState<
     "All" | "Ready to Pitch" | "Reveal Email on YT" | "Do Not Pitch"
   >("All");
-  const [selectedId, setSelectedId] = useState<number>(creatorsData[0]?.id ?? 1);
+  const [selectedIds, setSelectedIds] = useState<Record<CampaignKey, number>>({
+    protoarc: protoarcCreatorsData[0]?.id ?? 1,
+    ceptics: creatorsData[0]?.id ?? 1,
+  });
 
   const [overrides, setOverrides] = useState<
-    Record<number, { subject: string; body: string }>
+    Record<string, { subject: string; body: string }>
   >({});
   const [copiedType, setCopiedType] = useState<"subject" | "body" | "csv" | null>(
     null,
@@ -75,16 +114,44 @@ export function PitchStudioClient() {
       .catch(() => setServerKeyConfigured(false));
   }, []);
 
+  function switchCampaign(next: CampaignKey) {
+    setCampaign(next);
+    setSearch("");
+    setSecondaryFilter("All");
+    setStatusFilter("All");
+  }
+
+  function updateBrief(updater: (prev: PitchBrief) => PitchBrief) {
+    setBriefs((prev) => ({
+      ...prev,
+      [campaign]: updater(prev[campaign]),
+    }));
+  }
+
+  const secondaryOptions =
+    campaign === "protoarc"
+      ? (["All", "Tier 1", "Tier 2", "Tier 3"] as const)
+      : (["All", "USA", "Canada"] as const);
+
   const filteredCreators = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return creatorsData.filter((c) => {
-      if (countryFilter !== "All" && c.country !== countryFilter) return false;
-      if (statusFilter === "Ready to Pitch" && c.status !== "Ready to Pitch") {
+    return activeCampaign.creators.filter((c) => {
+      if (secondaryFilter !== "All") {
+        if (campaign === "protoarc") {
+          if (!c.category.startsWith(secondaryFilter)) return false;
+        } else if (c.country !== secondaryFilter) {
+          return false;
+        }
+      }
+      if (
+        statusFilter === "Ready to Pitch" &&
+        !c.status.toLowerCase().includes("ready")
+      ) {
         return false;
       }
       if (
         statusFilter === "Reveal Email on YT" &&
-        c.status !== "Reveal Email on YT"
+        !c.status.toLowerCase().includes("reveal")
       ) {
         return false;
       }
@@ -99,21 +166,24 @@ export function PitchStudioClient() {
         c.name.toLowerCase().includes(q) ||
         c.category.toLowerCase().includes(q) ||
         c.focus.toLowerCase().includes(q) ||
+        c.sponsor.toLowerCase().includes(q) ||
         c.contact.toLowerCase().includes(q)
       );
     });
-  }, [search, countryFilter, statusFilter]);
+  }, [activeCampaign.creators, campaign, search, secondaryFilter, statusFilter]);
 
   const selectedCreator: CreatorLead =
-    creatorsData.find((c) => c.id === selectedId) ??
+    activeCampaign.creators.find((c) => c.id === selectedIds[campaign]) ??
     filteredCreators[0] ??
-    creatorsData[0];
+    activeCampaign.creators[0];
+
+  const overrideKey = `${campaign}:${selectedCreator.id}`;
 
   const activeDraft = useMemo(() => {
-    const custom = overrides[selectedCreator.id];
+    const custom = overrides[overrideKey];
     if (custom) return custom;
-    return buildPitchFromBrief(selectedCreator, brief);
-  }, [overrides, selectedCreator, brief]);
+    return buildPitchFromBrief(selectedCreator, brief, campaign);
+  }, [overrides, overrideKey, selectedCreator, brief, campaign]);
 
   const primaryEmail = extractPrimaryEmail(selectedCreator.contact);
 
@@ -155,7 +225,7 @@ export function PitchStudioClient() {
     const summaryText =
       meeting.shortSummary || meeting.overview || meeting.actionItems.slice(0, 2).join(" ");
     const firstSentence = summaryText.split(/(?<=[.!?])\s+/)[0]?.trim() || "";
-    setBrief((prev) => ({
+    updateBrief((prev) => ({
       ...prev,
       meetingNotes: firstSentence.slice(0, 140),
     }));
@@ -164,7 +234,7 @@ export function PitchStudioClient() {
   function updateDraftField(field: "subject" | "body", value: string) {
     setOverrides((prev) => ({
       ...prev,
-      [selectedCreator.id]: {
+      [overrideKey]: {
         subject: field === "subject" ? value : activeDraft.subject,
         body: field === "body" ? value : activeDraft.body,
       },
@@ -172,7 +242,15 @@ export function PitchStudioClient() {
   }
 
   function applyBriefToAll() {
-    setOverrides({});
+    setOverrides((prev) => {
+      const next: Record<string, { subject: string; body: string }> = {};
+      for (const [k, v] of Object.entries(prev)) {
+        if (!k.startsWith(`${campaign}:`)) {
+          next[k] = v;
+        }
+      }
+      return next;
+    });
   }
 
   async function copyText(text: string, type: "subject" | "body") {
@@ -189,8 +267,8 @@ export function PitchStudioClient() {
     const headers = [
       "#",
       "Creator",
-      "Country",
-      "Category",
+      "Location",
+      "Category / Tier",
       "Contact",
       "Status",
       "Subject",
@@ -200,7 +278,9 @@ export function PitchStudioClient() {
       `"${String(v).replace(/"/g, '""')}"`;
 
     const rows = filteredCreators.map((c) => {
-      const draft = overrides[c.id] ?? buildPitchFromBrief(c, brief);
+      const draft =
+        overrides[`${campaign}:${c.id}`] ??
+        buildPitchFromBrief(c, brief, campaign);
       return [
         c.id,
         c.name,
@@ -220,7 +300,7 @@ export function PitchStudioClient() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "Ceptics_70_Creator_Pitches.csv";
+    a.download = activeCampaign.csvName;
     a.click();
     URL.revokeObjectURL(url);
     setCopiedType("csv");
@@ -235,6 +315,33 @@ export function PitchStudioClient() {
 
   return (
     <div className="space-y-12">
+      {/* 0. Campaign Switcher */}
+      <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-ink/15 bg-paper p-5">
+        <div>
+          <p className="eyebrow text-slate">Active Outreach Sheet</p>
+          <p className="mt-1 text-sm text-slate">{activeCampaign.subtitle}</p>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {(["protoarc", "ceptics"] as const).map((key) => {
+            const active = campaign === key;
+            return (
+              <button
+                key={key}
+                type="button"
+                onClick={() => switchCampaign(key)}
+                className={`rounded-full px-4 py-2 text-xs font-medium transition-colors ${
+                  active
+                    ? "bg-ink text-paper"
+                    : "border border-ink/20 bg-paper text-ink hover:border-ink"
+                }`}
+              >
+                {CAMPAIGNS[key].label}
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
       {/* 1. Fireflies API & Campaign Brief */}
       <section className="rounded-2xl border border-ink/15 bg-paper-2/45 p-6 md:p-8">
         <div className="flex flex-wrap items-start justify-between gap-4">
@@ -249,7 +356,8 @@ export function PitchStudioClient() {
                 hiqfluence-site/.env.local
               </code>{" "}
               or for this browser session only) to pull meeting transcripts and feed
-              them straight into your 70 creator pitch templates.
+              them straight into your {activeCampaign.creators.length} creator pitch
+              templates.
             </p>
           </div>
           <span
@@ -297,7 +405,7 @@ export function PitchStudioClient() {
               type="text"
               value={keyword}
               onChange={(e) => setKeyword(e.target.value)}
-              placeholder="e.g. Ceptics, travel, creator"
+              placeholder="e.g. ProtoArc, Ceptics, creator"
               className="mt-2 w-full rounded-xl border border-ink/20 bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-slate/50 focus:border-ink focus:outline-none"
             />
           </div>
@@ -370,7 +478,7 @@ export function PitchStudioClient() {
               type="text"
               value={brief.brandName}
               onChange={(e) =>
-                setBrief((b) => ({ ...b, brandName: e.target.value }))
+                updateBrief((b) => ({ ...b, brandName: e.target.value }))
               }
               className="mt-1.5 w-full rounded-xl border border-ink/20 bg-paper px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
             />
@@ -383,7 +491,7 @@ export function PitchStudioClient() {
               type="text"
               value={brief.productFocus}
               onChange={(e) =>
-                setBrief((b) => ({ ...b, productFocus: e.target.value }))
+                updateBrief((b) => ({ ...b, productFocus: e.target.value }))
               }
               className="mt-1.5 w-full rounded-xl border border-ink/20 bg-paper px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
             />
@@ -396,7 +504,7 @@ export function PitchStudioClient() {
               type="text"
               value={brief.slotFormat}
               onChange={(e) =>
-                setBrief((b) => ({ ...b, slotFormat: e.target.value }))
+                updateBrief((b) => ({ ...b, slotFormat: e.target.value }))
               }
               className="mt-1.5 w-full rounded-xl border border-ink/20 bg-paper px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
             />
@@ -409,7 +517,7 @@ export function PitchStudioClient() {
               type="text"
               value={brief.kitOffer}
               onChange={(e) =>
-                setBrief((b) => ({ ...b, kitOffer: e.target.value }))
+                updateBrief((b) => ({ ...b, kitOffer: e.target.value }))
               }
               className="mt-1.5 w-full rounded-xl border border-ink/20 bg-paper px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
             />
@@ -423,7 +531,7 @@ export function PitchStudioClient() {
                 type="text"
                 value={brief.ctaLine}
                 onChange={(e) =>
-                  setBrief((b) => ({ ...b, ctaLine: e.target.value }))
+                  updateBrief((b) => ({ ...b, ctaLine: e.target.value }))
                 }
                 className="col-span-2 rounded-xl border border-ink/20 bg-paper px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
               />
@@ -431,7 +539,7 @@ export function PitchStudioClient() {
                 type="text"
                 value={brief.senderName}
                 onChange={(e) =>
-                  setBrief((b) => ({ ...b, senderName: e.target.value }))
+                  updateBrief((b) => ({ ...b, senderName: e.target.value }))
                 }
                 className="rounded-xl border border-ink/20 bg-paper px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
               />
@@ -445,9 +553,9 @@ export function PitchStudioClient() {
               type="text"
               value={brief.meetingNotes}
               onChange={(e) =>
-                setBrief((b) => ({ ...b, meetingNotes: e.target.value }))
+                updateBrief((b) => ({ ...b, meetingNotes: e.target.value }))
               }
-              placeholder="e.g. Q1 North America flyer campaign"
+              placeholder="e.g. Q1 North America desk campaign"
               className="mt-1.5 w-full rounded-xl border border-ink/20 bg-paper px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
             />
           </div>
@@ -455,9 +563,10 @@ export function PitchStudioClient() {
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
           <p className="text-xs text-slate">
-            Default Ceptics values keep your 70 handcrafted Excel hooks &amp; pitches
+            Default {activeCampaign.defaultBrief.brandName} values keep your{" "}
+            {activeCampaign.creators.length} handcrafted Excel hooks &amp; pitches
             verbatim. Edit any brief field above to apply a Fireflies meeting angle
-            across all 69 pitchable creators.
+            across the roster.
           </p>
           <button
             type="button"
@@ -469,7 +578,7 @@ export function PitchStudioClient() {
         </div>
       </section>
 
-      {/* 2. 70-Creator Queue & Live Mail Composer */}
+      {/* 2. Creator Queue & Live Mail Composer */}
       <section className="grid gap-8 lg:grid-cols-12">
         {/* Left: Creator List */}
         <div className="lg:col-span-5">
@@ -477,7 +586,7 @@ export function PitchStudioClient() {
             <div>
               <p className="eyebrow text-slate">02 · Creator Queue</p>
               <h2 className="display mt-2 text-2xl">
-                {filteredCreators.length} of {creatorsData.length} creators
+                {filteredCreators.length} of {activeCampaign.creators.length} creators
               </h2>
             </div>
             <button
@@ -494,22 +603,22 @@ export function PitchStudioClient() {
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search creator, niche, email..."
+              placeholder="Search creator, niche, SKU, email..."
               className="w-full rounded-xl border border-ink/20 bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-slate/50 focus:border-ink focus:outline-none"
             />
             <div className="flex flex-wrap gap-2">
-              {(["All", "USA", "Canada"] as const).map((c) => (
+              {secondaryOptions.map((opt) => (
                 <button
-                  key={c}
+                  key={opt}
                   type="button"
-                  onClick={() => setCountryFilter(c)}
+                  onClick={() => setSecondaryFilter(opt)}
                   className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
-                    countryFilter === c
+                    secondaryFilter === opt
                       ? "bg-ink text-paper"
                       : "border border-ink/15 bg-paper text-slate hover:border-ink/40"
                   }`}
                 >
-                  {c}
+                  {opt}
                 </button>
               ))}
               {(
@@ -519,20 +628,22 @@ export function PitchStudioClient() {
                   "Reveal Email on YT",
                   "Do Not Pitch",
                 ] as const
-              ).map((s) => (
-                <button
-                  key={s}
-                  type="button"
-                  onClick={() => setStatusFilter(s)}
-                  className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
-                    statusFilter === s
-                      ? "bg-lime text-ink"
-                      : "border border-ink/15 bg-paper text-slate hover:border-ink/40"
-                  }`}
-                >
-                  {s}
-                </button>
-              ))}
+              )
+                .filter((s) => !(campaign === "protoarc" && s === "Do Not Pitch"))
+                .map((s) => (
+                  <button
+                    key={s}
+                    type="button"
+                    onClick={() => setStatusFilter(s)}
+                    className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+                      statusFilter === s
+                        ? "bg-lime text-ink"
+                        : "border border-ink/15 bg-paper text-slate hover:border-ink/40"
+                    }`}
+                  >
+                    {s}
+                  </button>
+                ))}
             </div>
           </div>
 
@@ -545,7 +656,9 @@ export function PitchStudioClient() {
                 <button
                   key={c.id}
                   type="button"
-                  onClick={() => setSelectedId(c.id)}
+                  onClick={() =>
+                    setSelectedIds((prev) => ({ ...prev, [campaign]: c.id }))
+                  }
                   className={`w-full rounded-xl border p-3.5 text-left transition-colors ${
                     active
                       ? "border-ink bg-ink text-paper"
@@ -595,7 +708,8 @@ export function PitchStudioClient() {
                 </h3>
                 <p className="mt-1 text-xs text-slate">
                   {formatSubs(selectedCreator.subscribers)} subs ·{" "}
-                  {selectedCreator.viewRange} views · Last sponsor:{" "}
+                  {selectedCreator.viewRange} views ·{" "}
+                  {campaign === "protoarc" ? "Matched SKU:" : "Last sponsor:"}{" "}
                   {selectedCreator.sponsor}
                 </p>
               </div>
