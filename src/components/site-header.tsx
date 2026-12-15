@@ -10,6 +10,7 @@ const nav = [
   { href: "/services", label: "Services" },
   { href: "/approach", label: "Approach" },
   { href: "/insights", label: "Insights" },
+  { href: "/brand-sheets", label: "Brand Details" },
   { href: "/pitch-studio", label: "Pitch Studio" },
   { href: "/contact", label: "Contact" },
 ];

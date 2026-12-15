@@ -4,7 +4,7 @@ import { articles } from "@/lib/content";
 const base = "https://hiqfluence.example";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticRoutes = ["", "/services", "/approach", "/insights", "/pitch-studio", "/contact", "/privacy"].map(
+  const staticRoutes = ["", "/services", "/approach", "/insights", "/brand-sheets", "/pitch-studio", "/contact", "/privacy"].map(
     (route) => ({
       url: `${base}${route}`,
       lastModified: new Date("2026-12-09"),
