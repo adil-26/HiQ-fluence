@@ -34,8 +34,8 @@ export function SiteHeader() {
     pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-ink/95 text-paper backdrop-blur-md">
-      <div className="shell flex h-16 items-center justify-between gap-5 md:h-[74px]">
+    <header className="sticky top-0 z-50 border-b border-white/[0.08] bg-[#050814]/75 text-paper backdrop-blur-2xl">
+      <div className="shell flex h-16 items-center justify-between gap-5 md:h-[70px]">
         <Logo />
 
         <nav aria-label="Primary" className="hidden items-center gap-0.5 md:flex">
@@ -44,10 +44,10 @@ export function SiteHeader() {
               key={item.href}
               href={item.href}
               aria-current={isActive(item.href) ? "page" : undefined}
-              className={`rounded-full px-3.5 py-2 text-[0.9rem] transition-colors duration-200 ${
+              className={`rounded-full px-3.5 py-1.5 text-[0.86rem] transition-all duration-200 ${
                 isActive(item.href)
-                  ? "bg-white/10 text-paper"
-                  : "text-paper/65 hover:bg-white/5 hover:text-paper"
+                  ? "border border-white/15 bg-white/[0.1] text-paper shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]"
+                  : "text-paper/65 hover:bg-white/[0.06] hover:text-paper"
               }`}
             >
               {item.label}
@@ -56,19 +56,11 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <span className="hidden items-center gap-2 text-[0.7rem] font-medium uppercase tracking-[0.13em] text-paper/45 xl:flex">
-            <span className="relative flex size-1.5">
-              <span className="absolute inline-flex size-full animate-ping rounded-full bg-lime opacity-60" />
-              <span className="relative inline-flex size-1.5 rounded-full bg-lime" />
-            </span>
-            Booking Q1 2027
-          </span>
-
           <Link
             href="/contact"
-            className="btn btn-lime hidden !min-h-0 !px-5 !py-2.5 !text-[0.84rem] md:inline-flex"
+            className="btn btn-lime hidden !min-h-0 !px-4 !py-2 !text-[0.82rem] md:inline-flex"
           >
-            <span>Discuss a campaign</span>
+            <span>Book Shortlist</span>
             <ArrowUpRight className="arrow size-3.5" />
           </Link>
 
@@ -103,7 +95,7 @@ export function SiteHeader() {
 
       <div
         id="mobile-menu"
-        className={`overflow-hidden border-t border-white/10 bg-ink transition-[max-height,opacity] duration-300 md:hidden ${
+        className={`overflow-hidden border-t border-white/10 bg-[#050814]/95 backdrop-blur-2xl transition-[max-height,opacity] duration-300 md:hidden ${
           open ? "max-h-[26rem] opacity-100" : "max-h-0 opacity-0"
         }`}
       >
