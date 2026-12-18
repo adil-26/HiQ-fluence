@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { creatorsData, type CreatorLead } from "@/lib/creators-data";
 import { protoarcCreatorsData } from "@/lib/protoarc-data";
+import { techLineupData, type TechLineupRow } from "@/lib/tech-lineup-data";
 import {
   tech5AuditData,
   techBrandLeadsData,
@@ -14,26 +15,28 @@ import { extractPrimaryEmail } from "@/lib/pitch-builder";
 import { ArrowUpRight, Check } from "@/components/icons";
 
 type SheetTab =
+  | "tech-lineup"
+  | "travel-creators"
+  | "protoarc-creators"
   | "tech-brands"
   | "travel-brands"
-  | "protoarc-creators"
-  | "travel-creators"
   | "tech5-audit"
   | "raw-api";
 
 const SHEET_TABS: Array<{ id: SheetTab; label: string; count: string }> = [
+  { id: "tech-lineup", label: "Tech Lineup · 50K–100K", count: String(techLineupData.length) },
+  { id: "travel-creators", label: "Travel Niche · Creators", count: String(creatorsData.length) },
+  { id: "protoarc-creators", label: "ProtoArc Sheet", count: String(protoarcCreatorsData.length) },
   { id: "tech-brands", label: "Tech & Desk Brand Leads", count: String(techBrandLeadsData.length) },
   { id: "travel-brands", label: "Travel Brand Leads", count: String(travelBrandLeadsData.length) },
-  { id: "protoarc-creators", label: "ProtoArc Creators (Sheet)", count: String(protoarcCreatorsData.length) },
-  { id: "travel-creators", label: "Travel Creators (Sheet)", count: String(creatorsData.length) },
   { id: "tech5-audit", label: "5 Tech Channels Audit", count: String(tech5AuditData.length) },
   { id: "raw-api", label: "Raw YouTube API Scraping", count: String(rawApiEvidenceData.length) },
 ];
 
-function formatSubs(value: number): string {
+function formatNum(value: number | undefined): string {
   if (!value) return "—";
   if (value >= 1_000_000) return `${(value / 1_000_000).toFixed(1)}M`;
-  if (value >= 1_000) return `${Math.round(value / 1_000)}K`;
+  if (value >= 1_000) return `${(value / 1_000).toFixed(1)}K`;
   return String(value);
 }
 
@@ -57,15 +60,19 @@ type ModalPreview = {
   contact: string;
   subject: string;
   body: string;
+  followUpEmail?: string;
+  igDm?: string;
 };
 
 export function BrandSheetsClient() {
-  const [tab, setTab] = useState<SheetTab>("tech-brands");
+  const [tab, setTab] = useState<SheetTab>("tech-lineup");
   const [search, setSearch] = useState("");
   const [nicheFilter, setNicheFilter] = useState("All");
-  const [tierOrCountry, setTierOrCountry] = useState("All");
-  const [statusFilter, setStatusFilter] = useState("All");
+  const [bandOrTier, setBandOrTier] = useState("All");
+  const [uploaderOrStatus, setUploaderOrStatus] = useState("All");
+  const [brandTargetFilter, setBrandTargetFilter] = useState("All");
   const [onlyDirectEmail, setOnlyDirectEmail] = useState(false);
+  const [onlyHasIg, setOnlyHasIg] = useState(false);
 
   // Raw API specific filters
   const [rawDataset, setRawDataset] = useState<"All" | "Travel 70" | "ProtoArc 50" | "5 Tech Channels">("All");
@@ -73,15 +80,18 @@ export function BrandSheetsClient() {
   const [rawCreatorFilter, setRawCreatorFilter] = useState("All");
 
   const [preview, setPreview] = useState<ModalPreview | null>(null);
+  const [modalTab, setModalTab] = useState<"initial" | "followup" | "ig">("initial");
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   function switchTab(next: SheetTab) {
     setTab(next);
     setSearch("");
     setNicheFilter("All");
-    setTierOrCountry("All");
-    setStatusFilter("All");
+    setBandOrTier("All");
+    setUploaderOrStatus("All");
+    setBrandTargetFilter("All");
     setOnlyDirectEmail(false);
+    setOnlyHasIg(false);
     setRawDataset("All");
     setRawSignal("All");
     setRawCreatorFilter("All");
@@ -97,21 +107,27 @@ export function BrandSheetsClient() {
     }
   }
 
-  // Distinct niches/verticals for current tab
+  function openModal(item: ModalPreview, initialMode: "initial" | "followup" = "initial") {
+    setModalTab(initialMode);
+    setPreview(item);
+  }
+
+  const techLineupNiches = useMemo(
+    () => ["All", ...Array.from(new Set(techLineupData.map((r) => r.niche)))],
+    [],
+  );
+  const travelNiches = useMemo(
+    () => ["All", ...Array.from(new Set(creatorsData.map((c) => c.niche || c.category)))],
+    [],
+  );
+  const protoarcNiches = useMemo(
+    () => ["All", ...Array.from(new Set(protoarcCreatorsData.map((c) => c.niche || c.category)))],
+    [],
+  );
   const brandVerticals = useMemo(() => {
     const src = tab === "travel-brands" ? travelBrandLeadsData : techBrandLeadsData;
     return ["All", ...Array.from(new Set(src.map((b) => b.vertical)))];
   }, [tab]);
-
-  const protoarcNiches = useMemo(() => {
-    const set = new Set(protoarcCreatorsData.map((c) => c.niche || c.category));
-    return ["All", ...Array.from(set)];
-  }, []);
-
-  const travelNiches = useMemo(() => {
-    const set = new Set(creatorsData.map((c) => c.niche || c.category));
-    return ["All", ...Array.from(set)];
-  }, []);
 
   const rawCreatorsList = useMemo(() => {
     const src =
@@ -121,26 +137,27 @@ export function BrandSheetsClient() {
     return ["All", ...Array.from(new Set(src.map((r) => r.creator)))];
   }, [rawDataset]);
 
-  // Filtered datasets
-  const filteredBrands: BrandLead[] = useMemo(() => {
-    const src = tab === "travel-brands" ? travelBrandLeadsData : techBrandLeadsData;
+  const filteredTechLineup: TechLineupRow[] = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return src.filter((b) => {
-      if (nicheFilter !== "All" && b.vertical !== nicheFilter) return false;
-      if (tierOrCountry !== "All" && !b.priority.startsWith(tierOrCountry)) return false;
-      if (statusFilter !== "All" && b.status !== statusFilter) return false;
-      if (onlyDirectEmail && !extractPrimaryEmail(b.contact)) return false;
+    return techLineupData.filter((r) => {
+      if (brandTargetFilter !== "All" && r.brandTarget !== brandTargetFilter) return false;
+      if (nicheFilter !== "All" && r.niche !== nicheFilter) return false;
+      if (bandOrTier !== "All" && r.viewBand !== bandOrTier) return false;
+      if (uploaderOrStatus !== "All" && r.uploaderTier !== uploaderOrStatus) return false;
+      if (onlyDirectEmail && !extractPrimaryEmail(r.contact)) return false;
+      if (onlyHasIg && !r.igHandle) return false;
       if (!q) return true;
       return (
-        b.brand.toLowerCase().includes(q) ||
-        b.vertical.toLowerCase().includes(q) ||
-        b.evidence.toLowerCase().includes(q) ||
-        b.decisionMakers.toLowerCase().includes(q) ||
-        b.contact.toLowerCase().includes(q) ||
-        b.subject.toLowerCase().includes(q)
+        r.name.toLowerCase().includes(q) ||
+        r.niche.toLowerCase().includes(q) ||
+        r.subNiche.toLowerCase().includes(q) ||
+        r.contact.toLowerCase().includes(q) ||
+        r.igHandle.toLowerCase().includes(q) ||
+        r.lastSponsors.toLowerCase().includes(q) ||
+        r.matchedProduct.toLowerCase().includes(q)
       );
     });
-  }, [tab, search, nicheFilter, tierOrCountry, statusFilter, onlyDirectEmail]);
+  }, [brandTargetFilter, nicheFilter, bandOrTier, uploaderOrStatus, onlyDirectEmail, onlyHasIg, search]);
 
   const filteredCreators: CreatorLead[] = useMemo(() => {
     const src = tab === "protoarc-creators" ? protoarcCreatorsData : creatorsData;
@@ -148,27 +165,47 @@ export function BrandSheetsClient() {
     return src.filter((c) => {
       const cNiche = c.niche || c.category;
       if (nicheFilter !== "All" && cNiche !== nicheFilter) return false;
-      if (tierOrCountry !== "All") {
-        if (tab === "protoarc-creators") {
-          if (!(c.tier || c.category).startsWith(tierOrCountry)) return false;
-        } else if (c.country !== tierOrCountry) {
+      if (bandOrTier !== "All") {
+        if (tab === "travel-creators" && (bandOrTier === "USA" || bandOrTier === "Canada")) {
+          if (c.country !== bandOrTier) return false;
+        } else if ((c.viewBand || "") !== bandOrTier) {
           return false;
         }
       }
-      if (statusFilter !== "All" && c.status !== statusFilter) return false;
+      if (uploaderOrStatus !== "All" && (c.uploaderTier || "") !== uploaderOrStatus) return false;
       if (onlyDirectEmail && !extractPrimaryEmail(c.contact)) return false;
+      if (onlyHasIg && !c.igHandle) return false;
       if (!q) return true;
       return (
         c.name.toLowerCase().includes(q) ||
         cNiche.toLowerCase().includes(q) ||
         c.contact.toLowerCase().includes(q) ||
+        (c.igHandle || "").toLowerCase().includes(q) ||
         c.sponsor.toLowerCase().includes(q) ||
         (c.apiSponsors12Mo || "").toLowerCase().includes(q) ||
-        c.focus.toLowerCase().includes(q) ||
         c.subject.toLowerCase().includes(q)
       );
     });
-  }, [tab, search, nicheFilter, tierOrCountry, statusFilter, onlyDirectEmail]);
+  }, [tab, search, nicheFilter, bandOrTier, uploaderOrStatus, onlyDirectEmail, onlyHasIg]);
+
+  const filteredBrands: BrandLead[] = useMemo(() => {
+    const src = tab === "travel-brands" ? travelBrandLeadsData : techBrandLeadsData;
+    const q = search.trim().toLowerCase();
+    return src.filter((b) => {
+      if (nicheFilter !== "All" && b.vertical !== nicheFilter) return false;
+      if (bandOrTier !== "All" && !b.priority.startsWith(bandOrTier)) return false;
+      if (uploaderOrStatus !== "All" && b.status !== uploaderOrStatus) return false;
+      if (onlyDirectEmail && !extractPrimaryEmail(b.contact)) return false;
+      if (!q) return true;
+      return (
+        b.brand.toLowerCase().includes(q) ||
+        b.vertical.toLowerCase().includes(q) ||
+        b.evidence.toLowerCase().includes(q) ||
+        b.decisionMakers.toLowerCase().includes(q) ||
+        b.contact.toLowerCase().includes(q)
+      );
+    });
+  }, [tab, search, nicheFilter, bandOrTier, uploaderOrStatus, onlyDirectEmail]);
 
   const filteredTech5 = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -198,14 +235,24 @@ export function BrandSheetsClient() {
   }, [rawDataset, rawSignal, rawCreatorFilter, search]);
 
   function handleExportCsv() {
-    if (tab === "tech-brands" || tab === "travel-brands") {
+    if (tab === "tech-lineup") {
+      downloadCsv(
+        "Tech_Creators_Top_To_Bottom_50K_100K_Lineup.csv",
+        [
+          "Rank", "Brand Target", "Creator", "Niche", "View Band", "Median Views", "Avg Views",
+          "% in 50K-100K", "Upload Consistency", "Uploads 90d", "Email / Contact", "Instagram",
+          "Last Sponsors", "Follow-Up Email", "IG DM",
+        ],
+        filteredTechLineup.map((r) => [
+          r.rank, r.brandTarget, r.name, r.niche, r.viewBand, r.medianViews, r.avgViews,
+          `${r.in50to100kPct}%`, r.uploaderTier, r.uploads90d, r.contact, r.igHandle,
+          r.lastSponsors, r.followUpEmail, r.igDmFollowUp,
+        ]),
+      );
+    } else if (tab === "tech-brands" || tab === "travel-brands") {
       downloadCsv(
         tab === "travel-brands" ? "Travel_Brand_Leads.csv" : "Tech_Desk_Brand_Leads.csv",
-        [
-          "#", "Brand", "Vertical", "Sponsored Creators & Evidence",
-          "Decision-Makers", "LinkedIn Search", "Email / Portal",
-          "Priority", "Subject", "Pitch Email", "Status",
-        ],
+        ["#", "Brand", "Vertical", "Sponsored Creators", "Decision-Makers", "LinkedIn", "Email / Portal", "Priority", "Subject", "Pitch", "Status"],
         filteredBrands.map((b) => [
           b.id, b.brand, b.vertical, b.evidence, b.decisionMakers,
           b.linkedinSearchUrl, b.contact, b.priority, b.subject, b.emailBody, b.status,
@@ -213,16 +260,16 @@ export function BrandSheetsClient() {
       );
     } else if (tab === "protoarc-creators" || tab === "travel-creators") {
       downloadCsv(
-        tab === "protoarc-creators" ? "ProtoArc_50_Sheet.csv" : "Travel_70_Sheet.csv",
+        tab === "protoarc-creators" ? "ProtoArc_50_Sheet.csv" : "Travel_70_Niche_Sheet.csv",
         [
-          "#", "Creator", "Location", "Niche", "Tier/Floor", "Channel URL",
-          "Contact", "Subscribers", "Views", "Sponsor / Matched SKU",
-          "12-Mo YouTube API Sponsors", "Subject", "Pitch Email", "Status",
+          "#", "Creator", "Location", "Niche", "View Band", "Median Views", "Avg Views",
+          "Upload Consistency", "Uploads 90d", "Contact", "Instagram", "Last Sponsors",
+          "12-Mo Raw API", "Subject", "Pitch Email", "Follow-Up Email", "Status",
         ],
         filteredCreators.map((c) => [
-          c.id, c.name, c.country, c.niche || c.category, c.tier || "",
-          c.channelUrl, c.contact, c.subscribers, c.viewRange, c.sponsor,
-          c.apiSponsors12Mo || "", c.subject, c.emailBody, c.status,
+          c.id, c.name, c.country, c.niche || c.category, c.viewBand || "", c.medianViews || 0,
+          c.avgViews || 0, c.uploaderTier || "", c.uploads90d || 0, c.contact, c.igHandle || "",
+          c.sponsor, c.apiSponsors12Mo || "", c.subject, c.emailBody, c.followUpEmail || "", c.status,
         ]),
       );
     } else if (tab === "tech5-audit") {
@@ -249,7 +296,7 @@ export function BrandSheetsClient() {
       {/* Top Sheet Tabs */}
       <div className="rounded-2xl border border-ink/15 bg-paper p-4 md:p-5">
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink/10 pb-3.5">
-          <p className="eyebrow text-slate">Excel Sheets &amp; Raw API Tables</p>
+          <p className="eyebrow text-slate">Excel Sheets, Top-to-Bottom Lineups &amp; Raw API</p>
           <button
             type="button"
             onClick={handleExportCsv}
@@ -290,7 +337,7 @@ export function BrandSheetsClient() {
 
         {/* Filter Toolbar */}
         <div className="mt-5 grid gap-3 border-t border-ink/10 pt-4 md:grid-cols-12">
-          <div className="md:col-span-4">
+          <div className="md:col-span-3">
             <label className="block text-[0.65rem] font-medium uppercase tracking-[0.12em] text-slate">
               Search rows
             </label>
@@ -298,10 +345,173 @@ export function BrandSheetsClient() {
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Filter by brand, creator, email, sponsor, code..."
+              placeholder="Creator, brand, IG, email, sponsor..."
               className="mt-1.5 w-full rounded-xl border border-ink/20 bg-paper px-3.5 py-2 text-sm text-ink placeholder:text-slate/50 focus:border-ink focus:outline-none"
             />
           </div>
+
+          {tab === "tech-lineup" ? (
+            <>
+              <div className="md:col-span-2">
+                <label className="block text-[0.65rem] font-medium uppercase tracking-[0.12em] text-slate">
+                  Brand Target
+                </label>
+                <select
+                  value={brandTargetFilter}
+                  onChange={(e) => setBrandTargetFilter(e.target.value)}
+                  className="mt-1.5 w-full rounded-xl border border-ink/20 bg-paper px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
+                >
+                  <option value="All">ProtoArc + Chillblast</option>
+                  <option value="ProtoArc (USA)">ProtoArc (USA)</option>
+                  <option value="Chillblast (UK)">Chillblast (UK)</option>
+                </select>
+              </div>
+              <div className="md:col-span-2">
+                <label className="block text-[0.65rem] font-medium uppercase tracking-[0.12em] text-slate">
+                  Niche
+                </label>
+                <select
+                  value={nicheFilter}
+                  onChange={(e) => setNicheFilter(e.target.value)}
+                  className="mt-1.5 w-full rounded-xl border border-ink/20 bg-paper px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
+                >
+                  {techLineupNiches.map((n) => (
+                    <option key={n} value={n}>{n}</option>
+                  ))}
+                </select>
+              </div>
+              <div className="md:col-span-2">
+                <label className="block text-[0.65rem] font-medium uppercase tracking-[0.12em] text-slate">
+                  View Consistency
+                </label>
+                <select
+                  value={bandOrTier}
+                  onChange={(e) => setBandOrTier(e.target.value)}
+                  className="mt-1.5 w-full rounded-xl border border-ink/20 bg-paper px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
+                >
+                  <option value="All">All View Bands</option>
+                  <option value="50K–100K Constant">50K–100K Constant</option>
+                  <option value="25K–50K Rising">25K–50K Rising</option>
+                  <option value="100K+ Constant">100K+ Constant</option>
+                  <option value="Under 25K">Under 25K</option>
+                  <option value="No Recent Long-Form">No Recent Long-Form</option>
+                </select>
+              </div>
+              <div className="md:col-span-2">
+                <label className="block text-[0.65rem] font-medium uppercase tracking-[0.12em] text-slate">
+                  Upload Cadence
+                </label>
+                <select
+                  value={uploaderOrStatus}
+                  onChange={(e) => setUploaderOrStatus(e.target.value)}
+                  className="mt-1.5 w-full rounded-xl border border-ink/20 bg-paper px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
+                >
+                  <option value="All">All Uploaders</option>
+                  <option value="Constant (Weekly+)">Constant (Weekly+)</option>
+                  <option value="Constant (Biweekly+)">Constant (Biweekly+)</option>
+                  <option value="Active (Monthly)">Active (Monthly)</option>
+                  <option value="Inactive (&gt;90d)">Inactive (&gt;90d)</option>
+                </select>
+              </div>
+              <div className="flex items-end gap-2 md:col-span-1">
+                <label className="flex cursor-pointer items-center gap-1 py-2 text-xs text-ink">
+                  <input
+                    type="checkbox"
+                    checked={onlyDirectEmail}
+                    onChange={(e) => setOnlyDirectEmail(e.target.checked)}
+                    className="size-3.5 accent-ink"
+                  />
+                  Email
+                </label>
+                <label className="flex cursor-pointer items-center gap-1 py-2 text-xs text-ink">
+                  <input
+                    type="checkbox"
+                    checked={onlyHasIg}
+                    onChange={(e) => setOnlyHasIg(e.target.checked)}
+                    className="size-3.5 accent-ink"
+                  />
+                  IG
+                </label>
+              </div>
+            </>
+          ) : null}
+
+          {(tab === "protoarc-creators" || tab === "travel-creators") ? (
+            <>
+              <div className="md:col-span-3">
+                <label className="block text-[0.65rem] font-medium uppercase tracking-[0.12em] text-slate">
+                  {tab === "travel-creators" ? "Travel Niche" : "Tech / Desk Niche"}
+                </label>
+                <select
+                  value={nicheFilter}
+                  onChange={(e) => setNicheFilter(e.target.value)}
+                  className="mt-1.5 w-full rounded-xl border border-ink/20 bg-paper px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
+                >
+                  {(tab === "protoarc-creators" ? protoarcNiches : travelNiches).map((n) => (
+                    <option key={n} value={n}>{n}</option>
+                  ))}
+                </select>
+              </div>
+              <div className="md:col-span-2">
+                <label className="block text-[0.65rem] font-medium uppercase tracking-[0.12em] text-slate">
+                  {tab === "travel-creators" ? "View Band / Country" : "View Band"}
+                </label>
+                <select
+                  value={bandOrTier}
+                  onChange={(e) => setBandOrTier(e.target.value)}
+                  className="mt-1.5 w-full rounded-xl border border-ink/20 bg-paper px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
+                >
+                  <option value="All">All Bands</option>
+                  {tab === "travel-creators" ? (
+                    <>
+                      <option value="USA">USA Only</option>
+                      <option value="Canada">Canada Only</option>
+                    </>
+                  ) : null}
+                  <option value="50K–100K Constant">50K–100K Constant</option>
+                  <option value="25K–50K Rising">25K–50K Rising</option>
+                  <option value="100K+ Constant">100K+ Constant</option>
+                  <option value="Under 25K">Under 25K</option>
+                </select>
+              </div>
+              <div className="md:col-span-2">
+                <label className="block text-[0.65rem] font-medium uppercase tracking-[0.12em] text-slate">
+                  Upload Cadence
+                </label>
+                <select
+                  value={uploaderOrStatus}
+                  onChange={(e) => setUploaderOrStatus(e.target.value)}
+                  className="mt-1.5 w-full rounded-xl border border-ink/20 bg-paper px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
+                >
+                  <option value="All">All Uploaders</option>
+                  <option value="Constant (Weekly+)">Constant (Weekly+)</option>
+                  <option value="Constant (Biweekly+)">Constant (Biweekly+)</option>
+                  <option value="Active (Monthly)">Active (Monthly)</option>
+                  <option value="Inactive (&gt;90d)">Inactive (&gt;90d)</option>
+                </select>
+              </div>
+              <div className="flex items-end gap-3 md:col-span-2">
+                <label className="flex cursor-pointer items-center gap-1.5 py-2 text-xs text-ink">
+                  <input
+                    type="checkbox"
+                    checked={onlyDirectEmail}
+                    onChange={(e) => setOnlyDirectEmail(e.target.checked)}
+                    className="size-4 accent-ink"
+                  />
+                  Email
+                </label>
+                <label className="flex cursor-pointer items-center gap-1.5 py-2 text-xs text-ink">
+                  <input
+                    type="checkbox"
+                    checked={onlyHasIg}
+                    onChange={(e) => setOnlyHasIg(e.target.checked)}
+                    className="size-4 accent-ink"
+                  />
+                  IG Handle
+                </label>
+              </div>
+            </>
+          ) : null}
 
           {(tab === "tech-brands" || tab === "travel-brands") ? (
             <>
@@ -315,9 +525,7 @@ export function BrandSheetsClient() {
                   className="mt-1.5 w-full rounded-xl border border-ink/20 bg-paper px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
                 >
                   {brandVerticals.map((v) => (
-                    <option key={v} value={v}>
-                      {v}
-                    </option>
+                    <option key={v} value={v}>{v}</option>
                   ))}
                 </select>
               </div>
@@ -326,8 +534,8 @@ export function BrandSheetsClient() {
                   Priority Tier
                 </label>
                 <select
-                  value={tierOrCountry}
-                  onChange={(e) => setTierOrCountry(e.target.value)}
+                  value={bandOrTier}
+                  onChange={(e) => setBandOrTier(e.target.value)}
                   className="mt-1.5 w-full rounded-xl border border-ink/20 bg-paper px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
                 >
                   <option value="All">All Tiers</option>
@@ -340,8 +548,8 @@ export function BrandSheetsClient() {
                   Outreach Status
                 </label>
                 <select
-                  value={statusFilter}
-                  onChange={(e) => setStatusFilter(e.target.value)}
+                  value={uploaderOrStatus}
+                  onChange={(e) => setUploaderOrStatus(e.target.value)}
                   className="mt-1.5 w-full rounded-xl border border-ink/20 bg-paper px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
                 >
                   <option value="All">All Statuses</option>
@@ -350,7 +558,7 @@ export function BrandSheetsClient() {
                   <option value="LinkedIn Outreach">LinkedIn Outreach</option>
                 </select>
               </div>
-              <div className="flex items-end md:col-span-1">
+              <div className="flex items-end md:col-span-2">
                 <label className="flex cursor-pointer items-center gap-1.5 py-2 text-xs text-ink">
                   <input
                     type="checkbox"
@@ -358,79 +566,7 @@ export function BrandSheetsClient() {
                     onChange={(e) => setOnlyDirectEmail(e.target.checked)}
                     className="size-4 accent-ink"
                   />
-                  Email
-                </label>
-              </div>
-            </>
-          ) : null}
-
-          {(tab === "protoarc-creators" || tab === "travel-creators") ? (
-            <>
-              <div className="md:col-span-3">
-                <label className="block text-[0.65rem] font-medium uppercase tracking-[0.12em] text-slate">
-                  Creator Niche
-                </label>
-                <select
-                  value={nicheFilter}
-                  onChange={(e) => setNicheFilter(e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-ink/20 bg-paper px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
-                >
-                  {(tab === "protoarc-creators" ? protoarcNiches : travelNiches).map((n) => (
-                    <option key={n} value={n}>
-                      {n}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div className="md:col-span-2">
-                <label className="block text-[0.65rem] font-medium uppercase tracking-[0.12em] text-slate">
-                  {tab === "protoarc-creators" ? "Reply Tier" : "Country"}
-                </label>
-                <select
-                  value={tierOrCountry}
-                  onChange={(e) => setTierOrCountry(e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-ink/20 bg-paper px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
-                >
-                  {tab === "protoarc-creators" ? (
-                    <>
-                      <option value="All">All Tiers</option>
-                      <option value="Tier 1">Tier 1</option>
-                      <option value="Tier 2">Tier 2</option>
-                      <option value="Tier 3">Tier 3</option>
-                    </>
-                  ) : (
-                    <>
-                      <option value="All">USA &amp; Canada</option>
-                      <option value="USA">USA</option>
-                      <option value="Canada">Canada</option>
-                    </>
-                  )}
-                </select>
-              </div>
-              <div className="md:col-span-2">
-                <label className="block text-[0.65rem] font-medium uppercase tracking-[0.12em] text-slate">
-                  Status
-                </label>
-                <select
-                  value={statusFilter}
-                  onChange={(e) => setStatusFilter(e.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-ink/20 bg-paper px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
-                >
-                  <option value="All">All Statuses</option>
-                  <option value="Ready to Pitch">Ready to Pitch</option>
-                  <option value="Reveal Email on YT">Reveal Email on YT</option>
-                  <option value="Do Not Pitch (No Ads)">Do Not Pitch (No Ads)</option>
-                </select>
-              </div>
-              <div className="flex items-end md:col-span-1">
-                <label className="flex cursor-pointer items-center gap-1.5 py-2 text-xs text-ink">
-                  <input
-                    type="checkbox"
-                    checked={onlyDirectEmail}
-                    onChange={(e) => setOnlyDirectEmail(e.target.checked)}
-                    className="size-4 accent-ink"
-                  />
-                  Email
+                  Direct Email Only
                 </label>
               </div>
             </>
@@ -468,22 +604,18 @@ export function BrandSheetsClient() {
                   className="mt-1.5 w-full rounded-xl border border-ink/20 bg-paper px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
                 >
                   {rawCreatorsList.map((cr) => (
-                    <option key={cr} value={cr}>
-                      {cr}
-                    </option>
+                    <option key={cr} value={cr}>{cr}</option>
                   ))}
                 </select>
               </div>
-              <div className="md:col-span-2">
+              <div className="md:col-span-3">
                 <label className="block text-[0.65rem] font-medium uppercase tracking-[0.12em] text-slate">
                   Signal Type
                 </label>
                 <select
                   value={rawSignal}
                   onChange={(e) =>
-                    setRawSignal(
-                      e.target.value as "All" | "phrase" | "link/code" | "youtube-flag",
-                    )
+                    setRawSignal(e.target.value as "All" | "phrase" | "link/code" | "youtube-flag")
                   }
                   className="mt-1.5 w-full rounded-xl border border-ink/20 bg-paper px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
                 >
@@ -498,7 +630,296 @@ export function BrandSheetsClient() {
         </div>
       </div>
 
-      {/* TABLE 1 & 2: TECH & TRAVEL BRAND LEADS (ROW x COLUMN) */}
+      {/* TAB 1: TECH LINEUP TOP-TO-BOTTOM (50K-100K + CONSTANT UPLOADER) */}
+      {tab === "tech-lineup" ? (
+        <div className="overflow-hidden rounded-2xl border border-ink/15 bg-paper">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink/10 bg-paper-2/40 px-4 py-2.5 text-xs text-slate">
+            <span>
+              Ranked Top-to-Bottom: <strong className="text-ink">{filteredTechLineup.length}</strong>{" "}
+              Tech Creators (50K–100K Constant + Constant Uploaders prioritized first)
+            </span>
+            <span>Live YouTube Data API v3 long-form stats + IG &amp; Follow-Up sequence</span>
+          </div>
+          <div className="max-h-[720px] overflow-auto">
+            <table className="w-full min-w-[1600px] border-collapse text-left text-xs">
+              <thead className="sticky top-0 z-10 bg-ink text-paper">
+                <tr>
+                  <th className="w-12 px-3 py-3 font-medium">Rank</th>
+                  <th className="w-32 px-3 py-3 font-medium">Brand</th>
+                  <th className="w-44 px-3 py-3 font-medium">Creator</th>
+                  <th className="w-44 px-3 py-3 font-medium">Niche</th>
+                  <th className="w-36 px-3 py-3 font-medium">View Band</th>
+                  <th className="w-24 px-3 py-3 font-medium">Median Views</th>
+                  <th className="w-24 px-3 py-3 font-medium">Avg Views</th>
+                  <th className="w-20 px-3 py-3 font-medium">50–100K</th>
+                  <th className="w-36 px-3 py-3 font-medium">Upload Cadence</th>
+                  <th className="w-20 px-3 py-3 font-medium">90d Ups</th>
+                  <th className="w-56 px-3 py-3 font-medium">Direct Email / Contact</th>
+                  <th className="w-32 px-3 py-3 font-medium">Instagram</th>
+                  <th className="w-60 px-3 py-3 font-medium">Last Brand Worked With</th>
+                  <th className="w-44 px-3 py-3 font-medium">Pitch &amp; Follow-Up</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-ink/10">
+                {filteredTechLineup.map((r, idx) => {
+                  const email = extractPrimaryEmail(r.contact);
+                  return (
+                    <tr
+                      key={`${r.brandTarget}-${r.name}`}
+                      className={idx % 2 === 0 ? "bg-paper align-top" : "bg-paper-2/25 align-top"}
+                    >
+                      <td className="px-3 py-3 font-mono font-semibold text-ink">#{r.rank}</td>
+                      <td className="px-3 py-3">
+                        <span className="rounded-full bg-ink/5 px-2.5 py-0.5 text-[0.68rem] font-medium text-ink">
+                          {r.brandTarget}
+                        </span>
+                      </td>
+                      <td className="px-3 py-3 font-semibold text-ink">
+                        <a
+                          href={r.channelUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1 hover:underline"
+                        >
+                          {r.name} <ArrowUpRight className="size-3 opacity-50" />
+                        </a>
+                      </td>
+                      <td className="px-3 py-3 text-slate">
+                        <div className="font-medium text-ink">{r.niche}</div>
+                        <div className="text-[0.68rem]">{r.subNiche}</div>
+                      </td>
+                      <td className="px-3 py-3">
+                        <span
+                          className={`inline-block rounded-full px-2.5 py-0.5 text-[0.68rem] font-medium ${
+                            r.viewBand === "50K–100K Constant"
+                              ? "bg-lime text-ink"
+                              : r.viewBand === "25K–50K Rising"
+                                ? "bg-ink text-paper"
+                                : "bg-ink/10 text-slate"
+                          }`}
+                        >
+                          {r.viewBand}
+                        </span>
+                      </td>
+                      <td className="px-3 py-3 font-mono font-semibold text-ink">
+                        {formatNum(r.medianViews)}
+                      </td>
+                      <td className="px-3 py-3 font-mono text-slate">
+                        {formatNum(r.avgViews)}
+                      </td>
+                      <td className="px-3 py-3 font-mono text-ink">{r.in50to100kPct}%</td>
+                      <td className="px-3 py-3 text-slate">{r.uploaderTier}</td>
+                      <td className="px-3 py-3 font-mono text-ink">
+                        {r.uploads90d} ({r.daysSinceLast}d)
+                      </td>
+                      <td className="break-all px-3 py-3 text-ink">{r.contact}</td>
+                      <td className="px-3 py-3">
+                        {r.igHandle ? (
+                          <a
+                            href={r.igUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1 font-medium text-ink underline-offset-4 hover:underline"
+                          >
+                            {r.igHandle} <ArrowUpRight className="size-3 opacity-50" />
+                          </a>
+                        ) : (
+                          <span className="text-slate/45">—</span>
+                        )}
+                      </td>
+                      <td className="px-3 py-3 leading-relaxed text-slate">{r.lastSponsors}</td>
+                      <td className="px-3 py-3">
+                        <div className="flex flex-wrap gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              openModal(
+                                {
+                                  title: r.name,
+                                  subtitle: `${r.brandTarget} · ${r.viewBand} · ${r.uploaderTier}`,
+                                  contact: r.contact,
+                                  subject: r.subject,
+                                  body: r.emailBody,
+                                  followUpEmail: r.followUpEmail,
+                                  igDm: r.igDmFollowUp,
+                                },
+                                "followup",
+                              )
+                            }
+                            className="rounded-full bg-ink px-2.5 py-1 text-[0.7rem] font-medium text-paper hover:bg-ink/85"
+                          >
+                            Follow-Up &amp; Pitch
+                          </button>
+                          {email ? (
+                            <a
+                              href={`mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(
+                                r.subject,
+                              )}&body=${encodeURIComponent(r.emailBody)}`}
+                              className="inline-flex items-center gap-1 rounded-full border border-ink/20 px-2.5 py-1 text-[0.7rem] font-medium text-ink hover:bg-lime"
+                            >
+                              Mail <ArrowUpRight className="size-2.5" />
+                            </a>
+                          ) : null}
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ) : null}
+
+      {/* TAB 2 & 3: TRAVEL NICHE (70) & PROTOARC SHEET (50) */}
+      {(tab === "travel-creators" || tab === "protoarc-creators") ? (
+        <div className="overflow-hidden rounded-2xl border border-ink/15 bg-paper">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink/10 bg-paper-2/40 px-4 py-2.5 text-xs text-slate">
+            <span>
+              Showing <strong className="text-ink">{filteredCreators.length}</strong> creators
+            </span>
+            <span>Includes live long-form median/avg views, upload cadence, IG handle &amp; 12-mo sponsors</span>
+          </div>
+          <div className="max-h-[720px] overflow-auto">
+            <table className="w-full min-w-[1620px] border-collapse text-left text-xs">
+              <thead className="sticky top-0 z-10 bg-ink text-paper">
+                <tr>
+                  <th className="w-10 px-3 py-3 font-medium">#</th>
+                  <th className="w-40 px-3 py-3 font-medium">Creator</th>
+                  <th className="w-24 px-3 py-3 font-medium">Location</th>
+                  <th className="w-44 px-3 py-3 font-medium">Niche</th>
+                  <th className="w-36 px-3 py-3 font-medium">View Band</th>
+                  <th className="w-24 px-3 py-3 font-medium">Median Views</th>
+                  <th className="w-36 px-3 py-3 font-medium">Upload Cadence</th>
+                  <th className="w-56 px-3 py-3 font-medium">Email / Contact</th>
+                  <th className="w-32 px-3 py-3 font-medium">Instagram</th>
+                  <th className="w-56 px-3 py-3 font-medium">
+                    {tab === "protoarc-creators" ? "Matched SKU" : "Verified Sponsors"}
+                  </th>
+                  <th className="w-60 px-3 py-3 font-medium">12-Mo YouTube API Sponsors</th>
+                  <th className="w-32 px-3 py-3 font-medium">Status</th>
+                  <th className="w-40 px-3 py-3 font-medium">Pitch &amp; Follow-Up</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-ink/10">
+                {filteredCreators.map((c, idx) => {
+                  const email = extractPrimaryEmail(c.contact);
+                  return (
+                    <tr
+                      key={c.id}
+                      className={idx % 2 === 0 ? "bg-paper align-top" : "bg-paper-2/25 align-top"}
+                    >
+                      <td className="px-3 py-3 font-mono text-slate">{c.id}</td>
+                      <td className="px-3 py-3 font-semibold text-ink">
+                        <a
+                          href={c.channelUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1 hover:underline"
+                        >
+                          {c.name} <ArrowUpRight className="size-3 opacity-50" />
+                        </a>
+                      </td>
+                      <td className="px-3 py-3 text-slate">{c.country}</td>
+                      <td className="px-3 py-3 text-ink">
+                        <div className="font-medium">{c.niche || c.category}</div>
+                        {c.subNiche && c.subNiche !== c.niche ? (
+                          <div className="text-[0.68rem] text-slate">{c.subNiche}</div>
+                        ) : null}
+                      </td>
+                      <td className="px-3 py-3">
+                        <span
+                          className={`inline-block rounded-full px-2.5 py-0.5 text-[0.68rem] font-medium ${
+                            c.viewBand === "50K–100K Constant"
+                              ? "bg-lime text-ink"
+                              : "bg-ink/10 text-slate"
+                          }`}
+                        >
+                          {c.viewBand || "—"}
+                        </span>
+                      </td>
+                      <td className="px-3 py-3 font-mono font-semibold text-ink">
+                        {formatNum(c.medianViews)}
+                      </td>
+                      <td className="px-3 py-3 text-slate">
+                        {c.uploaderTier || "—"} ({c.uploads90d ?? 0}/90d)
+                      </td>
+                      <td className="break-all px-3 py-3 text-ink">{c.contact}</td>
+                      <td className="px-3 py-3">
+                        {c.igHandle ? (
+                          <a
+                            href={`https://www.instagram.com/${c.igHandle.replace(/^@/, "")}/`}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1 font-medium text-ink underline-offset-4 hover:underline"
+                          >
+                            {c.igHandle} <ArrowUpRight className="size-3 opacity-50" />
+                          </a>
+                        ) : (
+                          <span className="text-slate/45">—</span>
+                        )}
+                      </td>
+                      <td className="px-3 py-3 leading-relaxed text-ink/85">{c.sponsor}</td>
+                      <td className="px-3 py-3 leading-relaxed text-slate">
+                        {c.apiSponsors12Mo || "None detected"}
+                      </td>
+                      <td className="px-3 py-3">
+                        <span
+                          className={`inline-block rounded-full px-2.5 py-0.5 text-[0.68rem] font-medium ${
+                            c.status.toLowerCase().includes("do not")
+                              ? "bg-signal/20 text-signal"
+                              : c.status.toLowerCase().includes("ready")
+                                ? "bg-lime text-ink"
+                                : "bg-ink/10 text-slate"
+                          }`}
+                        >
+                          {c.status}
+                        </span>
+                      </td>
+                      <td className="px-3 py-3">
+                        <div className="flex flex-wrap gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              openModal(
+                                {
+                                  title: c.name,
+                                  subtitle: `${c.niche || c.category} · ${formatNum(c.medianViews)} med views`,
+                                  contact: c.contact,
+                                  subject: c.subject,
+                                  body: c.emailBody,
+                                  followUpEmail: c.followUpEmail,
+                                  igDm: c.igDmFollowUp,
+                                },
+                                "initial",
+                              )
+                            }
+                            className="rounded-full bg-ink px-2.5 py-1 text-[0.7rem] font-medium text-paper hover:bg-ink/85"
+                          >
+                            Pitch &amp; Follow-Up
+                          </button>
+                          {email ? (
+                            <a
+                              href={`mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(
+                                c.subject,
+                              )}&body=${encodeURIComponent(c.emailBody)}`}
+                              className="inline-flex items-center gap-1 rounded-full border border-ink/20 px-2.5 py-1 text-[0.7rem] font-medium text-ink hover:bg-lime"
+                            >
+                              Mail <ArrowUpRight className="size-2.5" />
+                            </a>
+                          ) : null}
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ) : null}
+
+      {/* TAB 4 & 5: TECH & TRAVEL BRAND LEADS */}
       {(tab === "tech-brands" || tab === "travel-brands") ? (
         <div className="overflow-hidden rounded-2xl border border-ink/15 bg-paper">
           <div className="flex items-center justify-between border-b border-ink/10 bg-paper-2/40 px-4 py-2.5 text-xs text-slate">
@@ -570,7 +991,7 @@ export function BrandSheetsClient() {
                           <button
                             type="button"
                             onClick={() =>
-                              setPreview({
+                              openModal({
                                 title: b.brand,
                                 subtitle: `${b.vertical} · ${b.priority}`,
                                 contact: b.contact,
@@ -603,122 +1024,7 @@ export function BrandSheetsClient() {
         </div>
       ) : null}
 
-      {/* TABLE 3 & 4: PROTOARC & TRAVEL CREATOR SHEETS (ROW x COLUMN) */}
-      {(tab === "protoarc-creators" || tab === "travel-creators") ? (
-        <div className="overflow-hidden rounded-2xl border border-ink/15 bg-paper">
-          <div className="flex items-center justify-between border-b border-ink/10 bg-paper-2/40 px-4 py-2.5 text-xs text-slate">
-            <span>
-              Showing <strong className="text-ink">{filteredCreators.length}</strong> creator rows
-            </span>
-            <span>Includes 12-month YouTube API sponsor detections &amp; tailored pitch</span>
-          </div>
-          <div className="max-h-[720px] overflow-auto">
-            <table className="w-full min-w-[1560px] border-collapse text-left text-xs">
-              <thead className="sticky top-0 z-10 bg-ink text-paper">
-                <tr>
-                  <th className="w-10 px-3 py-3 font-medium">#</th>
-                  <th className="w-40 px-3 py-3 font-medium">Creator</th>
-                  <th className="w-24 px-3 py-3 font-medium">Location</th>
-                  <th className="w-40 px-3 py-3 font-medium">Niche</th>
-                  <th className="w-36 px-3 py-3 font-medium">
-                    {tab === "protoarc-creators" ? "Reply Tier" : "50K+ Floor"}
-                  </th>
-                  <th className="w-56 px-3 py-3 font-medium">Contact Email / Portal</th>
-                  <th className="w-20 px-3 py-3 font-medium">Subs</th>
-                  <th className="w-24 px-3 py-3 font-medium">Views</th>
-                  <th className="w-52 px-3 py-3 font-medium">
-                    {tab === "protoarc-creators" ? "Matched ProtoArc SKU" : "Verified Sponsors"}
-                  </th>
-                  <th className="w-64 px-3 py-3 font-medium">12-Mo YouTube API Sponsors (Raw)</th>
-                  <th className="w-52 px-3 py-3 font-medium">Cold Email Subject</th>
-                  <th className="w-32 px-3 py-3 font-medium">Status</th>
-                  <th className="w-32 px-3 py-3 font-medium">Actions</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-ink/10">
-                {filteredCreators.map((c, idx) => {
-                  const email = extractPrimaryEmail(c.contact);
-                  return (
-                    <tr
-                      key={c.id}
-                      className={idx % 2 === 0 ? "bg-paper align-top" : "bg-paper-2/25 align-top"}
-                    >
-                      <td className="px-3 py-3 font-mono text-slate">{c.id}</td>
-                      <td className="px-3 py-3 font-semibold text-ink">
-                        <a
-                          href={c.channelUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1 hover:underline"
-                        >
-                          {c.name} <ArrowUpRight className="size-3 opacity-50" />
-                        </a>
-                      </td>
-                      <td className="px-3 py-3 text-slate">{c.country}</td>
-                      <td className="px-3 py-3 text-ink">{c.niche || c.category}</td>
-                      <td className="px-3 py-3 text-slate">{c.tier || "—"}</td>
-                      <td className="break-all px-3 py-3 text-ink">{c.contact}</td>
-                      <td className="px-3 py-3 font-mono text-slate">
-                        {formatSubs(c.subscribers)}
-                      </td>
-                      <td className="px-3 py-3 text-slate">{c.viewRange}</td>
-                      <td className="px-3 py-3 leading-relaxed text-ink/85">{c.sponsor}</td>
-                      <td className="px-3 py-3 leading-relaxed text-slate">
-                        {c.apiSponsors12Mo || "None detected"}
-                      </td>
-                      <td className="px-3 py-3 font-medium text-ink">{c.subject}</td>
-                      <td className="px-3 py-3">
-                        <span
-                          className={`inline-block rounded-full px-2.5 py-0.5 text-[0.68rem] font-medium ${
-                            c.status.toLowerCase().includes("do not")
-                              ? "bg-signal/20 text-signal"
-                              : c.status.toLowerCase().includes("ready")
-                                ? "bg-lime text-ink"
-                                : "bg-ink/10 text-slate"
-                          }`}
-                        >
-                          {c.status}
-                        </span>
-                      </td>
-                      <td className="px-3 py-3">
-                        <div className="flex flex-col gap-1.5">
-                          <button
-                            type="button"
-                            onClick={() =>
-                              setPreview({
-                                title: c.name,
-                                subtitle: `${c.niche || c.category} · ${formatSubs(c.subscribers)} subs`,
-                                contact: c.contact,
-                                subject: c.subject,
-                                body: c.emailBody,
-                              })
-                            }
-                            className="rounded-full bg-ink px-2.5 py-1 text-[0.7rem] font-medium text-paper hover:bg-ink/85"
-                          >
-                            View Pitch
-                          </button>
-                          {email ? (
-                            <a
-                              href={`mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(
-                                c.subject,
-                              )}&body=${encodeURIComponent(c.emailBody)}`}
-                              className="inline-flex items-center justify-center gap-1 rounded-full border border-ink/20 px-2.5 py-1 text-[0.7rem] font-medium text-ink hover:bg-lime"
-                            >
-                              Mail <ArrowUpRight className="size-2.5" />
-                            </a>
-                          ) : null}
-                        </div>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        </div>
-      ) : null}
-
-      {/* TABLE 5: 5 TECH CHANNELS AUDIT */}
+      {/* TAB 6: 5 TECH CHANNELS AUDIT */}
       {tab === "tech5-audit" ? (
         <div className="overflow-hidden rounded-2xl border border-ink/15 bg-paper">
           <div className="overflow-x-auto">
@@ -764,13 +1070,12 @@ export function BrandSheetsClient() {
         </div>
       ) : null}
 
-      {/* TABLE 6: RAW YOUTUBE DATA API v3 SPONSOR EVIDENCE (777 ROWS) */}
+      {/* TAB 7: RAW YOUTUBE API SPONSOR EVIDENCE (777 ROWS) */}
       {tab === "raw-api" ? (
         <div className="overflow-hidden rounded-2xl border border-ink/15 bg-paper">
           <div className="flex items-center justify-between border-b border-ink/10 bg-paper-2/40 px-4 py-2.5 text-xs text-slate">
             <span>
-              Showing <strong className="text-ink">{filteredRawApi.length}</strong> raw YouTube
-              API sponsor detections (last 12 months)
+              Showing <strong className="text-ink">{filteredRawApi.length}</strong> raw YouTube API sponsor detections (last 12 months)
             </span>
             <span>Exact output from Sponsor_Evidence sheets</span>
           </div>
@@ -803,12 +1108,7 @@ export function BrandSheetsClient() {
                       </span>
                     </td>
                     <td className="px-3 py-2.5 font-medium text-ink">
-                      <a
-                        href={row.channelUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="hover:underline"
-                      >
+                      <a href={row.channelUrl} target="_blank" rel="noreferrer" className="hover:underline">
                         {row.creator}
                       </a>
                     </td>
@@ -840,7 +1140,7 @@ export function BrandSheetsClient() {
         </div>
       ) : null}
 
-      {/* Modal Preview for Full Pitch Email */}
+      {/* Modal Preview for Pitch, Day-4 Follow-Up & IG DM */}
       {preview ? (
         <div
           role="dialog"
@@ -867,37 +1167,94 @@ export function BrandSheetsClient() {
               </button>
             </div>
 
-            <div className="mt-4 space-y-3">
-              <div className="flex items-center justify-between gap-2 rounded-xl border border-ink/10 bg-paper-2/40 px-3.5 py-2.5 text-xs">
-                <span>
-                  <strong className="text-ink">Subject:</strong> {preview.subject}
-                </span>
+            {preview.followUpEmail || preview.igDm ? (
+              <div className="mt-4 flex flex-wrap gap-2">
                 <button
                   type="button"
-                  onClick={() => copyQuick(preview.subject, "modal-subj")}
-                  className="inline-flex shrink-0 items-center gap-1 font-medium text-ink hover:underline"
+                  onClick={() => setModalTab("initial")}
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-medium ${
+                    modalTab === "initial"
+                      ? "bg-ink text-paper"
+                      : "border border-ink/20 text-ink"
+                  }`}
                 >
-                  {copiedId === "modal-subj" ? (
-                    <>
-                      <Check className="size-3.5" /> Copied
-                    </>
-                  ) : (
-                    "Copy subject"
-                  )}
+                  Initial Pitch (Day 0)
                 </button>
+                {preview.followUpEmail ? (
+                  <button
+                    type="button"
+                    onClick={() => setModalTab("followup")}
+                    className={`rounded-full px-3.5 py-1.5 text-xs font-medium ${
+                      modalTab === "followup"
+                        ? "bg-lime text-ink"
+                        : "border border-ink/20 text-ink"
+                    }`}
+                  >
+                    Follow-Up Bump (Day 4)
+                  </button>
+                ) : null}
+                {preview.igDm ? (
+                  <button
+                    type="button"
+                    onClick={() => setModalTab("ig")}
+                    className={`rounded-full px-3.5 py-1.5 text-xs font-medium ${
+                      modalTab === "ig"
+                        ? "bg-lime text-ink"
+                        : "border border-ink/20 text-ink"
+                    }`}
+                  >
+                    Instagram DM Nudge (Day 7)
+                  </button>
+                ) : null}
               </div>
+            ) : null}
+
+            <div className="mt-4 space-y-3">
+              {modalTab === "initial" ? (
+                <div className="flex items-center justify-between gap-2 rounded-xl border border-ink/10 bg-paper-2/40 px-3.5 py-2.5 text-xs">
+                  <span>
+                    <strong className="text-ink">Subject:</strong> {preview.subject}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => copyQuick(preview.subject, "modal-subj")}
+                    className="inline-flex shrink-0 items-center gap-1 font-medium text-ink hover:underline"
+                  >
+                    {copiedId === "modal-subj" ? (
+                      <>
+                        <Check className="size-3.5" /> Copied
+                      </>
+                    ) : (
+                      "Copy subject"
+                    )}
+                  </button>
+                </div>
+              ) : null}
 
               <pre className="max-h-[340px] overflow-y-auto whitespace-pre-wrap rounded-xl border border-ink/10 bg-paper-2/25 p-4 font-sans text-sm leading-relaxed text-ink">
-                {preview.body}
+                {modalTab === "followup"
+                  ? preview.followUpEmail
+                  : modalTab === "ig"
+                    ? preview.igDm
+                    : preview.body}
               </pre>
 
               <div className="flex flex-wrap justify-end gap-2 pt-2">
                 <button
                   type="button"
-                  onClick={() => copyQuick(preview.body, "modal-body")}
+                  onClick={() =>
+                    copyQuick(
+                      modalTab === "followup"
+                        ? preview.followUpEmail || ""
+                        : modalTab === "ig"
+                          ? preview.igDm || ""
+                          : preview.body,
+                      "modal-body",
+                    )
+                  }
                   className="btn btn-lime !min-h-0 !px-5 !py-2 !text-xs"
                 >
-                  <span>{copiedId === "modal-body" ? "Copied Email!" : "Copy Full Email"}</span>
+                  <span>{copiedId === "modal-body" ? "Copied!" : "Copy Text"}</span>
                 </button>
               </div>
             </div>

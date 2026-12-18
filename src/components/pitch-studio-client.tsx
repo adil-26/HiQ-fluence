@@ -766,11 +766,94 @@ export function PitchStudioClient() {
 
               <div className="mt-5 space-y-4">
                 <div className="rounded-xl border border-ink/10 bg-paper-2/40 px-4 py-3 text-xs text-slate">
-                  <span className="font-medium text-ink">To / Route:</span> {selectedCreator.contact}{" "}
-                  <span className="ml-2 rounded bg-ink/5 px-2 py-0.5 text-[0.7rem] text-ink">
-                    {selectedCreator.status}
-                  </span>
+                  <div>
+                    <span className="font-medium text-ink">To / Route:</span> {selectedCreator.contact}{" "}
+                    <span className="ml-2 rounded bg-ink/5 px-2 py-0.5 text-[0.7rem] text-ink">
+                      {selectedCreator.status}
+                    </span>
+                  </div>
+                  <div className="mt-2 flex flex-wrap items-center gap-3 text-[0.72rem]">
+                    {selectedCreator.viewBand ? (
+                      <span className="rounded-full bg-lime px-2.5 py-0.5 font-medium text-ink">
+                        {selectedCreator.viewBand} ({formatSubs(selectedCreator.medianViews ?? 0)} med)
+                      </span>
+                    ) : null}
+                    {selectedCreator.uploaderTier ? (
+                      <span>
+                        Cadence: <strong className="text-ink">{selectedCreator.uploaderTier}</strong> ({selectedCreator.uploads90d ?? 0}/90d)
+                      </span>
+                    ) : null}
+                    {selectedCreator.igHandle ? (
+                      <a
+                        href={`https://www.instagram.com/${selectedCreator.igHandle.replace(/^@/, "")}/`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 font-medium text-ink underline-offset-4 hover:underline"
+                      >
+                        IG: {selectedCreator.igHandle} <ArrowUpRight className="size-3" />
+                      </a>
+                    ) : null}
+                  </div>
                 </div>
+
+                {selectedCreator.followUpEmail || selectedCreator.igDmFollowUp ? (
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="text-[0.68rem] font-medium uppercase tracking-[0.12em] text-slate">
+                      Quick Load:
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setCreatorOverrides((prev) => {
+                          const next = { ...prev };
+                          delete next[creatorOverrideKey];
+                          return next;
+                        })
+                      }
+                      className="rounded-full border border-ink/20 px-3 py-1 text-xs font-medium text-ink hover:bg-ink hover:text-paper"
+                    >
+                      Initial Pitch (Day 0)
+                    </button>
+                    {selectedCreator.followUpEmail ? (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const lines = (selectedCreator.followUpEmail || "").split(/\n\n+/);
+                          const subjLine = lines[0]?.startsWith("Subject:")
+                            ? lines[0].replace(/^Subject:\s*/, "")
+                            : `Re: ${activeCreatorDraft.subject}`;
+                          const bodyText = lines[0]?.startsWith("Subject:")
+                            ? lines.slice(1).join("\n\n")
+                            : selectedCreator.followUpEmail || "";
+                          setCreatorOverrides((prev) => ({
+                            ...prev,
+                            [creatorOverrideKey]: { subject: subjLine, body: bodyText },
+                          }));
+                        }}
+                        className="rounded-full bg-lime px-3 py-1 text-xs font-medium text-ink hover:opacity-90"
+                      >
+                        Day-4 Follow-Up
+                      </button>
+                    ) : null}
+                    {selectedCreator.igDmFollowUp ? (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setCreatorOverrides((prev) => ({
+                            ...prev,
+                            [creatorOverrideKey]: {
+                              subject: "Instagram DM Nudge (Day 7)",
+                              body: selectedCreator.igDmFollowUp || "",
+                            },
+                          }))
+                        }
+                        className="rounded-full border border-ink/20 bg-paper-2/60 px-3 py-1 text-xs font-medium text-ink hover:bg-ink hover:text-paper"
+                      >
+                        IG DM Nudge (Day 7)
+                      </button>
+                    ) : null}
+                  </div>
+                ) : null}
 
                 <div>
                   <div className="flex items-center justify-between">

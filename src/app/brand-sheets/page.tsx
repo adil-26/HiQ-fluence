@@ -19,18 +19,18 @@ export default function BrandSheetsPage() {
             <span className="serif-accent text-lime">row by column.</span>
           </>
         }
-        intro="Browse every creator and brand lead exactly as structured in your Excel workbooks — filter by niche, priority tier, outreach status, or inspect all 777 raw 12-month YouTube Data API sponsor detections."
+        intro="Browse every creator and brand lead in Row × Column Excel tables — ranked top-to-bottom for 50K–100K consistent views and uploaders, with a dedicated Travel Niche tab, Instagram handles, follow-ups, and 777 raw YouTube API detections."
         aside={
           <div className="w-full rounded-xl border border-white/12 bg-white/[0.03] p-5 md:max-w-xs">
             <p className="text-[0.6rem] font-medium uppercase tracking-[0.16em] text-paper/35">
-              6 Excel-Mirror Tabs
+              7 Excel-Mirror Tabs
             </p>
             <p className="mt-2 text-[0.95rem] font-medium text-paper">
-              66 Brand Leads · 120 Creators · 777 Raw Detections
+              65 Tech Lineup · 70 Travel · 66 Brands · 777 API Rows
             </p>
             <p className="mt-2 text-[0.78rem] leading-relaxed text-paper/50">
-              Filter by individual niche, search by domain or promo code, view
-              proof videos, or export any filtered view to CSV.
+              Includes ProtoArc USA + Chillblast UK ranked 50K–100K consistent
+              uploaders, IG handles, and Day-4 follow-up templates.
             </p>
           </div>
         }
