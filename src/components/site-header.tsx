@@ -34,7 +34,7 @@ export function SiteHeader() {
     pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/[0.08] bg-[#050a08]/80 text-paper backdrop-blur-2xl">
+    <header className="sticky top-0 z-50 border-b border-white/[0.06] bg-[#050508]/75 text-paper backdrop-blur-2xl">
       <div className="shell flex h-16 items-center justify-between gap-4 md:h-[66px]">
         <Logo />
 
@@ -47,14 +47,14 @@ export function SiteHeader() {
                 aria-current={isActive(item.href) ? "page" : undefined}
                 className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[0.83rem] transition-all duration-200 ${
                   isActive(item.href)
-                    ? "bg-white/[0.08] text-paper ring-1 ring-white/10"
+                    ? "bg-white/[0.09] text-paper"
                     : "text-paper/65 hover:text-paper"
                 }`}
               >
                 <span>{item.label}</span>
                 {item.href === "/creator-animation" ? (
-                  <span className="rounded bg-emerald-400/15 px-1.5 py-0.5 font-mono text-[0.6rem] font-semibold text-[#6ee7b7] ring-1 ring-emerald-400/30">
-                    2 FREE
+                  <span className="rounded-full bg-[#4f46e5] px-2 py-0.5 text-[0.62rem] font-semibold text-white">
+                    + New
                   </span>
                 ) : null}
               </Link>
@@ -63,10 +63,9 @@ export function SiteHeader() {
 
           <Link
             href="/contact"
-            className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/35 bg-emerald-400/15 px-3.5 py-1.5 font-mono text-[0.74rem] font-semibold tracking-[0.06em] text-[#6ee7b7] transition hover:bg-emerald-400/25"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-b from-[#6366f1] to-[#4f46e5] px-4 py-2 text-[0.82rem] font-semibold text-white shadow-[0_0_24px_rgba(79,70,229,0.45),inset_0_1px_0_rgba(255,255,255,0.28)] transition hover:brightness-110"
           >
-            <span>START A CAMPAIGN</span>
-            <ArrowUpRight className="size-3.5" />
+            <span>Book a Call</span>
           </Link>
         </div>
 
