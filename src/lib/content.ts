@@ -80,24 +80,24 @@ export const animationStyles: AnimationStyle[] = [
 
 export const clientProofStats = [
   {
-    label: "Markets we run",
-    value: "US & UK Brands",
-    detail: "Active brand & creator partnerships across North America, the UK, and Europe.",
+    label: "Active regions",
+    value: "US & UK Markets",
+    detail: "Vetted creator campaigns across North America, the UK, and Europe.",
   },
   {
-    label: "Named examples",
+    label: "Verified work",
     value: "AI Labs & Toasty Bros",
-    detail: "Plus multi-brand campaigns across charging tech, PC rigs, travel gear & SaaS.",
+    detail: "Alongside multi-brand deals across charging tech, PC builds, travel gear & SaaS.",
   },
   {
-    label: "Genres covered",
-    value: "Tech · Travel · Gaming · SaaS",
-    detail: "Every channel vetted on real median long-form views across the past 12 months.",
+    label: "Brand categories",
+    value: "Tech · Travel · SaaS · Gear",
+    detail: "Every channel vetted on median long-form views across the past 12 months.",
   },
   {
-    label: "Creator animation trial",
-    value: "First 2 Free",
-    detail: "Creators test any of our 12 animation styles free on their own channel first.",
+    label: "Turnaround",
+    value: "48h Shortlist",
+    detail: "Audience demographics, past sponsor proof links, and verified inbox contacts included.",
   },
 ];
 
@@ -288,8 +288,8 @@ export const faqs = [
     a: "Yes. We've collaborated with established PC channels like Toasty Bros alongside consistent 50K–250K niche creators who often deliver cheaper customer acquisition and faster turnaround.",
   },
   {
-    q: "How does the 'First 2 Animations Free' offer for creators work?",
-    a: "Pick any of our 12 styles — 2D Stickman, Cartoon, Explainer, 3D Cinematic, Horror, Documentary, Character, Motion Graphics, AI Animation, Animated Shorts, Long-Form, or Frame-by-Frame. Send your audio or clip idea, and we animate two pieces for free so you see retention and quality live on your channel before deciding on paid batches.",
+    q: "Can we start with a small test before committing to quarterly spend?",
+    a: "Yes. Many US and UK brands start with a tight 3-to-5 creator sprint mixing consistent 50K–100K channels alongside one anchor builder, then reinvest only into the creators driving real clicks and conversions.",
   },
   {
     q: "Why don't you list your creator roster publicly on the website?",
@@ -561,6 +561,47 @@ export const articles: Article[] = [
           "Give the creator clear guardrails, not handcuffs.",
       },
     ],
+  },
+];
+
+export const animationProcessSteps = [
+  {
+    index: "01",
+    title: "Send a script, voiceover, or timestamp",
+    body: "Drop an upcoming video draft, voice memo, or retention drop-off point. Tell us which of the 12 styles matches your channel tone.",
+  },
+  {
+    index: "02",
+    title: "Get your first 2 animations free",
+    body: "Our studio animates and delivers two custom cuts sized for YouTube 16:9 or Shorts — edited directly to your pacing with zero upfront invoice.",
+  },
+  {
+    index: "03",
+    title: "Publish & check audience retention",
+    body: "Watch your retention graph hold steady past minute three and read viewer comments. Only scale into a monthly batch if the lift shows up in analytics.",
+  },
+];
+
+export const animationFaqs = [
+  {
+    q: "What is included in 'First 2 Animations Free'?",
+    a: "You get two custom-produced animation sequences (scene cutaways, explainer inserts, intro hooks, or vertical Shorts) tailored to your channel's voiceover and style — with zero deposit and zero obligation to buy a package afterward.",
+  },
+  {
+    q: "Which animation styles can we pick from?",
+    a: "All 12 production styles: 2D Stickman, 2D Cartoon, 2D Explainer, 3D Cinematic, 3D Documentary, 3D Horror, 3D Character, Motion Graphics, AI Animation, Animated Shorts, Long-Form Animation, and Frame-by-Frame Animation.",
+  },
+  {
+    q: "Why offer custom animation alongside brand sponsorships?",
+    a: "Higher watch time leads directly to higher average view counts — which earns bigger sponsor rates on future deals. Helping creators retain viewers makes every campaign we broker together stronger.",
+  },
+  {
+    q: "Do you match pacing to my existing editor or channel style?",
+    a: "Yes. Share two reference links showing how your channel cuts and grades, and we deliver clean transparent-alpha overlays or ready-to-drop 16:9 / 9:16 renders matched to your timeline frame rate.",
+  },
+  {
+    q: "Do you showcase other creators' animations before signing?",
+    a: "We never attach our logo to channels we haven't worked with. That's why we let you test two animations straight on your own channel instead of asking you to trust stock mockups.",
   },
 ];
 

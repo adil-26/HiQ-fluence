@@ -192,6 +192,16 @@ export default function ServicesPage() {
                   <p className="mt-4 text-[0.9rem] leading-relaxed text-slate">
                     {model.body}
                   </p>
+                  <div className="mt-5 pt-4 border-t border-ink/10">
+                    <Link
+                      href={model.title.includes("Animation") ? "/creator-animation" : "/"}
+                      className="text-xs font-semibold text-ink underline-offset-4 hover:underline"
+                    >
+                      {model.title.includes("Animation")
+                        ? "Open Creator Animation Page →"
+                        : "Open Influencer Marketing Page →"}
+                    </Link>
+                  </div>
                 </div>
               </Reveal>
             ))}

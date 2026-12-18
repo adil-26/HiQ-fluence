@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Button } from "@/components/button-link";
 import { ArrowUpRight, Check } from "@/components/icons";
 
@@ -15,6 +15,18 @@ export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Errors>({});
   const [serverError, setServerError] = useState("");
+
+  useEffect(() => {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get("role") === "creator") {
+        // Set on next microtask to stay clean with React effect rules
+        queueMicrotask(() => setRole("creator"));
+      }
+    } catch {
+      // Ignore query parse failures
+    }
+  }, []);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -130,7 +142,7 @@ export function ContactForm() {
                 : "border border-ink/20 bg-paper text-ink hover:border-ink"
             }`}
           >
-            Brand / Sponsor (Book Creators)
+            Influencer Marketing (For Brands)
           </button>
           <button
             type="button"
@@ -141,7 +153,7 @@ export function ContactForm() {
                 : "border border-ink/20 bg-paper text-ink hover:border-ink"
             }`}
           >
-            Creator / Influencer (First 2 Animations Free + Brand Deals)
+            Creator Animation (First 2 Free)
           </button>
         </div>
       </div>

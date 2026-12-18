@@ -7,8 +7,8 @@ import { Logo } from "@/components/logo";
 import { ArrowUpRight } from "@/components/icons";
 
 const nav = [
-  { href: "/services", label: "Services" },
-  { href: "/#animation-studio", label: "Creator Animation" },
+  { href: "/", label: "Influencer Marketing" },
+  { href: "/creator-animation", label: "Creator Animation" },
   { href: "/approach", label: "Approach" },
   { href: "/insights", label: "Insights" },
   { href: "/contact", label: "Contact" },

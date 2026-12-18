@@ -6,19 +6,20 @@ import { Logo } from "@/components/logo";
 import { ArrowUpRight } from "@/components/icons";
 
 const explore = [
+  { href: "/", label: "Influencer Marketing" },
+  { href: "/creator-animation", label: "Creator Animation" },
   { href: "/services", label: "Services" },
-  { href: "/#animation-studio", label: "Creator Animation" },
   { href: "/approach", label: "Approach" },
   { href: "/insights", label: "Insights" },
   { href: "/contact", label: "Contact" },
 ];
 
 const services = [
-  { href: "/services#creator-discovery", label: "Creator vetting" },
-  { href: "/services#creator-partnerships", label: "Brand sponsorships" },
-  { href: "/services#creator-animation", label: "Creator animation (12 styles)" },
-  { href: "/services#campaign-management", label: "Campaign management" },
-  { href: "/services#performance-reporting", label: "Reporting" },
+  { href: "/#what-we-do", label: "Creator discovery & vetting" },
+  { href: "/#how-we-compare", label: "Outreach & negotiation" },
+  { href: "/creator-animation", label: "Creator Animation (12 styles)" },
+  { href: "/creator-animation#free-trial", label: "First 2 animations free" },
+  { href: "/approach", label: "Our 4-step process" },
 ];
 
 export function SiteFooter() {
