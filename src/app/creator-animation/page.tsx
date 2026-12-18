@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Check } from "@/components/icons";
 import { GlassFaqAccordion } from "@/components/framer-ui";
+import {
+  NetflixIntroOverlay,
+  NetflixStyleRail,
+} from "@/components/netflix-motion";
 import { Reveal } from "@/components/reveal";
 import { TabbedTelemetryConsole } from "@/components/telemetry-showcase";
 import { animationStyles } from "@/lib/content";
@@ -30,6 +34,7 @@ const animFaqs = [
 export default function CreatorAnimationPage() {
   return (
     <div className="silk-emerald-canvas overflow-x-clip text-paper">
+      <NetflixIntroOverlay />
       {/* SECTION 1 — Hero + AI-Accelerated HiQfluence Motion Console */}
       <section className="relative pb-16 pt-10 md:pb-24 md:pt-14">
         <div className="shell relative z-10 flex flex-col items-center text-center">
@@ -92,6 +97,10 @@ export default function CreatorAnimationPage() {
               </span>
             </div>
           </Reveal>
+
+          <div className="mb-10">
+            <NetflixStyleRail />
+          </div>
 
           <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
             {animationStyles.map((style, i) => (

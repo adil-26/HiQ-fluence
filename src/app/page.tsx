@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Check } from "@/components/icons";
 import { GlassFaqAccordion } from "@/components/framer-ui";
+import {
+  HeroStageWithNetflixIntro,
+  NetflixStyleRail,
+} from "@/components/netflix-motion";
 import { Reveal } from "@/components/reveal";
 import {
   FigTechnicalCards,
@@ -37,12 +41,9 @@ export default function HomePage() {
       <section className="relative pb-16 pt-10 md:pb-24 md:pt-14">
         <div className="shell relative z-10 flex flex-col items-center text-center">
           <Reveal>
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-[#6ee7b7]">
-              <span className="size-1.5 rounded-full bg-[#6ee7b7]" />
-              US & UK Brands · Toasty Bros & AI Labs
-            </div>
+            <HeroStageWithNetflixIntro />
 
-            <h1 className="display mx-auto mt-5 max-w-[17ch] text-[clamp(2.25rem,5vw,4.15rem)] leading-[1.02] tracking-[-0.03em] text-paper">
+            <h1 className="display mx-auto mt-4 max-w-[17ch] text-[clamp(2.25rem,5vw,4.15rem)] leading-[1.02] tracking-[-0.03em] text-paper">
               Sponsor creators who convert.{" "}
               <span className="serif-accent font-normal text-[#6ee7b7]">
                 Animate to retain.
@@ -102,6 +103,10 @@ export default function HomePage() {
           </Reveal>
 
           <FigTechnicalCards />
+
+          <div className="mt-12">
+            <NetflixStyleRail />
+          </div>
         </div>
       </section>
 

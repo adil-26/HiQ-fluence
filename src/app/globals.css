@@ -507,6 +507,116 @@ body {
   border-color: #f87171;
 }
 
+/* Netflix-Grade Silky 60fps Motion System */
+@keyframes netflixBarRise {
+  0% {
+    transform: scaleY(0.08) translateY(32px);
+    opacity: 0;
+  }
+  45% {
+    transform: scaleY(1.06) translateY(-4px);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes netflixDiagonalSweep {
+  0% {
+    transform: skewX(-18deg) scaleX(0.35) translateY(-20%);
+    opacity: 0;
+  }
+  40% {
+    transform: skewX(-18deg) scaleX(1.05) translateY(0%);
+    opacity: 1;
+  }
+  100% {
+    transform: skewX(-18deg) scaleX(1) translateY(0%);
+    opacity: 1;
+  }
+}
+
+@keyframes netflixStageZoomOut {
+  0% {
+    transform: scale(0.92);
+    opacity: 0;
+    letter-spacing: 0.32em;
+  }
+  40% {
+    transform: scale(1.03);
+    opacity: 1;
+    letter-spacing: 0.14em;
+  }
+  78% {
+    transform: scale(1);
+    opacity: 1;
+    letter-spacing: 0.08em;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+    letter-spacing: 0.22em;
+  }
+}
+
+@keyframes netflixStreakPass {
+  0% {
+    transform: translateX(-120%) scaleX(0.6);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateX(180%) scaleX(1.8);
+    opacity: 0;
+  }
+}
+
+.netflix-bar-left {
+  transform-origin: bottom center;
+  animation: netflixBarRise 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.netflix-bar-right {
+  transform-origin: top center;
+  animation: netflixBarRise 620ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+}
+.netflix-bar-diag {
+  transform-origin: center;
+  animation: netflixDiagonalSweep 680ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+}
+.netflix-stage-wrap {
+  animation: netflixStageZoomOut 1450ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.netflix-streak {
+  animation: netflixStreakPass 1100ms cubic-bezier(0.16, 1, 0.3, 1) 240ms both;
+}
+
+.netflix-rail {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.netflix-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.netflix-card {
+  transition:
+    transform 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 320ms ease,
+    box-shadow 420ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 320ms ease;
+  will-change: transform;
+}
+.netflix-card:hover {
+  transform: translateY(-6px) scale(1.045);
+  box-shadow:
+    0 28px 60px -16px rgba(0, 0, 0, 0.92),
+    0 0 0 1px rgba(110, 231, 183, 0.45);
+}
+
 /* Native FAQ */
 details.faq > summary {
   cursor: pointer;
