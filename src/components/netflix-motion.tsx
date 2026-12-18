@@ -16,16 +16,7 @@ export function NetflixStyleRail() {
 
   return (
     <div className="relative">
-      <div className="mb-4 flex items-center justify-between gap-4">
-        <div>
-          <p className="text-xs font-medium text-indigo-300">
-            12 Production Formats
-          </p>
-          <p className="mt-1 text-xs text-paper/60">
-            Hover or swipe any card to preview style fit — first 2 animations free.
-          </p>
-        </div>
-
+      <div className="mb-4 flex items-center justify-end gap-2">
         <div className="hidden items-center gap-2 sm:flex">
           <button
             type="button"

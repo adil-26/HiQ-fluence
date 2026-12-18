@@ -9,17 +9,14 @@ const explore = [
   { href: "/", label: "Influencer Marketing" },
   { href: "/creator-animation", label: "Creator Animation" },
   { href: "/services", label: "Services" },
-  { href: "/approach", label: "Approach" },
-  { href: "/insights", label: "Insights" },
   { href: "/contact", label: "Contact" },
 ];
 
 const services = [
-  { href: "/#what-we-do", label: "Creator discovery & vetting" },
-  { href: "/#how-we-compare", label: "Outreach & negotiation" },
+  { href: "/", label: "Creator discovery & vetting" },
+  { href: "/contact", label: "48h creator shortlists" },
   { href: "/creator-animation", label: "Creator Animation (12 styles)" },
   { href: "/creator-animation#free-trial", label: "First 2 animations free" },
-  { href: "/approach", label: "Our 4-step process" },
 ];
 
 export function SiteFooter() {

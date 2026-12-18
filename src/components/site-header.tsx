@@ -9,8 +9,6 @@ import { ArrowUpRight } from "@/components/icons";
 const nav = [
   { href: "/", label: "Influencer Marketing" },
   { href: "/creator-animation", label: "Creator Animation" },
-  { href: "/approach", label: "Approach" },
-  { href: "/insights", label: "Insights" },
   { href: "/contact", label: "Contact" },
 ];
 
