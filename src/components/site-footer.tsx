@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Logo } from "@/components/logo";
 import { ArrowUpRight } from "@/components/icons";
 
@@ -19,6 +22,11 @@ const services = [
 ];
 
 export function SiteFooter() {
+  const pathname = usePathname();
+  if (pathname.startsWith("/admin")) {
+    return null;
+  }
+
   return (
     <footer className="grain relative overflow-hidden bg-ink text-paper">
       <div className="shell">
@@ -85,29 +93,23 @@ export function SiteFooter() {
               </p>
               <ul className="mt-4 space-y-2.5 text-sm text-paper/70">
                 <li>North America</li>
+                <li>United Kingdom</li>
                 <li>Europe</li>
-                <li>GCC</li>
+                <li>Global Travel</li>
               </ul>
-              <p className="mt-6 text-[0.68rem] font-medium uppercase tracking-[0.16em] text-paper/35">
-                Working hours
-              </p>
-              <p className="mt-2.5 text-sm text-paper/60">
-                Mon–Fri, 9:00–18:00 GMT
-              </p>
             </div>
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 border-t border-white/10 py-6 text-xs text-paper/35 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col justify-between gap-4 border-t border-white/10 py-6 text-xs text-paper/40 sm:flex-row sm:items-center">
           <p>© 2026 HiQfluence. All rights reserved.</p>
           <div className="flex items-center gap-6">
-            <Link href="/privacy" className="transition-colors hover:text-paper/70">
+            <Link href="/privacy" className="hover:text-paper">
               Privacy
             </Link>
-            <span className="inline-flex items-center gap-2">
-              <span className="size-1.5 rounded-full bg-lime/80" />
-              Written and maintained by actual people
-            </span>
+            <Link href="/contact" className="hover:text-paper">
+              Contact
+            </Link>
           </div>
         </div>
       </div>
