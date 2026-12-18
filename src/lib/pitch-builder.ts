@@ -122,7 +122,9 @@ export function buildPitchFromBrief(
     cta === baseDefault.ctaLine &&
     !brief.meetingNotes.trim();
 
-  if (isDefaultBrief) {
+  // Keep curated Ceptics Day-0 hooks as default when brief isn't customized;
+  // for Tech Lineup & custom briefs, format strictly with Harry Dry's rules.
+  if (isDefaultBrief && campaign === "ceptics") {
     return {
       subject: creator.subject,
       body:
@@ -132,45 +134,79 @@ export function buildPitchFromBrief(
     };
   }
 
-  // Keep the creator-specific opening hook from the curated sheet,
-  // and adapt the integration paragraph + CTA to the Fireflies brief.
-  const parts = creator.emailBody.split(/\n\n+/);
-  const greeting = parts[0] || `Hey ${extractGreetingName(creator.name)} team,`;
-  const hook =
-    parts[1] ||
-    `Shooting ${creator.focus.toLowerCase()} takes the right everyday gear—especially when your workflow gets busy.`;
+  return buildHarryDryInitialPitch(creator, brief, campaign);
+}
 
-  const catLower = creator.category.toLowerCase();
-  const isTechCampaign = campaign === "protoarc" || campaign === "techlineup";
-  const videoType = isTechCampaign
-    ? catLower.includes("chillblast") || catLower.includes("pc gaming")
-      ? "PC build or gaming hardware"
-      : catLower.includes("chair") || catLower.includes("ergonomic")
-        ? "ergonomic desk"
-        : catLower.includes("keyboard") || catLower.includes("mice")
-          ? "peripheral"
-          : "desk setup"
-    : catLower.includes("hitchhiking")
-      ? "adventure"
-      : catLower.includes("sailing")
-        ? "sailing"
-        : catLower.includes("vanlife") || catLower.includes("rv")
-          ? "road-trip"
-          : catLower.includes("food")
-            ? "food travel"
-            : "travel";
+/**
+ * Generates a concrete, visual, falsifiable initial pitch modeled on Harry Dry's
+ * Three Rules (Visualize, Falsify, Only You Can Say It) + 2-line Monkey Bars.
+ */
+export function buildHarryDryInitialPitch(
+  creator: CreatorLead,
+  brief: PitchBrief,
+  campaign: CampaignKey = "protoarc",
+): { subject: string; body: string } {
+  const baseDefault =
+    campaign === "protoarc"
+      ? defaultProtoarcBrief
+      : campaign === "techlineup"
+        ? defaultTechLineupBrief
+        : defaultCepticsBrief;
 
+  const isChillblast = Boolean(creator.tier?.includes("Chillblast"));
+  const brand =
+    campaign === "techlineup" && brief.brandName === defaultTechLineupBrief.brandName
+      ? isChillblast
+        ? "Chillblast"
+        : "ProtoArc"
+      : brief.brandName.trim() || baseDefault.brandName;
+
+  const sku =
+    creator.sponsor && !creator.sponsor.toLowerCase().includes("none")
+      ? creator.sponsor
+      : brief.productFocus.trim() || baseDefault.productFocus;
+  const slot = brief.slotFormat.trim() || "paid 60-second integration";
+  const offer = brief.kitOffer.trim() || "We ship the box free first.";
+  const cta = brief.ctaLine.trim() || "Got a slot? Send me your rate!";
+  const sender = brief.senderName.trim() || "Adil";
+  const first = extractGreetingName(creator.name).split(" ")[0] || extractGreetingName(creator.name);
+  const proof = cleanSponsorProof(creator.apiSponsors12Mo);
   const contextNote = brief.meetingNotes.trim()
-    ? ` (${brief.meetingNotes.trim().replace(/\.$/, "")})`
+    ? ` Focus: ${brief.meetingNotes.trim().replace(/\.$/, "")}.`
     : "";
 
-  const pitchParagraph = isTechCampaign
-    ? `Could we book a ${slot} in an upcoming ${videoType} video? You could show how ${brand} (${product}) upgrades your daily setup${contextNote}, so your viewers get a practical upgrade. ${offer}`
-    : `Could we book a ${slot} in an upcoming ${videoType} video? You could show how you use ${brand} (${product}) on the road${contextNote}, so your gear and audience stay ready without skipping a beat. ${offer}`;
+  const parts = creator.emailBody.split(/\n\n+/);
+  const rawHook = parts[1]?.trim() || "";
+  const isCorporateHook =
+    rawHook.toLowerCase().includes("our team watched") ||
+    rawHook.toLowerCase().includes("top custom gaming") ||
+    !rawHook;
+
+  const opener = proof
+    ? `Hey ${first} — saw your ${proof} integration.`
+    : `Hey ${first} — saw your recent ${creator.subNiche || creator.niche || "channel"} upload.`;
+
+  const visualScene =
+    campaign === "ceptics"
+      ? isCorporateHook
+        ? `Camera hits 2% at a roadside stop, and the outlet has two loose prongs.`
+        : rawHook
+      : isChillblast
+        ? `Instead of reading a spec sheet, unbox a custom ${sku} rig straight onto your bench.`
+        : isCorporateHook
+          ? `Hour six at your desk usually shows up in your wrists and lower back first.`
+          : rawHook;
+
+  const falsifiablePitch =
+    campaign === "ceptics"
+      ? `Book a ${slot}: film your ${brand} (${sku}) charging phone + camera side by side.${contextNote} ${offer}`
+      : isChillblast
+        ? `We pay for one ${slot} testing the ${sku} against your real game workloads.${contextNote} ${offer}`
+        : `We pay for one ${slot} showing ${brand}'s ${sku} in your daily desk edit.${contextNote} ${offer}`;
 
   return {
     subject: creator.subject,
-    body: `${greeting}\n\n${hook}\n\n${pitchParagraph}\n\n${cta}\n\n${sender}`,
+    body: `${opener}\n\n${visualScene}\n\n${falsifiablePitch}\n\n${cta}\n\n${sender}`,
   };
 }
 
