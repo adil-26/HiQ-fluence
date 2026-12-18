@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ButtonLink } from "@/components/button-link";
 import { HormoziOfferTabs } from "@/components/hormozi-offer-tabs";
@@ -15,146 +16,213 @@ import {
 
 export default function HomePage() {
   return (
-    <>
-      {/* 1. HORMOZI 2026 CONVERSION HERO (DEEP BLUE + GREEN + WHITE) */}
+    <div className="overflow-x-clip">
+      {/* 1. HORMOZI 2026 CONVERSION HERO WITH REAL VISUAL + DUAL CTA (BLUE + GREEN + WHITE) */}
       <section className="grain relative overflow-hidden bg-ink text-paper">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute left-1/2 top-0 h-80 w-[44rem] -translate-x-1/2 rounded-full bg-lime/[0.06] blur-3xl"
         />
 
-        <div className="shell relative pb-16 pt-12 md:pb-20 md:pt-16">
-          {/* Centered Callout + Dream Outcome Headline + Subheadline */}
-          <div className="mx-auto max-w-4xl text-center">
-            <Reveal>
-              <span className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-white/15 bg-ink-2 px-4 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-lime">
-                For Brands Booking YouTube Buyers · And Creators Growing Channels
-              </span>
-            </Reveal>
-
-            <Reveal delay={60}>
-              <h1 className="display mt-6 text-[clamp(2.5rem,6.5vw,5.1rem)] leading-[0.98] text-paper">
-                Sponsor YouTube videos{" "}
-                <span className="serif-accent text-lime">buyers actually finish</span>{" "}
-                — in 48 hours, not 4 weeks.
-              </h1>
-            </Reveal>
-
-            <Reveal delay={120}>
-              <p className="mx-auto mt-6 max-w-2xl text-[1.02rem] leading-relaxed text-paper/75 md:text-[1.15rem]">
-                We vet active channels on real median views and run full campaigns
-                across PC tech, travel &amp; consumer gear (including{" "}
-                <strong className="font-semibold text-paper">Toasty Bros</strong>).
-                For creators, we book paying brands and produce{" "}
-                <strong className="font-semibold text-lime">
-                  12 animation styles — first 2 free
-                </strong>
-                .
-              </p>
-            </Reveal>
-
-            {/* Primary Dual CTAs + Risk Reversal Micro-Copy */}
-            <Reveal delay={180}>
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
-                <ButtonLink href="/contact" variant="lime">
-                  Get My 48h Creator Shortlist
-                </ButtonLink>
-                <ButtonLink href="/#animation-studio" variant="outline">
-                  Creators: Claim 2 Free Animations
-                </ButtonLink>
-              </div>
-              <div className="mt-4 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-paper/60">
-                <span className="inline-flex items-center gap-1.5">
-                  <Check className="size-3.5 text-lime" /> Median long-form views verified
+        <div className="shell relative pb-14 pt-10 md:pb-20 md:pt-16">
+          <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            {/* Left Copy Column */}
+            <div className="min-w-0 lg:col-span-6">
+              <Reveal>
+                <span className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-white/15 bg-ink-2 px-3.5 py-1.5 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-lime sm:text-[0.68rem]">
+                  Worked with AI Labs &amp; Toasty Bros · Brands + Creators
                 </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Check className="size-3.5 text-lime" /> Worked with Toasty Bros &amp; multi-brand rosters
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <Check className="size-3.5 text-lime" /> First 2 creator animations $0
-                </span>
-              </div>
-            </Reveal>
-          </div>
+              </Reveal>
 
-          {/* Interactive Value / Proof Triad Right Inside Above-the-Fold */}
-          <Reveal delay={220}>
-            <div className="mt-12 grid gap-4 md:grid-cols-3">
-              {/* Card 1: Real Proof */}
-              <div className="rounded-2xl border border-white/15 bg-ink-2 p-6">
-                <div className="flex items-center justify-between">
-                  <span className="text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-lime">
-                    01 · Proven Partner Reach
-                  </span>
-                  <span className="rounded bg-lime/15 px-2 py-0.5 text-[0.62rem] font-medium text-lime">
-                    Multi-Genre
-                  </span>
-                </div>
-                <p className="display mt-3 text-xl text-paper">
-                  Toasty Bros &amp; Multi-Brand Campaigns
-                </p>
-                <p className="mt-2 text-sm leading-relaxed text-paper/65">
-                  Real creator execution across PC hardware, charging tech,
-                  ergonomic setups, vanlife &amp; travel vlogs — never generic filler.
-                </p>
-              </div>
+              <Reveal delay={60}>
+                <h1 className="display mt-5 text-[clamp(2.2rem,5.4vw,4.35rem)] leading-[0.98] text-paper">
+                  Sponsor YouTube videos{" "}
+                  <span className="serif-accent text-lime">
+                    buyers finish
+                  </span>{" "}
+                  — in 48 hours.
+                </h1>
+              </Reveal>
 
-              {/* Card 2: Speed & Vetting */}
-              <div className="rounded-2xl border border-white/15 bg-white p-6 text-ink shadow-xl">
-                <div className="flex items-center justify-between">
-                  <span className="text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-ink">
-                    02 · How Fast We Ship
-                  </span>
-                  <span className="rounded bg-ink px-2 py-0.5 text-[0.62rem] font-semibold text-lime">
-                    48 Hours
-                  </span>
-                </div>
-                <p className="display mt-3 text-xl text-ink">
-                  Real Views Over Sub Vanity
+              <Reveal delay={120}>
+                <p className="mt-5 max-w-xl text-[0.98rem] leading-relaxed text-paper/75 md:text-[1.1rem]">
+                  For brands, we vet creators on real median views and run
+                  campaigns across AI, PC hardware &amp; travel (including{" "}
+                  <strong className="font-semibold text-paper">AI Labs</strong>{" "}
+                  and{" "}
+                  <strong className="font-semibold text-paper">Toasty Bros</strong>).
+                  For creators, we bring sponsorships plus{" "}
+                  <strong className="font-semibold text-lime">
+                    12 animation styles — first 2 free
+                  </strong>
+                  .
                 </p>
-                <p className="mt-2 text-sm leading-relaxed text-slate">
-                  Every channel checked on last 12–15 uploads, upload cadence, and
-                  past 12 months of paid sponsor proofs before quoting a rate.
-                </p>
-              </div>
+              </Reveal>
 
-              {/* Card 3: Creator Animation Trial */}
-              <div className="rounded-2xl border border-lime/40 bg-lime p-6 text-ink shadow-xl">
-                <div className="flex items-center justify-between">
-                  <span className="text-[0.65rem] font-bold uppercase tracking-[0.14em] text-ink/75">
-                    03 · For Influencers
-                  </span>
-                  <span className="rounded bg-ink px-2 py-0.5 text-[0.62rem] font-semibold text-paper">
-                    2 Free Trial
-                  </span>
+              {/* Phone-Friendly Full-Width -> Inline CTAs */}
+              <Reveal delay={180}>
+                <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+                  <ButtonLink
+                    href="/contact"
+                    variant="lime"
+                    className="w-full justify-center sm:w-auto"
+                  >
+                    Get My 48h Creator Shortlist
+                  </ButtonLink>
+                  <ButtonLink
+                    href="/#animation-studio"
+                    variant="outline"
+                    className="w-full justify-center sm:w-auto"
+                  >
+                    Creators: 2 Free Animations
+                  </ButtonLink>
                 </div>
-                <p className="display mt-3 text-xl text-ink">
-                  12 Animation Styles · First 2 Free
-                </p>
-                <p className="mt-2 text-sm leading-relaxed text-ink/80">
-                  2D Stickman, Cartoon, 3D Cinematic, Horror, Doc, Motion
-                  Graphics &amp; Frame-by-Frame — test retention free on your channel.
-                </p>
-              </div>
+
+                <ul className="mt-6 grid gap-2 text-xs text-paper/65 sm:grid-cols-2">
+                  <li className="flex items-center gap-2">
+                    <Check className="size-3.5 shrink-0 text-lime" /> Median long-form views verified
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <Check className="size-3.5 shrink-0 text-lime" /> Multi-brand &amp; multi-genre reach
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <Check className="size-3.5 shrink-0 text-lime" /> Worked with AI Labs &amp; Toasty Bros
+                  </li>
+                  <li className="flex items-center gap-2">
+                    <Check className="size-3.5 shrink-0 text-lime" /> First 2 creator animations $0
+                  </li>
+                </ul>
+              </Reveal>
             </div>
-          </Reveal>
+
+            {/* Right Visual Column */}
+            <div className="min-w-0 lg:col-span-6">
+              <Reveal delay={160}>
+                <div className="overflow-hidden rounded-3xl border border-white/15 bg-ink-2 p-2.5 shadow-2xl sm:p-3">
+                  <div className="relative aspect-video overflow-hidden rounded-2xl bg-ink-3">
+                    <Image
+                      src="/images/hero-showcase.jpg"
+                      alt="Creator studio with custom PC hardware, camera rig, deep blue ambient light and lime accents"
+                      fill
+                      priority
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      className="object-cover"
+                    />
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/60 to-transparent p-4 sm:p-5">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="rounded-full bg-lime px-3 py-1 text-[0.65rem] font-bold uppercase tracking-[0.1em] text-ink">
+                          AI Labs · Toasty Bros · Travel
+                        </span>
+                        <span className="rounded-full border border-white/20 bg-ink/80 px-3 py-1 text-[0.65rem] font-medium text-paper backdrop-blur">
+                          48h Shortlist Turnaround
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Compact Bottom Hero Proof Tiles */}
+                  <div className="mt-2.5 grid grid-cols-3 gap-2 text-center">
+                    <div className="rounded-xl bg-white/[0.04] px-2 py-2.5">
+                      <p className="display text-sm text-lime sm:text-base">AI Labs</p>
+                      <p className="text-[0.65rem] text-paper/60">AI &amp; Software</p>
+                    </div>
+                    <div className="rounded-xl bg-white/[0.04] px-2 py-2.5">
+                      <p className="display text-sm text-lime sm:text-base">Toasty Bros</p>
+                      <p className="text-[0.65rem] text-paper/60">PC Hardware</p>
+                    </div>
+                    <div className="rounded-xl bg-lime px-2 py-2.5 text-ink">
+                      <p className="display text-sm sm:text-base">2 Free</p>
+                      <p className="text-[0.65rem] font-medium text-ink/80">Animations</p>
+                    </div>
+                  </div>
+                </div>
+              </Reveal>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* 2. CRISP WHITE PROOF & CREDIBILITY STRIP */}
-      <section className="border-b border-ink/10 bg-white py-10 text-ink">
-        <div className="shell grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {clientProofStats.map((stat) => (
-            <div key={stat.label} className="rounded-2xl border border-ink/10 bg-paper/50 p-5">
-              <p className="text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-slate">
-                {stat.label}
-              </p>
-              <p className="display mt-1.5 text-2xl text-ink">{stat.value}</p>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate">
-                {stat.detail}
-              </p>
-            </div>
-          ))}
+      {/* 2. FEATURED WORK SHOWCASE WITH REAL VISUALS (WHITE BACKGROUND) */}
+      <section className="border-b border-ink/10 bg-white py-14 text-ink md:py-20">
+        <div className="shell">
+          <div className="mx-auto max-w-3xl text-center">
+            <span className="eyebrow text-slate">Proven Collaborations Across Genres</span>
+            <h2 className="display mt-4 text-[clamp(1.85rem,4.2vw,3rem)] text-ink">
+              From <span className="serif-accent text-ink/80">AI Labs</span> to{" "}
+              <span className="serif-accent text-ink/80">Toasty Bros</span> &amp; multi-brand campaigns.
+            </h2>
+            <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate md:text-base">
+              We partner with software innovators, consumer hardware makers, travel brands,
+              and independent creators — pairing hand-vetted channels with retention-built storytelling.
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            {/* Case Card 1: Toasty Bros & PC Hardware */}
+            <article className="overflow-hidden rounded-3xl border border-ink/15 bg-paper/50 transition-shadow hover:shadow-md">
+              <div className="relative aspect-video w-full overflow-hidden bg-ink">
+                <Image
+                  src="/images/campaign-toasty-tech.jpg"
+                  alt="PC hardware build workbench filmed by an overhead studio camera rig"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover"
+                />
+                <span className="absolute left-4 top-4 rounded-full bg-lime px-3 py-1 text-[0.65rem] font-bold uppercase tracking-[0.1em] text-ink">
+                  Toasty Bros · PC &amp; Desk Tech
+                </span>
+              </div>
+              <div className="p-6">
+                <h3 className="display text-xl text-ink sm:text-2xl">
+                  Hardware &amp; Tech Builder Integrations
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate">
+                  Putting chargers, components, ergonomic desk gear, and custom PCs on real
+                  workbenches — reaching viewers actively comparing specs before buying.
+                </p>
+              </div>
+            </article>
+
+            {/* Case Card 2: AI Labs & Software */}
+            <article className="overflow-hidden rounded-3xl border border-ink/15 bg-paper/50 transition-shadow hover:shadow-md">
+              <div className="relative aspect-video w-full overflow-hidden bg-ink">
+                <Image
+                  src="/images/campaign-ai-labs.jpg"
+                  alt="Minimalist creator workstation demonstrating AI software tools on an ultrawide display"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-cover"
+                />
+                <span className="absolute left-4 top-4 rounded-full bg-ink px-3 py-1 text-[0.65rem] font-bold uppercase tracking-[0.1em] text-lime">
+                  AI Labs · Software &amp; Tools
+                </span>
+              </div>
+              <div className="p-6">
+                <h3 className="display text-xl text-ink sm:text-2xl">
+                  Live Workflow Demos With AI Labs
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate">
+                  Skip hype adjectives. Creators run the product live inside real editing,
+                  coding, and productivity workflows so skeptical audiences actually sign up.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          {/* Proof Stats Strip */}
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {clientProofStats.map((stat) => (
+              <div key={stat.label} className="rounded-2xl border border-ink/12 bg-white p-5 shadow-xs">
+                <p className="text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-slate">
+                  {stat.label}
+                </p>
+                <p className="display mt-1.5 text-xl text-ink sm:text-2xl">{stat.value}</p>
+                <p className="mt-1.5 text-xs leading-relaxed text-slate">
+                  {stat.detail}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -162,23 +230,51 @@ export default function HomePage() {
       <HormoziOfferTabs />
 
       {/* 4. 12-STYLE CREATOR ANIMATION STUDIO + 2 FREE GUARANTEE (BLUE + GREEN + WHITE) */}
-      <section id="animation-studio" className="grain scroll-mt-20 bg-ink-2 py-20 text-paper md:py-24">
+      <section id="animation-studio" className="grain scroll-mt-20 bg-ink-2 py-16 text-paper md:py-24">
         <div className="shell">
-          <div className="mx-auto max-w-3xl text-center">
-            <span className="inline-block rounded-full bg-lime px-3.5 py-1 text-[0.65rem] font-bold uppercase tracking-[0.14em] text-ink">
-              In-House Creator Animation Studio
-            </span>
-            <h2 className="display mt-5 text-[clamp(2rem,4.6vw,3.5rem)] text-paper">
-              12 animation styles for creators.{" "}
-              <span className="serif-accent text-lime">
-                Your first 2 animations are free.
+          <div className="grid items-center gap-8 lg:grid-cols-12">
+            <div className="min-w-0 lg:col-span-6">
+              <span className="inline-block rounded-full bg-lime px-3.5 py-1 text-[0.65rem] font-bold uppercase tracking-[0.14em] text-ink">
+                In-House Creator Animation Studio
               </span>
-            </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-paper/70 md:text-base">
-              Pick any style below. Send two scenes or Shorts hooks — we animate both
-              at zero cost so your YouTube Studio retention curve speaks before
-              money ever changes hands.
-            </p>
+              <h2 className="display mt-4 text-[clamp(1.9rem,4.4vw,3.3rem)] text-paper">
+                12 animation styles for creators.{" "}
+                <span className="serif-accent text-lime">
+                  First 2 animations free.
+                </span>
+              </h2>
+              <p className="mt-4 max-w-xl text-sm leading-relaxed text-paper/75 md:text-base">
+                Send two voiceover timestamps or Shorts ideas. We animate both in
+                your chosen style at zero cost so you see real YouTube Studio watch-time
+                gains before paying a dollar.
+              </p>
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <ButtonLink
+                  href="/contact"
+                  variant="lime"
+                  className="w-full justify-center sm:w-auto"
+                >
+                  Claim My 2 Free Animations
+                </ButtonLink>
+                <span className="text-xs text-paper/60">
+                  Zero card needed · Keep both files cleanly
+                </span>
+              </div>
+            </div>
+
+            <div className="min-w-0 lg:col-span-6">
+              <div className="overflow-hidden rounded-3xl border border-white/15 bg-ink p-2 shadow-2xl">
+                <div className="relative aspect-video overflow-hidden rounded-2xl">
+                  <Image
+                    src="/images/animation-studio-showcase.jpg"
+                    alt="Split visual showing 2D stickman cartoon sketches transforming into 3D cinematic YouTube animation with lime keyframes"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover"
+                  />
+                </div>
+              </div>
+            </div>
           </div>
 
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -204,29 +300,20 @@ export default function HomePage() {
               </div>
             ))}
           </div>
-
-          <div className="mt-10 flex flex-col items-center justify-center gap-3 text-center">
-            <ButtonLink href="/contact" variant="lime">
-              Claim My 2 Free Animations
-            </ButtonLink>
-            <p className="text-xs text-paper/55">
-              Zero credit card · Delivered fast · Keep both animated clips either way
-            </p>
-          </div>
         </div>
       </section>
 
       {/* 5. MULTI-GENRE REACH + 4-STEP EXECUTION (WHITE + DEEP BLUE) */}
-      <section className="bg-white py-20 text-ink md:py-24">
+      <section className="bg-white py-16 text-ink md:py-24">
         <div className="shell">
           <div className="mx-auto max-w-3xl text-center">
             <span className="eyebrow text-slate">Multi-Brand &amp; Multi-Genre Execution</span>
-            <h2 className="display mt-4 text-[clamp(2rem,4.4vw,3.2rem)] text-ink">
+            <h2 className="display mt-4 text-[clamp(1.9rem,4.2vw,3.1rem)] text-ink">
               Where we run campaigns &amp; how deals close cleanly.
             </h2>
           </div>
 
-          <div className="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {industries.map((industry) => (
               <div
                 key={industry.index}
@@ -248,11 +335,11 @@ export default function HomePage() {
           </div>
 
           {/* 4-Step Compact Horizontal Strip */}
-          <div className="mt-14 rounded-3xl bg-ink p-8 text-paper md:p-10">
+          <div className="mt-12 rounded-3xl bg-ink p-6 text-paper sm:p-8 md:p-10">
             <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/15 pb-5">
               <div>
                 <p className="eyebrow text-lime">4-Step Process</p>
-                <h3 className="display mt-2 text-2xl text-paper">
+                <h3 className="display mt-2 text-xl text-paper sm:text-2xl">
                   Fast execution without bloated slide decks
                 </h3>
               </div>
@@ -286,7 +373,7 @@ export default function HomePage() {
         <div className="shell">
           <div className="mx-auto max-w-2xl text-center">
             <p className="eyebrow text-slate">Questions Answered Honestly</p>
-            <h2 className="display mt-4 text-[clamp(1.9rem,4vw,3rem)] text-ink">
+            <h2 className="display mt-4 text-[clamp(1.85rem,4vw,3rem)] text-ink">
               Straight answers before you reach out
             </h2>
           </div>
@@ -312,7 +399,7 @@ export default function HomePage() {
             <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
               <div>
                 <p className="eyebrow text-slate">Field Notes</p>
-                <h2 className="display mt-3 text-3xl text-ink">
+                <h2 className="display mt-3 text-2xl text-ink sm:text-3xl">
                   Notes from real creator campaigns
                 </h2>
               </div>
@@ -331,26 +418,34 @@ export default function HomePage() {
       </section>
 
       {/* 7. FINAL HIGH-CONTRAST GREEN CONVERSION BAND */}
-      <section className="grain relative overflow-hidden bg-lime py-20 text-ink">
+      <section className="grain relative overflow-hidden bg-lime py-16 text-ink md:py-20">
         <div className="shell relative mx-auto max-w-4xl text-center">
           <p className="eyebrow text-ink/70">Zero Risk · 48h Response</p>
-          <h2 className="display mt-4 text-[clamp(2.2rem,5.4vw,4.3rem)] text-ink">
+          <h2 className="display mt-4 text-[clamp(2rem,5.2vw,4.1rem)] text-ink">
             Brands get a vetted creator shortlist. Creators get 2 free animations.
           </h2>
           <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-ink/80">
             Tell us whether you&apos;re launching a product or scaling a channel.
-            Worked with Toasty Bros and multi-genre creators across tech &amp; travel.
+            Worked with AI Labs, Toasty Bros, and multi-genre creators across tech &amp; travel.
           </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <ButtonLink href="/contact" variant="ink">
+          <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+            <ButtonLink
+              href="/contact"
+              variant="ink"
+              className="w-full justify-center sm:w-auto"
+            >
               Book My Shortlist or Free Animations
             </ButtonLink>
-            <ButtonLink href="/services" variant="ghost">
+            <ButtonLink
+              href="/services"
+              variant="ghost"
+              className="w-full justify-center sm:w-auto"
+            >
               Explore All Services
             </ButtonLink>
           </div>
         </div>
       </section>
-    </>
+    </div>
   );
 }

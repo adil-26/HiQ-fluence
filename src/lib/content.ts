@@ -80,14 +80,14 @@ export const animationStyles: AnimationStyle[] = [
 
 export const clientProofStats = [
   {
-    label: "Featured channel partner",
-    value: "Toasty Bros",
-    detail: "Real PC build & hardware audience campaigns — plus multi-brand rosters.",
+    label: "Featured collaborations",
+    value: "AI Labs & Toasty Bros",
+    detail: "Real YouTube campaigns spanning AI/SaaS workflows, PC builds & consumer hardware.",
   },
   {
     label: "Genres & niches covered",
-    value: "Tech · Travel · Lifestyle",
-    detail: "PC hardware, desk setup, charging tech, vanlife, overlanding & everyday consumer gear.",
+    value: "AI · Tech · Travel · Lifestyle",
+    detail: "Vetted creators across AI tools, PC hardware, desk setup, vanlife & travel gear.",
   },
   {
     label: "Speed to shortlist",
@@ -204,9 +204,9 @@ export const industries = [
   },
   {
     index: "03",
-    title: "SaaS, AI & Software Tools",
-    body: "Skip the buzzword pitch. Creators walk their own audience through an actual workflow on screen so buyers see the product work in 60 seconds.",
-    note: "Demo, not hype.",
+    title: "AI Labs, SaaS & Software Tools",
+    body: "From AI Labs to workflow tools — skip the buzzword pitch. Creators walk viewers through real tasks on screen so buyers try the product.",
+    note: "AI Labs & SaaS.",
   },
   {
     index: "04",

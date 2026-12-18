@@ -112,6 +112,7 @@ export function SiteHeader() {
             <Link
               key={item.href}
               href={item.href}
+              onClick={() => setOpenPath(null)}
               className={`flex items-center justify-between border-b border-white/10 py-3.5 font-display text-xl tracking-[-0.02em] ${
                 isActive(item.href) ? "text-lime" : "text-paper"
               }`}
@@ -122,6 +123,7 @@ export function SiteHeader() {
           ))}
           <Link
             href="/contact"
+            onClick={() => setOpenPath(null)}
             className="btn btn-lime mt-5 w-full"
           >
             <span>Discuss a campaign</span>

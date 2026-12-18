@@ -69,12 +69,12 @@ export function HormoziOfferTabs() {
             YouTube channel.
           </p>
 
-          {/* Toggle Switcher */}
-          <div className="mt-7 inline-flex rounded-full border border-ink/15 bg-white p-1.5 shadow-sm">
+          {/* Toggle Switcher (Mobile-friendly flex wrap) */}
+          <div className="mt-7 inline-flex max-w-full flex-wrap justify-center gap-1.5 rounded-2xl border border-ink/15 bg-white p-1.5 shadow-sm sm:rounded-full">
             <button
               type="button"
               onClick={() => setTrack("brand")}
-              className={`rounded-full px-5 py-2.5 text-xs font-semibold transition-colors ${
+              className={`rounded-full px-4 py-2.5 text-xs font-semibold transition-colors sm:px-5 ${
                 track === "brand"
                   ? "bg-ink text-paper"
                   : "text-slate hover:text-ink"
@@ -85,7 +85,7 @@ export function HormoziOfferTabs() {
             <button
               type="button"
               onClick={() => setTrack("creator")}
-              className={`rounded-full px-5 py-2.5 text-xs font-semibold transition-colors ${
+              className={`rounded-full px-4 py-2.5 text-xs font-semibold transition-colors sm:px-5 ${
                 track === "creator"
                   ? "bg-lime text-ink"
                   : "text-slate hover:text-ink"
