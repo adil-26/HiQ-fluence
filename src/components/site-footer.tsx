@@ -29,7 +29,7 @@ export function SiteFooter() {
   }
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/[0.08] bg-[#050814] text-paper">
+    <footer className="relative overflow-hidden border-t border-white/[0.08] bg-[#050a08] text-paper">
       <div className="shell">
         <div className="grid gap-12 py-14 md:grid-cols-12 md:py-20">
           <div className="md:col-span-5">

@@ -1,227 +1,153 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Check } from "@/components/icons";
-import {
-  BrandTelemetryShowcase,
-  GlassFaqAccordion,
-  SpotlightGlassCard,
-} from "@/components/framer-ui";
+import { GlassFaqAccordion } from "@/components/framer-ui";
 import { Reveal } from "@/components/reveal";
+import {
+  FigTechnicalCards,
+  TabbedTelemetryConsole,
+  VeyraActionBar,
+} from "@/components/telemetry-showcase";
 
 export const metadata: Metadata = {
-  title: "HiQfluence — Influencer Marketing for US & UK Brands",
+  title: "HiQfluence — Influencer Marketing & Creator Animation Studio",
   description:
-    "HiQfluence connects US & UK brands with median-view vetted YouTube creators across tech, travel, and SaaS — proven with Toasty Bros and AI Labs.",
+    "HiQfluence connects US & UK brands with median-view vetted YouTube creators (proven with Toasty Bros & AI Labs) and produces 12 retention animation styles (first 2 free).",
 };
-
-const brandPillars = [
-  {
-    index: "01",
-    title: "Median-View Vetting",
-    body: "Last 12–15 non-Short uploads audited plus 12-month sponsor proof. Never subscriber vanity.",
-    badge: "48h SLA",
-  },
-  {
-    index: "02",
-    title: "Human Pitches & Briefs",
-    body: "Two-line outreach, sample gear shipping, one-page briefs, and rough-cut QA.",
-    badge: "US & UK",
-  },
-  {
-    index: "03",
-    title: "Sprint-First Scaling",
-    body: "Test 3–5 creators first with plain 7/30-day numbers. Zero bloated agency retainers.",
-    badge: "3–5 Channels",
-  },
-];
 
 const shortFaqs = [
   {
-    q: "How fast do we see a creator shortlist?",
-    a: "48 hours with 12-month median views, verified business emails, and past sponsor proof.",
+    q: "How fast do brands receive a vetted creator shortlist?",
+    a: "48 hours — audited on 12-month median views, 90-day upload consistency, and verified sponsor history.",
   },
   {
-    q: "Do you work with bigger channels and mid-tier creators?",
-    a: "Yes — from proven builders like Toasty Bros and AI Labs partners to consistent 50K–100K channels.",
+    q: "What creators and work can you verify publicly?",
+    a: "Our public portfolio highlights work with Toasty Bros and AI Labs, alongside multi-genre US & UK campaigns across tech, travel, and SaaS.",
   },
   {
-    q: "Can we test before signing a long retainer?",
-    a: "Start with a 3–5 creator Sprint Test and expand only after tracking links convert.",
+    q: "How does Creator Animation (First 2 Free) work?",
+    a: "Channels pick any of our 12 styles (from 2D Stickman & Logo Motion to 3D Cinematic & Frame-by-Frame) and test 2 cuts free on their own upload.",
   },
 ];
 
 export default function HomePage() {
   return (
-    <div className="obsidian-canvas overflow-x-clip text-paper">
-      {/* SECTION 1 — Scalable-Style Centered Obsidian Hero + Luminous Eclipse + Glass & iPhone UI */}
-      <section className="relative overflow-hidden pb-20 pt-10 md:pb-28 md:pt-14">
+    <div className="silk-emerald-canvas overflow-x-clip text-paper">
+      {/* SECTION 1 — Veyra-Style Direct Action Hero + Full Tabbed Telemetry Console */}
+      <section className="relative pb-16 pt-10 md:pb-24 md:pt-14">
         <div className="shell relative z-10 flex flex-col items-center text-center">
           <Reveal>
-            <div className="glass-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-[0.72rem] font-medium text-paper/85">
-              <span className="size-1.5 rounded-full bg-lime shadow-[0_0_8px_#c8f53c]" />
-              Proven with Toasty Bros & AI Labs
+            <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1 font-mono text-[0.68rem] uppercase tracking-[0.12em] text-[#6ee7b7]">
+              <span className="size-1.5 rounded-full bg-[#6ee7b7]" />
+              US & UK Brands · Toasty Bros & AI Labs
             </div>
 
-            <h1 className="display mx-auto mt-6 max-w-[16ch] text-[clamp(2.3rem,5.2vw,4.35rem)] leading-[1.02] tracking-[-0.03em] text-paper">
-              Sponsor creators who{" "}
-              <span className="serif-accent font-normal text-paper/95">
-                move real buyers.
+            <h1 className="display mx-auto mt-5 max-w-[17ch] text-[clamp(2.25rem,5vw,4.15rem)] leading-[1.02] tracking-[-0.03em] text-paper">
+              Sponsor creators who convert.{" "}
+              <span className="serif-accent font-normal text-[#6ee7b7]">
+                Animate to retain.
               </span>
             </h1>
 
-            <p className="mx-auto mt-4 max-w-[46ch] text-[0.94rem] leading-relaxed text-paper/55 sm:text-[1rem]">
-              We audit US & UK channels on 12-month median views and deliver vetted
-              shortlists, briefs, and tracking inside 48 hours.
+            <p className="mx-auto mt-4 max-w-[50ch] text-[0.94rem] leading-relaxed text-paper/60 sm:text-[1rem]">
+              48-hour YouTube creator shortlists vetted on real median views—plus an
+              AI + After Effects animation studio where creators test 2 cuts free.
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-              <Link
-                href="/contact"
-                className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-b from-[#2563eb] to-[#1d4ed8] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_0_28px_rgba(37,99,235,0.48),inset_0_1px_0_rgba(255,255,255,0.28)] transition hover:brightness-110"
-              >
-                Get a 48h Shortlist
-              </Link>
-              <Link
-                href="/creator-animation"
-                className="glass-pill inline-flex items-center gap-1.5 rounded-lg px-4 py-2.5 text-sm font-medium text-paper/80 transition hover:border-lime/40 hover:text-lime"
-              >
-                Creator Animation (2 Free)
-                <ArrowRight className="size-3.5" />
-              </Link>
-            </div>
+            {/* Interactive Veyra-Style Brand / Creator Selector Bar */}
+            <VeyraActionBar />
 
-            {/* Edge-Faded Vector Proof Ribbon matching reference screenshot */}
-            <div className="mt-10 w-full max-w-2xl">
-              <p className="text-[0.68rem] text-paper/40">
-                Proven across US & UK creator verticals
-              </p>
-              <div className="edge-fade-mask mt-3 flex items-center justify-center gap-6 overflow-hidden whitespace-nowrap px-6 text-xs font-semibold tracking-[0.06em] text-paper/75 sm:gap-9 sm:text-sm">
-                <span className="inline-flex items-center gap-1.5 opacity-60">
-                  <svg className="size-3.5" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                    <path d="M8 1L14 5V11L8 15L2 11V5L8 1Z" />
-                  </svg>
-                  Tech
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <svg className="size-3.5 text-lime" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                    <rect x="2" y="2" width="12" height="12" rx="3" />
-                  </svg>
-                  Toasty Bros
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <svg className="size-3.5 text-sky-400" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                    <circle cx="8" cy="8" r="6" />
-                  </svg>
-                  AI Labs
-                </span>
-                <span className="inline-flex items-center gap-1.5 opacity-80">
-                  <svg className="size-3.5" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                    <polygon points="8,1 15,14 1,14" />
-                  </svg>
-                  Travel Gear
-                </span>
-                <span className="inline-flex items-center gap-1.5 opacity-60">
-                  <svg className="size-3.5" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                    <path d="M2 8L8 2L14 8L8 14Z" />
-                  </svg>
-                  SaaS
-                </span>
-              </div>
+            {/* Edge-Masked Proof Strip */}
+            <div className="edge-fade-mask mx-auto mt-8 flex max-w-2xl items-center justify-center gap-7 overflow-hidden whitespace-nowrap px-6 font-mono text-[0.7rem] uppercase tracking-[0.14em] text-paper/55">
+              <span>Toasty Bros</span>
+              <span>•</span>
+              <span>AI Labs</span>
+              <span>•</span>
+              <span>Consumer Tech</span>
+              <span>•</span>
+              <span>Travel Gear</span>
+              <span>•</span>
+              <span>AI + After Effects</span>
             </div>
           </Reveal>
 
-          <BrandTelemetryShowcase />
+          {/* Multi-Tab Telemetry & Showcase Console */}
+          <TabbedTelemetryConsole initialTab="Overview" />
         </div>
       </section>
 
-      {/* SECTION 2 — 3-Card Cursor Spotlight Glass Execution Bento */}
-      <section className="border-t border-white/[0.07] py-16 md:py-22">
+      {/* SECTION 2 — Side-by-Side Technical Bento Cards (FIG. 01 & FIG. 02) */}
+      <section className="border-t border-white/[0.08] py-16 md:py-22">
         <div className="shell">
           <Reveal>
-            <div className="mx-auto max-w-xl text-center">
-              <p className="text-[0.68rem] font-semibold uppercase tracking-[0.16em] text-lime">
-                01 / Influencer Marketing
-              </p>
-              <h2 className="display mt-3 text-[clamp(1.85rem,3.8vw,2.9rem)] text-paper">
-                Built for ROI,{" "}
-                <span className="serif-accent font-normal text-paper/75">
-                  not vanity metrics.
-                </span>
-              </h2>
+            <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+              <div>
+                <p className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-[#6ee7b7]">
+                  ● DUAL AGENCY ENGINE
+                </p>
+                <h2 className="display mt-2 max-w-[18ch] text-[clamp(1.85rem,3.6vw,2.85rem)] text-paper">
+                  Two dedicated workflows.{" "}
+                  <span className="serif-accent font-normal text-paper/75">
+                    Zero guesswork.
+                  </span>
+                </h2>
+              </div>
+              <Link
+                href="/creator-animation"
+                className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-[#6ee7b7] hover:underline"
+              >
+                EXPLORE CREATOR ANIMATION STUDIO <ArrowRight className="size-3.5" />
+              </Link>
             </div>
           </Reveal>
 
-          <div className="mt-10 grid gap-4 md:grid-cols-3">
-            {brandPillars.map((item, i) => (
-              <Reveal key={item.index} delay={i * 70}>
-                <SpotlightGlassCard className="flex h-full flex-col justify-between rounded-2xl p-6">
-                  <div>
-                    <div className="flex items-center justify-between">
-                      <span className="font-mono text-xs text-paper/45">
-                        {item.index}
-                      </span>
-                      <span className="rounded-full border border-white/10 bg-white/[0.05] px-2.5 py-0.5 text-[0.65rem] font-medium text-lime">
-                        {item.badge}
-                      </span>
-                    </div>
-                    <h3 className="mt-4 text-lg font-semibold text-paper">
-                      {item.title}
-                    </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-paper/60">
-                      {item.body}
-                    </p>
-                  </div>
-                </SpotlightGlassCard>
-              </Reveal>
-            ))}
-          </div>
+          <FigTechnicalCards />
         </div>
       </section>
 
-      {/* SECTION 3 — Interactive Accordion + Brand Sprint CTA & Creator Animation Switch */}
-      <section className="border-t border-white/[0.07] py-16 md:py-22">
+      {/* SECTION 3 — Compact Launch Finale + Interactive FAQ Accordion */}
+      <section className="border-t border-white/[0.08] py-16 md:py-22">
         <div className="shell">
-          <div className="glass-panel grid gap-8 rounded-[1.5rem] p-6 md:grid-cols-12 md:p-10">
+          <div className="telemetry-panel grid gap-8 rounded-2xl p-6 md:grid-cols-12 md:p-10">
             <div className="md:col-span-6">
-              <span className="inline-flex items-center gap-2 rounded-full border border-lime/30 bg-lime/10 px-3 py-1 text-[0.66rem] font-semibold uppercase tracking-[0.12em] text-lime">
-                Ready Within 48 Hours
+              <span className="inline-flex items-center gap-2 rounded border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-0.5 font-mono text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-[#6ee7b7]">
+                START IN 48 HOURS
               </span>
-              <h2 className="display mt-4 max-w-[15ch] text-[clamp(1.8rem,3.4vw,2.65rem)] text-paper">
-                Start with a{" "}
-                <span className="serif-accent font-normal text-lime">
-                  3–5 creator test.
+              <h2 className="display mt-4 max-w-[15ch] text-[clamp(1.8rem,3.4vw,2.6rem)] text-paper">
+                Book a 3–5 creator sprint{" "}
+                <span className="serif-accent font-normal text-[#6ee7b7]">
+                  this week.
                 </span>
               </h2>
               <div className="mt-4 space-y-2 text-sm text-paper/70">
                 <p className="flex items-center gap-2">
-                  <Check className="size-4 shrink-0 text-lime" />
-                  Vetted US & UK channels + sponsor proof
+                  <Check className="size-4 shrink-0 text-[#6ee7b7]" />
+                  US & UK channels vetted on real median views
                 </p>
                 <p className="flex items-center gap-2">
-                  <Check className="size-4 shrink-0 text-lime" />
-                  Zero agency retainers
+                  <Check className="size-4 shrink-0 text-[#6ee7b7]" />
+                  Creators test 2 custom animations free ($0)
                 </p>
               </div>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link
                   href="/contact"
-                  className="inline-flex items-center gap-2 rounded-lg bg-lime px-5 py-2.5 text-sm font-bold text-ink transition hover:brightness-95"
+                  className="inline-flex items-center gap-2 rounded-lg bg-[#6ee7b7] px-5 py-2.5 font-mono text-xs font-bold tracking-[0.06em] text-[#050a08] transition hover:brightness-105"
                 >
-                  Get Your Shortlist
+                  GET SHORTLIST &gt;
                 </Link>
                 <Link
                   href="/creator-animation"
-                  className="glass-pill inline-flex items-center gap-1.5 rounded-lg px-4 py-2.5 text-sm font-medium text-paper/85 transition hover:border-lime/45 hover:text-lime"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.04] px-4 py-2.5 font-mono text-xs font-semibold text-paper transition hover:border-emerald-400/40 hover:text-[#6ee7b7]"
                 >
-                  Creator Animation Studio
-                  <ArrowRight className="size-3.5" />
+                  2 FREE ANIMATIONS
                 </Link>
               </div>
             </div>
 
             <div className="md:col-span-6">
-              <p className="mb-3 text-[0.68rem] font-semibold uppercase tracking-[0.14em] text-paper/45">
-                Quick Answers
+              <p className="mb-3 font-mono text-[0.66rem] uppercase tracking-[0.14em] text-paper/45">
+                FAQ / QUICK SPECS
               </p>
               <GlassFaqAccordion items={shortFaqs} />
             </div>

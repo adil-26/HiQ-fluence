@@ -269,12 +269,80 @@ body {
   transform: translateY(-3px);
 }
 
+/* Veyra + Emerald-Obsidian Telemetry Surface System */
+.silk-emerald-canvas {
+  background-color: #050a08;
+  background-image:
+    radial-gradient(ellipse 80% 42% at 50% -6%, rgba(16, 62, 42, 0.55), transparent 68%),
+    radial-gradient(ellipse 60% 38% at 85% 28%, rgba(20, 83, 45, 0.28), transparent 70%),
+    radial-gradient(ellipse 55% 36% at 15% 60%, rgba(14, 48, 72, 0.24), transparent 70%);
+}
+
+.telemetry-panel {
+  background: linear-gradient(180deg, rgba(11, 16, 14, 0.94) 0%, rgba(7, 10, 9, 0.98) 100%);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    0 32px 84px -20px rgba(0, 0, 0, 0.88),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.telemetry-card {
+  background: #090d0c;
+  border: 1px solid rgba(255, 255, 255, 0.085);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.telemetry-subcard {
+  background: rgba(255, 255, 255, 0.028);
+  border: 1px solid rgba(255, 255, 255, 0.075);
+}
+
+@keyframes dashFlow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+.dash-flow {
+  stroke-dasharray: 4 5;
+  animation: dashFlow 1.8s linear infinite;
+}
+
+@keyframes pulseRing {
+  0%, 100% {
+    transform: scale(0.96);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+}
+.logo-pulse {
+  transform-origin: center;
+  animation: pulseRing 3.6s ease-in-out infinite;
+}
+
+@keyframes orbitDot {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+.orbit-spin {
+  transform-origin: 48px 48px;
+  animation: orbitDot 8s linear infinite;
+}
+
 /* True Obsidian Sky + Precision Optical Glass UI */
 .obsidian-canvas {
-  background-color: #03040a;
+  background-color: #050a08;
   background-image:
-    radial-gradient(ellipse 65% 24% at 50% -4%, rgba(37, 99, 235, 0.22), transparent 72%),
-    radial-gradient(ellipse 50% 20% at 50% 0%, rgba(200, 245, 60, 0.05), transparent 70%);
+    radial-gradient(ellipse 80% 42% at 50% -6%, rgba(16, 62, 42, 0.55), transparent 68%),
+    radial-gradient(ellipse 55% 36% at 15% 60%, rgba(14, 48, 72, 0.24), transparent 70%);
 }
 
 .edge-fade-mask {
