@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { creatorsData, type CreatorLead } from "@/lib/creators-data";
+import { newTravelCreatorsData } from "@/lib/new-travel-data";
 import { protoarcCreatorsData } from "@/lib/protoarc-data";
 import { techLineupData, type TechLineupRow } from "@/lib/tech-lineup-data";
 import {
@@ -16,6 +17,7 @@ import { ArrowUpRight, Check } from "@/components/icons";
 
 type SheetTab =
   | "tech-lineup"
+  | "new-travel"
   | "travel-creators"
   | "protoarc-creators"
   | "tech-brands"
@@ -25,6 +27,7 @@ type SheetTab =
 
 const SHEET_TABS: Array<{ id: SheetTab; label: string; count: string }> = [
   { id: "tech-lineup", label: "Tech Lineup · 50K–100K", count: String(techLineupData.length) },
+  { id: "new-travel", label: "New Travel · 4 View Tiers", count: String(newTravelCreatorsData.length) },
   { id: "travel-creators", label: "Travel Niche · Creators", count: String(creatorsData.length) },
   { id: "protoarc-creators", label: "ProtoArc Sheet", count: String(protoarcCreatorsData.length) },
   { id: "tech-brands", label: "Tech & Desk Brand Leads", count: String(techBrandLeadsData.length) },
@@ -120,6 +123,10 @@ export function BrandSheetsClient() {
     () => ["All", ...Array.from(new Set(creatorsData.map((c) => c.niche || c.category)))],
     [],
   );
+  const newTravelNiches = useMemo(
+    () => ["All", ...Array.from(new Set(newTravelCreatorsData.map((c) => c.niche || c.category)))],
+    [],
+  );
   const protoarcNiches = useMemo(
     () => ["All", ...Array.from(new Set(protoarcCreatorsData.map((c) => c.niche || c.category)))],
     [],
@@ -160,7 +167,12 @@ export function BrandSheetsClient() {
   }, [brandTargetFilter, nicheFilter, bandOrTier, uploaderOrStatus, onlyDirectEmail, onlyHasIg, search]);
 
   const filteredCreators: CreatorLead[] = useMemo(() => {
-    const src = tab === "protoarc-creators" ? protoarcCreatorsData : creatorsData;
+    const src =
+      tab === "protoarc-creators"
+        ? protoarcCreatorsData
+        : tab === "new-travel"
+          ? newTravelCreatorsData
+          : creatorsData;
     const q = search.trim().toLowerCase();
     return src.filter((c) => {
       const cNiche = c.niche || c.category;
@@ -258,9 +270,13 @@ export function BrandSheetsClient() {
           b.linkedinSearchUrl, b.contact, b.priority, b.subject, b.emailBody, b.status,
         ]),
       );
-    } else if (tab === "protoarc-creators" || tab === "travel-creators") {
+    } else if (tab === "protoarc-creators" || tab === "travel-creators" || tab === "new-travel") {
       downloadCsv(
-        tab === "protoarc-creators" ? "ProtoArc_50_Sheet.csv" : "Travel_70_Niche_Sheet.csv",
+        tab === "protoarc-creators"
+          ? "ProtoArc_50_Sheet.csv"
+          : tab === "new-travel"
+            ? "New_Travel_120_View_Segments.csv"
+            : "Travel_70_Niche_Sheet.csv",
         [
           "#", "Creator", "Location", "Niche", "View Band", "Median Views", "Avg Views",
           "Upload Consistency", "Uploads 90d", "Contact", "Instagram", "Last Sponsors",
@@ -436,42 +452,62 @@ export function BrandSheetsClient() {
             </>
           ) : null}
 
-          {(tab === "protoarc-creators" || tab === "travel-creators") ? (
+          {(tab === "protoarc-creators" || tab === "travel-creators" || tab === "new-travel") ? (
             <>
               <div className="md:col-span-3">
                 <label className="block text-[0.65rem] font-medium uppercase tracking-[0.12em] text-slate">
-                  {tab === "travel-creators" ? "Travel Niche" : "Tech / Desk Niche"}
+                  {tab === "protoarc-creators" ? "Tech / Desk Niche" : "Travel Sub-Category"}
                 </label>
                 <select
                   value={nicheFilter}
                   onChange={(e) => setNicheFilter(e.target.value)}
                   className="mt-1.5 w-full rounded-xl border border-ink/20 bg-paper px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
                 >
-                  {(tab === "protoarc-creators" ? protoarcNiches : travelNiches).map((n) => (
+                  {(tab === "protoarc-creators"
+                    ? protoarcNiches
+                    : tab === "new-travel"
+                      ? newTravelNiches
+                      : travelNiches
+                  ).map((n) => (
                     <option key={n} value={n}>{n}</option>
                   ))}
                 </select>
               </div>
               <div className="md:col-span-2">
                 <label className="block text-[0.65rem] font-medium uppercase tracking-[0.12em] text-slate">
-                  {tab === "travel-creators" ? "View Band / Country" : "View Band"}
+                  {tab === "new-travel"
+                    ? "View Segment"
+                    : tab === "travel-creators"
+                      ? "View Band / Country"
+                      : "View Band"}
                 </label>
                 <select
                   value={bandOrTier}
                   onChange={(e) => setBandOrTier(e.target.value)}
                   className="mt-1.5 w-full rounded-xl border border-ink/20 bg-paper px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
                 >
-                  <option value="All">All Bands</option>
-                  {tab === "travel-creators" ? (
+                  <option value="All">All View Segments</option>
+                  {tab === "new-travel" ? (
                     <>
-                      <option value="USA">USA Only</option>
-                      <option value="Canada">Canada Only</option>
+                      <option value="50K-100K">50K–100K (30)</option>
+                      <option value="100K-250K">100K–250K (30)</option>
+                      <option value="250K-500K">250K–500K (30)</option>
+                      <option value="500K+">500K+ (30)</option>
                     </>
-                  ) : null}
-                  <option value="50K–100K Constant">50K–100K Constant</option>
-                  <option value="25K–50K Rising">25K–50K Rising</option>
-                  <option value="100K+ Constant">100K+ Constant</option>
-                  <option value="Under 25K">Under 25K</option>
+                  ) : (
+                    <>
+                      {tab === "travel-creators" ? (
+                        <>
+                          <option value="USA">USA Only</option>
+                          <option value="Canada">Canada Only</option>
+                        </>
+                      ) : null}
+                      <option value="50K–100K Constant">50K–100K Constant</option>
+                      <option value="25K–50K Rising">25K–50K Rising</option>
+                      <option value="100K+ Constant">100K+ Constant</option>
+                      <option value="Under 25K">Under 25K</option>
+                    </>
+                  )}
                 </select>
               </div>
               <div className="md:col-span-2">
@@ -771,8 +807,8 @@ export function BrandSheetsClient() {
         </div>
       ) : null}
 
-      {/* TAB 2 & 3: TRAVEL NICHE (70) & PROTOARC SHEET (50) */}
-      {(tab === "travel-creators" || tab === "protoarc-creators") ? (
+      {/* TAB 2 & 3: NEW TRAVEL (120), TRAVEL NICHE (70) & PROTOARC SHEET (50) */}
+      {(tab === "travel-creators" || tab === "protoarc-creators" || tab === "new-travel") ? (
         <div className="overflow-hidden rounded-2xl border border-ink/15 bg-paper">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink/10 bg-paper-2/40 px-4 py-2.5 text-xs text-slate">
             <span>

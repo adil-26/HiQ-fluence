@@ -1,7 +1,7 @@
 import type { CreatorLead } from "@/lib/creators-data";
 import { techLineupData } from "@/lib/tech-lineup-data";
 
-export type CampaignKey = "ceptics" | "protoarc" | "techlineup";
+export type CampaignKey = "ceptics" | "protoarc" | "techlineup" | "newtravel";
 
 export type PitchBrief = {
   brandName: string;
@@ -122,9 +122,9 @@ export function buildPitchFromBrief(
     cta === baseDefault.ctaLine &&
     !brief.meetingNotes.trim();
 
-  // Keep curated Ceptics Day-0 hooks as default when brief isn't customized;
-  // for Tech Lineup & custom briefs, format strictly with Harry Dry's rules.
-  if (isDefaultBrief && campaign === "ceptics") {
+  // Keep curated Ceptics & New Travel Day-0 Harry Dry sheets as default when brief isn't customized;
+  // for Tech Lineup & custom briefs, format dynamically with Harry Dry's rules.
+  if (isDefaultBrief && (campaign === "ceptics" || campaign === "newtravel")) {
     return {
       subject: creator.subject,
       body:

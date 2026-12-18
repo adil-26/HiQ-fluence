@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { creatorsData, type CreatorLead } from "@/lib/creators-data";
+import { newTravelCreatorsData } from "@/lib/new-travel-data";
 import { protoarcCreatorsData } from "@/lib/protoarc-data";
 import {
   protoarcSponsorAuditData,
@@ -25,6 +26,7 @@ import { ArrowUpRight, Check } from "@/components/icons";
 
 type StudioTab =
   | "techlineup"
+  | "newtravel"
   | "protoarc"
   | "ceptics"
   | "tech-brands"
@@ -67,6 +69,13 @@ const CREATOR_CAMPAIGNS: Record<
     creators: techLineupCreatorsData,
     defaultBrief: defaultTechLineupBrief,
   },
+  newtravel: {
+    label: "New Travel · 120 Creators (4 View Segments × 30)",
+    subtitle: "Fresh US/CA/EN travel vloggers across 6 categories (50K–100K, 100K–250K, 250K–500K, 500K+)",
+    csvName: "New_Travel_120_View_Segments.csv",
+    creators: newTravelCreatorsData,
+    defaultBrief: defaultCepticsBrief,
+  },
   protoarc: {
     label: "ProtoArc · 50 Creators",
     subtitle: "USA desk setup, ergonomic & WFH creators (10K–100K view sweet spot)",
@@ -85,6 +94,7 @@ const CREATOR_CAMPAIGNS: Record<
 
 const TABS: Array<{ id: StudioTab; label: string; badge: string }> = [
   { id: "techlineup", label: "Tech Lineup · Follow-Ups", badge: "65" },
+  { id: "newtravel", label: "New Travel · 4 View Tiers", badge: "120" },
   { id: "protoarc", label: "ProtoArc Creators", badge: "50" },
   { id: "ceptics", label: "Ceptics Travel", badge: "70" },
   { id: "tech-brands", label: "Tech & Desk Brand Leads", badge: "48" },
@@ -149,6 +159,7 @@ export function PitchStudioClient() {
 
   const [briefs, setBriefs] = useState<Record<CampaignKey, PitchBrief>>({
     techlineup: defaultTechLineupBrief,
+    newtravel: defaultCepticsBrief,
     protoarc: defaultProtoarcBrief,
     ceptics: defaultCepticsBrief,
   });
@@ -161,6 +172,7 @@ export function PitchStudioClient() {
   >("All");
   const [selectedCreatorIds, setSelectedCreatorIds] = useState<Record<CampaignKey, number>>({
     techlineup: techLineupCreatorsData[0]?.id ?? 1,
+    newtravel: newTravelCreatorsData[0]?.id ?? 1,
     protoarc: protoarcCreatorsData[0]?.id ?? 1,
     ceptics: creatorsData[0]?.id ?? 1,
   });
@@ -229,9 +241,11 @@ export function PitchStudioClient() {
   const creatorCampaignKey: CampaignKey =
     activeTab === "ceptics"
       ? "ceptics"
-      : activeTab === "techlineup"
-        ? "techlineup"
-        : "protoarc";
+      : activeTab === "newtravel"
+        ? "newtravel"
+        : activeTab === "techlineup"
+          ? "techlineup"
+          : "protoarc";
   const activeCreatorCampaign = CREATOR_CAMPAIGNS[creatorCampaignKey];
   const brief = briefs[creatorCampaignKey];
 
@@ -245,9 +259,11 @@ export function PitchStudioClient() {
   const secondaryOptions =
     creatorCampaignKey === "techlineup"
       ? (["All", "ProtoArc (USA)", "Chillblast (UK)", "50K–100K Constant"] as const)
-      : creatorCampaignKey === "protoarc"
-        ? (["All", "Tier 1", "Tier 2", "Tier 3"] as const)
-        : (["All", "USA", "Canada"] as const);
+      : creatorCampaignKey === "newtravel"
+        ? (["All", "50K-100K", "100K-250K", "250K-500K", "500K+"] as const)
+        : creatorCampaignKey === "protoarc"
+          ? (["All", "Tier 1", "Tier 2", "Tier 3"] as const)
+          : (["All", "USA", "Canada"] as const);
 
   const filteredCreators = useMemo(() => {
     const q = creatorSearch.trim().toLowerCase();
@@ -259,6 +275,8 @@ export function PitchStudioClient() {
           } else if (c.tier !== secondaryFilter) {
             return false;
           }
+        } else if (creatorCampaignKey === "newtravel") {
+          if (c.viewBand !== secondaryFilter) return false;
         } else if (creatorCampaignKey === "protoarc") {
           if (!c.category.startsWith(secondaryFilter)) return false;
         } else if (c.country !== secondaryFilter) {
@@ -412,41 +430,41 @@ export function PitchStudioClient() {
       const bodyPayload =
         targetType === "creator"
           ? {
-              action: "write_mail",
-              apiKey: sessionApiKey.trim() || undefined,
-              targetType: "creator",
-              mode,
-              followupStage: stage,
-              targetName: selectedCreator.name,
-              niche: `${selectedCreator.category} (${selectedCreator.focus})`,
-              brandName: effectiveBrand,
-              productFocus: effectiveProduct,
-              recentSponsor: selectedCreator.apiSponsors12Mo || selectedCreator.sponsor,
-              originalSubject: selectedCreator.subject,
-              originalBody: selectedCreator.emailBody,
-              notes: brief.meetingNotes,
-              fallbackSubject:
-                mode === "followup"
-                  ? `Re: ${selectedCreator.subject.replace(/^re:\s*/i, "")}`
-                  : activeCreatorDraft.subject,
-            }
+            action: "write_mail",
+            apiKey: sessionApiKey.trim() || undefined,
+            targetType: "creator",
+            mode,
+            followupStage: stage,
+            targetName: selectedCreator.name,
+            niche: `${selectedCreator.category} (${selectedCreator.focus})`,
+            brandName: effectiveBrand,
+            productFocus: effectiveProduct,
+            recentSponsor: selectedCreator.apiSponsors12Mo || selectedCreator.sponsor,
+            originalSubject: selectedCreator.subject,
+            originalBody: selectedCreator.emailBody,
+            notes: brief.meetingNotes,
+            fallbackSubject:
+              mode === "followup"
+                ? `Re: ${selectedCreator.subject.replace(/^re:\s*/i, "")}`
+                : activeCreatorDraft.subject,
+          }
           : {
-              action: "write_mail",
-              apiKey: sessionApiKey.trim() || undefined,
-              targetType: "brand",
-              mode,
-              followupStage: stage,
-              targetName: selectedBrand.brand,
-              niche: selectedBrand.vertical,
-              recentSponsor: selectedBrand.evidence,
-              originalSubject: selectedBrand.subject,
-              originalBody: selectedBrand.emailBody,
-              notes: brief.meetingNotes,
-              fallbackSubject:
-                mode === "followup"
-                  ? `Re: ${selectedBrand.subject.replace(/^re:\s*/i, "")}`
-                  : activeBrandDraft.subject,
-            };
+            action: "write_mail",
+            apiKey: sessionApiKey.trim() || undefined,
+            targetType: "brand",
+            mode,
+            followupStage: stage,
+            targetName: selectedBrand.brand,
+            niche: selectedBrand.vertical,
+            recentSponsor: selectedBrand.evidence,
+            originalSubject: selectedBrand.subject,
+            originalBody: selectedBrand.emailBody,
+            notes: brief.meetingNotes,
+            fallbackSubject:
+              mode === "followup"
+                ? `Re: ${selectedBrand.subject.replace(/^re:\s*/i, "")}`
+                : activeBrandDraft.subject,
+          };
 
       const res = await fetch("/api/fireflies", {
         method: "POST",
@@ -691,15 +709,18 @@ export function PitchStudioClient() {
   }
 
   const isCreatorTab =
-    activeTab === "techlineup" || activeTab === "protoarc" || activeTab === "ceptics";
+    activeTab === "techlineup" ||
+    activeTab === "newtravel" ||
+    activeTab === "protoarc" ||
+    activeTab === "ceptics";
   const isBrandTab = activeTab === "tech-brands" || activeTab === "travel-brands";
 
   const creatorMailto = (() => {
     const email = extractPrimaryEmail(selectedCreator.contact);
     return email
       ? `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(
-          activeCreatorDraft.subject,
-        )}&body=${encodeURIComponent(activeCreatorDraft.body)}`
+        activeCreatorDraft.subject,
+      )}&body=${encodeURIComponent(activeCreatorDraft.body)}`
       : null;
   })();
 
@@ -707,8 +728,8 @@ export function PitchStudioClient() {
     const email = extractPrimaryEmail(selectedBrand.contact);
     return email
       ? `mailto:${encodeURIComponent(email)}?subject=${encodeURIComponent(
-          activeBrandDraft.subject,
-        )}&body=${encodeURIComponent(activeBrandDraft.body)}`
+        activeBrandDraft.subject,
+      )}&body=${encodeURIComponent(activeBrandDraft.body)}`
       : null;
   })();
 
@@ -734,17 +755,15 @@ export function PitchStudioClient() {
                 aria-selected={active}
                 type="button"
                 onClick={() => handleTabChange(tab.id)}
-                className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium transition-colors ${
-                  active
-                    ? "bg-ink text-paper"
-                    : "border border-ink/20 bg-paper text-ink hover:border-ink"
-                }`}
+                className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium transition-colors ${active
+                  ? "bg-ink text-paper"
+                  : "border border-ink/20 bg-paper text-ink hover:border-ink"
+                  }`}
               >
                 <span>{tab.label}</span>
                 <span
-                  className={`rounded-full px-2 py-0.5 text-[0.65rem] ${
-                    active ? "bg-lime text-ink" : "bg-ink/5 text-slate"
-                  }`}
+                  className={`rounded-full px-2 py-0.5 text-[0.65rem] ${active ? "bg-lime text-ink" : "bg-ink/5 text-slate"
+                    }`}
                 >
                   {tab.badge}
                 </span>
@@ -755,7 +774,7 @@ export function PitchStudioClient() {
       </section>
 
       {/* Fireflies API Connector (shown on creator & brand tabs) */}
-      {! (activeTab === "sponsor-audits") ? (
+      {!(activeTab === "sponsor-audits") ? (
         <section className="rounded-2xl border border-ink/15 bg-paper-2/45 p-6 md:p-8">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
@@ -765,16 +784,14 @@ export function PitchStudioClient() {
               </h2>
             </div>
             <span
-              className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium ${
-                serverKeyConfigured
-                  ? "border-ink/20 bg-lime text-ink"
-                  : "border-ink/15 bg-paper text-slate"
-              }`}
+              className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-medium ${serverKeyConfigured
+                ? "border-ink/20 bg-lime text-ink"
+                : "border-ink/15 bg-paper text-slate"
+                }`}
             >
               <span
-                className={`size-2 rounded-full ${
-                  serverKeyConfigured ? "bg-ink" : "bg-signal"
-                }`}
+                className={`size-2 rounded-full ${serverKeyConfigured ? "bg-ink" : "bg-signal"
+                  }`}
               />
               {serverKeyConfigured === null
                 ? "Checking server env…"
@@ -863,11 +880,10 @@ export function PitchStudioClient() {
                     key={m.id}
                     type="button"
                     onClick={() => applyMeetingToBrief(m)}
-                    className={`rounded-xl border p-4 text-left transition-colors ${
-                      active
-                        ? "border-ink bg-ink text-paper"
-                        : "border-ink/15 bg-paper hover:border-ink/40"
-                    }`}
+                    className={`rounded-xl border p-4 text-left transition-colors ${active
+                      ? "border-ink bg-ink text-paper"
+                      : "border-ink/15 bg-paper hover:border-ink/40"
+                      }`}
                   >
                     <div className="flex items-center justify-between gap-2 text-xs opacity-70">
                       <span>{formatMeetingDate(m.date)}</span>
@@ -875,9 +891,8 @@ export function PitchStudioClient() {
                     </div>
                     <p className="mt-1.5 font-medium">{m.title}</p>
                     <p
-                      className={`mt-1.5 line-clamp-2 text-xs leading-relaxed ${
-                        active ? "text-paper/75" : "text-slate"
-                      }`}
+                      className={`mt-1.5 line-clamp-2 text-xs leading-relaxed ${active ? "text-paper/75" : "text-slate"
+                        }`}
                     >
                       {m.shortSummary || m.overview || "No summary text."}
                     </p>
@@ -980,11 +995,10 @@ export function PitchStudioClient() {
                     key={opt}
                     type="button"
                     onClick={() => setSecondaryFilter(opt)}
-                    className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
-                      secondaryFilter === opt
-                        ? "bg-ink text-paper"
-                        : "border border-ink/15 bg-paper text-slate hover:border-ink/40"
-                    }`}
+                    className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${secondaryFilter === opt
+                      ? "bg-ink text-paper"
+                      : "border border-ink/15 bg-paper text-slate hover:border-ink/40"
+                      }`}
                   >
                     {opt}
                   </button>
@@ -1000,11 +1014,10 @@ export function PitchStudioClient() {
                       key={s}
                       type="button"
                       onClick={() => setStatusFilter(s)}
-                      className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
-                        statusFilter === s
-                          ? "bg-lime text-ink"
-                          : "border border-ink/15 bg-paper text-slate hover:border-ink/40"
-                      }`}
+                      className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${statusFilter === s
+                        ? "bg-lime text-ink"
+                        : "border border-ink/15 bg-paper text-slate hover:border-ink/40"
+                        }`}
                     >
                       {s}
                     </button>
@@ -1027,24 +1040,22 @@ export function PitchStudioClient() {
                         [creatorCampaignKey]: c.id,
                       }))
                     }
-                    className={`w-full rounded-xl border p-3.5 text-left transition-colors ${
-                      active
-                        ? "border-ink bg-ink text-paper"
-                        : "border-ink/15 bg-paper hover:border-ink/40"
-                    }`}
+                    className={`w-full rounded-xl border p-3.5 text-left transition-colors ${active
+                      ? "border-ink bg-ink text-paper"
+                      : "border-ink/15 bg-paper hover:border-ink/40"
+                      }`}
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-medium">
                         #{c.id} {c.name}
                       </span>
                       <span
-                        className={`rounded-full px-2 py-0.5 text-[0.65rem] font-medium ${
-                          isBlocked
-                            ? "bg-signal/25 text-signal"
-                            : active
-                              ? "bg-lime text-ink"
-                              : "bg-ink/5 text-slate"
-                        }`}
+                        className={`rounded-full px-2 py-0.5 text-[0.65rem] font-medium ${isBlocked
+                          ? "bg-signal/25 text-signal"
+                          : active
+                            ? "bg-lime text-ink"
+                            : "bg-ink/5 text-slate"
+                          }`}
                       >
                         {c.country} · {formatSubs(c.subscribers)}
                       </span>
@@ -1174,11 +1185,10 @@ export function PitchStudioClient() {
                               [creatorOverrideKey]: draft,
                             }));
                           }}
-                          className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
-                            followupStage === st.id
-                              ? "bg-ink text-paper"
-                              : "border border-ink/15 bg-paper text-ink hover:border-ink/40"
-                          }`}
+                          className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${followupStage === st.id
+                            ? "bg-ink text-paper"
+                            : "border border-ink/15 bg-paper text-ink hover:border-ink/40"
+                            }`}
                         >
                           {st.label}
                         </button>
@@ -1362,11 +1372,10 @@ export function PitchStudioClient() {
                       key={tier}
                       type="button"
                       onClick={() => setBrandTierFilter(tier)}
-                      className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
-                        brandTierFilter === tier
-                          ? "bg-ink text-paper"
-                          : "border border-ink/15 bg-paper text-slate hover:border-ink/40"
-                      }`}
+                      className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${brandTierFilter === tier
+                        ? "bg-ink text-paper"
+                        : "border border-ink/15 bg-paper text-slate hover:border-ink/40"
+                        }`}
                     >
                       {tier}
                     </button>
@@ -1377,11 +1386,10 @@ export function PitchStudioClient() {
                         key={st}
                         type="button"
                         onClick={() => setBrandStatusFilter(st)}
-                        className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
-                          brandStatusFilter === st
-                            ? "bg-lime text-ink"
-                            : "border border-ink/15 bg-paper text-slate hover:border-ink/40"
-                        }`}
+                        className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${brandStatusFilter === st
+                          ? "bg-lime text-ink"
+                          : "border border-ink/15 bg-paper text-slate hover:border-ink/40"
+                          }`}
                       >
                         {st}
                       </button>
@@ -1405,20 +1413,18 @@ export function PitchStudioClient() {
                         [activeBrandTab]: b.id,
                       }))
                     }
-                    className={`w-full rounded-xl border p-3.5 text-left transition-colors ${
-                      active
-                        ? "border-ink bg-ink text-paper"
-                        : "border-ink/15 bg-paper hover:border-ink/40"
-                    }`}
+                    className={`w-full rounded-xl border p-3.5 text-left transition-colors ${active
+                      ? "border-ink bg-ink text-paper"
+                      : "border-ink/15 bg-paper hover:border-ink/40"
+                      }`}
                   >
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-medium">
                         #{b.id} {b.brand}
                       </span>
                       <span
-                        className={`rounded-full px-2 py-0.5 text-[0.65rem] font-medium ${
-                          active ? "bg-lime text-ink" : "bg-ink/5 text-slate"
-                        }`}
+                        className={`rounded-full px-2 py-0.5 text-[0.65rem] font-medium ${active ? "bg-lime text-ink" : "bg-ink/5 text-slate"
+                          }`}
                       >
                         {b.priority.split(":")[0]}
                       </span>
@@ -1497,11 +1503,10 @@ export function PitchStudioClient() {
                       key={st.id}
                       type="button"
                       onClick={() => setFollowupStage(st.id)}
-                      className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
-                        followupStage === st.id
-                          ? "bg-ink text-paper"
-                          : "border border-ink/15 bg-paper text-ink hover:border-ink/40"
-                      }`}
+                      className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${followupStage === st.id
+                        ? "bg-ink text-paper"
+                        : "border border-ink/15 bg-paper text-ink hover:border-ink/40"
+                        }`}
                     >
                       {st.label}
                     </button>
@@ -1648,11 +1653,10 @@ export function PitchStudioClient() {
                   key={g.id}
                   type="button"
                   onClick={() => setAuditGroup(g.id)}
-                  className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
-                    auditGroup === g.id
-                      ? "bg-ink text-paper"
-                      : "border border-ink/15 bg-paper text-slate hover:border-ink/40"
-                  }`}
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${auditGroup === g.id
+                    ? "bg-ink text-paper"
+                    : "border border-ink/15 bg-paper text-slate hover:border-ink/40"
+                    }`}
                 >
                   {g.label}
                 </button>

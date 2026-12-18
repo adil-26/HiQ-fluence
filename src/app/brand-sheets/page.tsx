@@ -23,14 +23,14 @@ export default function BrandSheetsPage() {
         aside={
           <div className="w-full rounded-xl border border-white/12 bg-white/[0.03] p-5 md:max-w-xs">
             <p className="text-[0.6rem] font-medium uppercase tracking-[0.16em] text-paper/35">
-              7 Excel-Mirror Tabs
+              8 Excel-Mirror Tabs
             </p>
             <p className="mt-2 text-[0.95rem] font-medium text-paper">
-              65 Tech Lineup · 70 Travel · 66 Brands · 777 API Rows
+              120 New Travel · 65 Tech · 70 Travel · 66 Brands
             </p>
             <p className="mt-2 text-[0.78rem] leading-relaxed text-paper/50">
-              Includes ProtoArc USA + Chillblast UK ranked 50K–100K consistent
-              uploaders, IG handles, and Day-4 follow-up templates.
+              Includes 30 new travel creators per view tier (50K–100K to 500K+),
+              IG handles, Harry Dry pitches, and 777 raw YouTube API rows.
             </p>
           </div>
         }
