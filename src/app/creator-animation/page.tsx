@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "@/components/icons";
-import {
-  NetflixIntroOverlay,
-  NetflixStyleRail,
-} from "@/components/netflix-motion";
+import { NetflixStyleRail } from "@/components/netflix-motion";
 import { Reveal } from "@/components/reveal";
 import { ScalableHeroDashboard } from "@/components/scalable-ui";
 
@@ -35,8 +32,6 @@ const studioGuarantees = [
 export default function CreatorAnimationPage() {
   return (
     <div className="silk-emerald-canvas overflow-x-clip text-paper">
-      <NetflixIntroOverlay />
-
       {/* SECTION 1 — Centered Scalable Hero + Creator Animation Dashboard */}
       <section className="relative overflow-hidden pb-20 pt-10 md:pb-28 md:pt-14">
         <div className="shell relative z-10 flex flex-col items-center text-center">

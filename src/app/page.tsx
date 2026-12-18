@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "@/components/icons";
-import { HeroStageWithNetflixIntro } from "@/components/netflix-motion";
 import { Reveal } from "@/components/reveal";
 import {
   ScalableHeroDashboard,
@@ -54,7 +53,10 @@ export default function HomePage() {
       <section className="relative overflow-hidden pb-20 pt-10 md:pb-28 md:pt-14">
         <div className="shell relative z-10 flex flex-col items-center text-center">
           <Reveal>
-            <HeroStageWithNetflixIntro />
+            <div className="glass-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-[0.72rem] font-medium text-paper/85">
+              <span className="size-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
+              New: Creator Animation Studio (First 2 Free)
+            </div>
 
             <h1 className="display mx-auto mt-5 max-w-[17ch] text-[clamp(2.35rem,5.2vw,4.3rem)] leading-[1.03] tracking-[-0.03em] text-paper">
               Manage creators and{" "}
