@@ -73,7 +73,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <SiteHeader />
-        <main id="main">{children}</main>
+        <main id="main" className="page-enter">{children}</main>
         <SiteFooter />
       </body>
     </html>

@@ -97,7 +97,7 @@ export function HormoziOfferTabs() {
         </div>
 
         {track === "brand" ? (
-          <div className="mt-12 grid gap-6 lg:grid-cols-12">
+          <div key="brand" className="tab-panel-in mt-12 grid gap-6 lg:grid-cols-12">
             {/* Value Stack Card (Blue + Green) */}
             <div className="flex flex-col justify-between rounded-3xl bg-ink p-8 text-paper shadow-lg lg:col-span-5">
               <div>
@@ -170,7 +170,7 @@ export function HormoziOfferTabs() {
             </div>
           </div>
         ) : (
-          <div className="mt-12 grid gap-6 lg:grid-cols-12">
+          <div key="creator" className="tab-panel-in mt-12 grid gap-6 lg:grid-cols-12">
             {/* Creator Value Stack (Blue + Green) */}
             <div className="flex flex-col justify-between rounded-3xl bg-ink p-8 text-paper shadow-lg lg:col-span-6">
               <div>
