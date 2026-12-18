@@ -14,18 +14,23 @@ import {
   buildPitchFromBrief,
   defaultCepticsBrief,
   defaultProtoarcBrief,
+  defaultTechLineupBrief,
   extractPrimaryEmail,
+  techLineupCreatorsData,
   type CampaignKey,
   type PitchBrief,
 } from "@/lib/pitch-builder";
 import { ArrowUpRight, Check } from "@/components/icons";
 
 type StudioTab =
+  | "techlineup"
   | "protoarc"
   | "ceptics"
   | "tech-brands"
   | "travel-brands"
   | "sponsor-audits";
+
+type FollowUpStage = "day3_bump" | "day7_proof" | "day12_breakup";
 
 type FirefliesMeeting = {
   id: string;
@@ -54,6 +59,13 @@ const CREATOR_CAMPAIGNS: Record<
     defaultBrief: PitchBrief;
   }
 > = {
+  techlineup: {
+    label: "Tech Lineup · 65 Creators (ProtoArc USA + Chillblast UK)",
+    subtitle: "Top-to-bottom ranked tech creators for Day-3 / Day-7 / Day-12 follow-up pitches",
+    csvName: "Tech_65_FollowUp_Pitches.csv",
+    creators: techLineupCreatorsData,
+    defaultBrief: defaultTechLineupBrief,
+  },
   protoarc: {
     label: "ProtoArc · 50 Creators",
     subtitle: "USA desk setup, ergonomic & WFH creators (10K–100K view sweet spot)",
@@ -71,11 +83,18 @@ const CREATOR_CAMPAIGNS: Record<
 };
 
 const TABS: Array<{ id: StudioTab; label: string; badge: string }> = [
+  { id: "techlineup", label: "Tech Lineup · Follow-Ups", badge: "65" },
   { id: "protoarc", label: "ProtoArc Creators", badge: "50" },
   { id: "ceptics", label: "Ceptics Travel", badge: "70" },
   { id: "tech-brands", label: "Tech & Desk Brand Leads", badge: "48" },
   { id: "travel-brands", label: "Travel Brand Leads", badge: "18" },
   { id: "sponsor-audits", label: "1-Yr Sponsor Audits", badge: "5 + 32" },
+];
+
+const FOLLOWUP_STAGES: Array<{ id: FollowUpStage; label: string }> = [
+  { id: "day3_bump", label: "Day-3 Bump" },
+  { id: "day7_proof", label: "Day-7 Angle Swap" },
+  { id: "day12_breakup", label: "Day-12 Breakup" },
 ];
 
 function formatSubs(value: number): string {
@@ -111,7 +130,7 @@ function downloadCsv(filename: string, headers: string[], rows: Array<Array<stri
 }
 
 export function PitchStudioClient() {
-  const [activeTab, setActiveTab] = useState<StudioTab>("tech-brands");
+  const [activeTab, setActiveTab] = useState<StudioTab>("techlineup");
 
   // Fireflies API state
   const [serverKeyConfigured, setServerKeyConfigured] = useState<boolean | null>(null);
@@ -124,8 +143,11 @@ export function PitchStudioClient() {
   const [selectedMeetingId, setSelectedMeetingId] = useState<string | null>(null);
   const [writingWithFireflies, setWritingWithFireflies] = useState<string | null>(null);
   const [firefliesWriteError, setFirefliesWriteError] = useState("");
+  const [followupStage, setFollowupStage] = useState<FollowUpStage>("day3_bump");
+  const [batchProgress, setBatchProgress] = useState<string | null>(null);
 
   const [briefs, setBriefs] = useState<Record<CampaignKey, PitchBrief>>({
+    techlineup: defaultTechLineupBrief,
     protoarc: defaultProtoarcBrief,
     ceptics: defaultCepticsBrief,
   });
@@ -137,6 +159,7 @@ export function PitchStudioClient() {
     "All" | "Ready to Pitch" | "Reveal Email on YT" | "Do Not Pitch"
   >("All");
   const [selectedCreatorIds, setSelectedCreatorIds] = useState<Record<CampaignKey, number>>({
+    techlineup: techLineupCreatorsData[0]?.id ?? 1,
     protoarc: protoarcCreatorsData[0]?.id ?? 1,
     ceptics: creatorsData[0]?.id ?? 1,
   });
@@ -183,7 +206,12 @@ export function PitchStudioClient() {
     setBrandStatusFilter("All");
   }
 
-  const creatorCampaignKey: CampaignKey = activeTab === "ceptics" ? "ceptics" : "protoarc";
+  const creatorCampaignKey: CampaignKey =
+    activeTab === "ceptics"
+      ? "ceptics"
+      : activeTab === "techlineup"
+        ? "techlineup"
+        : "protoarc";
   const activeCreatorCampaign = CREATOR_CAMPAIGNS[creatorCampaignKey];
   const brief = briefs[creatorCampaignKey];
 
@@ -195,15 +223,23 @@ export function PitchStudioClient() {
   }
 
   const secondaryOptions =
-    creatorCampaignKey === "protoarc"
-      ? (["All", "Tier 1", "Tier 2", "Tier 3"] as const)
-      : (["All", "USA", "Canada"] as const);
+    creatorCampaignKey === "techlineup"
+      ? (["All", "ProtoArc (USA)", "Chillblast (UK)", "50K–100K Constant"] as const)
+      : creatorCampaignKey === "protoarc"
+        ? (["All", "Tier 1", "Tier 2", "Tier 3"] as const)
+        : (["All", "USA", "Canada"] as const);
 
   const filteredCreators = useMemo(() => {
     const q = creatorSearch.trim().toLowerCase();
     return activeCreatorCampaign.creators.filter((c) => {
       if (secondaryFilter !== "All") {
-        if (creatorCampaignKey === "protoarc") {
+        if (creatorCampaignKey === "techlineup") {
+          if (secondaryFilter === "50K–100K Constant") {
+            if (c.viewBand !== "50K–100K Constant") return false;
+          } else if (c.tier !== secondaryFilter) {
+            return false;
+          }
+        } else if (creatorCampaignKey === "protoarc") {
           if (!c.category.startsWith(secondaryFilter)) return false;
         } else if (c.country !== secondaryFilter) {
           return false;
@@ -336,10 +372,22 @@ export function PitchStudioClient() {
   async function writeEmailWithFireflies(
     targetType: "creator" | "brand",
     mode: "initial" | "followup" = "initial",
+    stageOverride?: FollowUpStage,
   ) {
+    const stage = stageOverride ?? followupStage;
     const busyKey = `${targetType}:${mode}`;
     setWritingWithFireflies(busyKey);
     setFirefliesWriteError("");
+    const effectiveBrand =
+      creatorCampaignKey === "techlineup"
+        ? selectedCreator.tier?.includes("Chillblast")
+          ? "Chillblast"
+          : "ProtoArc"
+        : brief.brandName;
+    const effectiveProduct =
+      creatorCampaignKey === "techlineup"
+        ? selectedCreator.sponsor
+        : brief.productFocus;
     try {
       const bodyPayload =
         targetType === "creator"
@@ -348,24 +396,36 @@ export function PitchStudioClient() {
               apiKey: sessionApiKey.trim() || undefined,
               targetType: "creator",
               mode,
+              followupStage: stage,
               targetName: selectedCreator.name,
               niche: `${selectedCreator.category} (${selectedCreator.focus})`,
-              brandName: brief.brandName,
-              productFocus: brief.productFocus,
-              recentSponsor: selectedCreator.sponsor,
+              brandName: effectiveBrand,
+              productFocus: effectiveProduct,
+              recentSponsor: selectedCreator.apiSponsors12Mo || selectedCreator.sponsor,
+              originalSubject: selectedCreator.subject,
+              originalBody: selectedCreator.emailBody,
               notes: brief.meetingNotes,
-              fallbackSubject: activeCreatorDraft.subject,
+              fallbackSubject:
+                mode === "followup"
+                  ? `Re: ${selectedCreator.subject.replace(/^re:\s*/i, "")}`
+                  : activeCreatorDraft.subject,
             }
           : {
               action: "write_mail",
               apiKey: sessionApiKey.trim() || undefined,
               targetType: "brand",
               mode,
+              followupStage: stage,
               targetName: selectedBrand.brand,
               niche: selectedBrand.vertical,
               recentSponsor: selectedBrand.evidence,
+              originalSubject: selectedBrand.subject,
+              originalBody: selectedBrand.emailBody,
               notes: brief.meetingNotes,
-              fallbackSubject: activeBrandDraft.subject,
+              fallbackSubject:
+                mode === "followup"
+                  ? `Re: ${selectedBrand.subject.replace(/^re:\s*/i, "")}`
+                  : activeBrandDraft.subject,
             };
 
       const res = await fetch("/api/fireflies", {
@@ -403,6 +463,88 @@ export function PitchStudioClient() {
     } catch {
       setFirefliesWriteError("Network error while contacting Fireflies AskFred.");
     } finally {
+      setWritingWithFireflies(null);
+    }
+  }
+
+  async function writeBatchFollowUpsWithFireflies(limit = 5) {
+    const candidates = filteredCreators
+      .filter((c) => {
+        const email = extractPrimaryEmail(c.contact);
+        const key = `${creatorCampaignKey}:${c.id}`;
+        return (
+          Boolean(email) &&
+          !c.status.toLowerCase().includes("do not pitch") &&
+          !creatorOverrides[key]
+        );
+      })
+      .slice(0, limit);
+
+    if (candidates.length === 0) {
+      setFirefliesWriteError(
+        "All visible creators with emails in this filter already have custom/AskFred follow-up drafts.",
+      );
+      return;
+    }
+
+    setFirefliesWriteError("");
+    setWritingWithFireflies("batch:followup");
+    try {
+      for (let idx = 0; idx < candidates.length; idx++) {
+        const c = candidates[idx];
+        setBatchProgress(`AskFred ${idx + 1}/${candidates.length}: ${c.name}`);
+        const brandForCreator =
+          creatorCampaignKey === "techlineup"
+            ? c.tier?.includes("Chillblast")
+              ? "Chillblast"
+              : "ProtoArc"
+            : brief.brandName;
+        const productForCreator =
+          creatorCampaignKey === "techlineup" ? c.sponsor : brief.productFocus;
+        const res = await fetch("/api/fireflies", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "write_mail",
+            apiKey: sessionApiKey.trim() || undefined,
+            targetType: "creator",
+            mode: "followup",
+            followupStage,
+            targetName: c.name,
+            niche: `${c.category} (${c.focus})`,
+            brandName: brandForCreator,
+            productFocus: productForCreator,
+            recentSponsor: c.apiSponsors12Mo || c.sponsor,
+            originalSubject: c.subject,
+            originalBody: c.emailBody,
+            notes: brief.meetingNotes,
+            fallbackSubject: `Re: ${c.subject.replace(/^re:\s*/i, "")}`,
+          }),
+        });
+        const data = (await res.json()) as {
+          subject?: string;
+          body?: string;
+          error?: string;
+        };
+        if (!res.ok || !data.body) {
+          setFirefliesWriteError(
+            data.error || `Stopped on ${c.name}: Fireflies AskFred failed.`,
+          );
+          break;
+        }
+        const key = `${creatorCampaignKey}:${c.id}`;
+        setCreatorOverrides((prev) => ({
+          ...prev,
+          [key]: {
+            subject: data.subject || `Re: ${c.subject}`,
+            body: data.body ?? c.emailBody,
+          },
+        }));
+      }
+    } catch {
+      setFirefliesWriteError("Network error during batch AskFred follow-up generation.");
+    } finally {
+      setBatchProgress(null);
       setWritingWithFireflies(null);
     }
   }
@@ -496,7 +638,8 @@ export function PitchStudioClient() {
     setTimeout(() => setCopiedType(null), 1800);
   }
 
-  const isCreatorTab = activeTab === "protoarc" || activeTab === "ceptics";
+  const isCreatorTab =
+    activeTab === "techlineup" || activeTab === "protoarc" || activeTab === "ceptics";
   const isBrandTab = activeTab === "tech-brands" || activeTab === "travel-brands";
 
   const creatorMailto = (() => {
@@ -744,13 +887,23 @@ export function PitchStudioClient() {
                   {filteredCreators.length} of {activeCreatorCampaign.creators.length} creators
                 </h2>
               </div>
-              <button
-                type="button"
-                onClick={exportCreatorsCsv}
-                className="rounded-full border border-ink/20 px-4 py-2 text-xs font-medium text-ink transition-colors hover:bg-ink hover:text-paper"
-              >
-                {copiedType === "csv" ? "Exported CSV!" : "Export CSV"}
-              </button>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => writeBatchFollowUpsWithFireflies(5)}
+                  disabled={writingWithFireflies !== null}
+                  className="rounded-full bg-lime px-3.5 py-2 text-xs font-medium text-ink transition-opacity hover:opacity-90 disabled:opacity-50"
+                >
+                  {batchProgress ? batchProgress : "Write Next 5 Follow-Ups (AskFred)"}
+                </button>
+                <button
+                  type="button"
+                  onClick={exportCreatorsCsv}
+                  className="rounded-full border border-ink/20 px-4 py-2 text-xs font-medium text-ink transition-colors hover:bg-ink hover:text-paper"
+                >
+                  {copiedType === "csv" ? "Exported CSV!" : "Export CSV"}
+                </button>
+              </div>
             </div>
 
             <div className="mt-4 space-y-2.5">
@@ -777,7 +930,11 @@ export function PitchStudioClient() {
                   </button>
                 ))}
                 {(["All", "Ready to Pitch", "Reveal Email on YT", "Do Not Pitch"] as const)
-                  .filter((s) => !(creatorCampaignKey === "protoarc" && s === "Do Not Pitch"))
+                  .filter(
+                    (s) =>
+                      !((creatorCampaignKey === "protoarc" || creatorCampaignKey === "techlineup") &&
+                        s === "Do Not Pitch"),
+                  )
                   .map((s) => (
                     <button
                       key={s}
@@ -934,61 +1091,82 @@ export function PitchStudioClient() {
                 </div>
 
                 {selectedCreator.followUpEmail || selectedCreator.igDmFollowUp ? (
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-[0.68rem] font-medium uppercase tracking-[0.12em] text-slate">
-                      Quick Load:
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setCreatorOverrides((prev) => {
-                          const next = { ...prev };
-                          delete next[creatorOverrideKey];
-                          return next;
-                        })
-                      }
-                      className="rounded-full border border-ink/20 px-3 py-1 text-xs font-medium text-ink hover:bg-ink hover:text-paper"
-                    >
-                      Initial Pitch (Day 0)
-                    </button>
-                    {selectedCreator.followUpEmail ? (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          const lines = (selectedCreator.followUpEmail || "").split(/\n\n+/);
-                          const subjLine = lines[0]?.startsWith("Subject:")
-                            ? lines[0].replace(/^Subject:\s*/, "")
-                            : `Re: ${activeCreatorDraft.subject}`;
-                          const bodyText = lines[0]?.startsWith("Subject:")
-                            ? lines.slice(1).join("\n\n")
-                            : selectedCreator.followUpEmail || "";
-                          setCreatorOverrides((prev) => ({
-                            ...prev,
-                            [creatorOverrideKey]: { subject: subjLine, body: bodyText },
-                          }));
-                        }}
-                        className="rounded-full bg-lime px-3 py-1 text-xs font-medium text-ink hover:opacity-90"
-                      >
-                        Day-4 Follow-Up
-                      </button>
-                    ) : null}
-                    {selectedCreator.igDmFollowUp ? (
+                  <div className="space-y-2 rounded-xl border border-ink/10 bg-paper-2/40 p-3">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-[0.68rem] font-medium uppercase tracking-[0.12em] text-slate">
+                        AskFred Follow-Up Stage:
+                      </span>
+                      {FOLLOWUP_STAGES.map((st) => (
+                        <button
+                          key={st.id}
+                          type="button"
+                          onClick={() => setFollowupStage(st.id)}
+                          className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+                            followupStage === st.id
+                              ? "bg-ink text-paper"
+                              : "border border-ink/15 bg-paper text-ink hover:border-ink/40"
+                          }`}
+                        >
+                          {st.label}
+                        </button>
+                      ))}
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="text-[0.68rem] font-medium uppercase tracking-[0.12em] text-slate">
+                        Quick Templates:
+                      </span>
                       <button
                         type="button"
                         onClick={() =>
-                          setCreatorOverrides((prev) => ({
-                            ...prev,
-                            [creatorOverrideKey]: {
-                              subject: "Instagram DM Nudge (Day 7)",
-                              body: selectedCreator.igDmFollowUp || "",
-                            },
-                          }))
+                          setCreatorOverrides((prev) => {
+                            const next = { ...prev };
+                            delete next[creatorOverrideKey];
+                            return next;
+                          })
                         }
-                        className="rounded-full border border-ink/20 bg-paper-2/60 px-3 py-1 text-xs font-medium text-ink hover:bg-ink hover:text-paper"
+                        className="rounded-full border border-ink/20 bg-paper px-3 py-1 text-xs font-medium text-ink hover:bg-ink hover:text-paper"
                       >
-                        IG DM Nudge (Day 7)
+                        Initial Pitch (Day 0)
                       </button>
-                    ) : null}
+                      {selectedCreator.followUpEmail ? (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const lines = (selectedCreator.followUpEmail || "").split(/\n\n+/);
+                            const subjLine = lines[0]?.startsWith("Subject:")
+                              ? lines[0].replace(/^Subject:\s*/, "")
+                              : `Re: ${activeCreatorDraft.subject}`;
+                            const bodyText = lines[0]?.startsWith("Subject:")
+                              ? lines.slice(1).join("\n\n")
+                              : selectedCreator.followUpEmail || "";
+                            setCreatorOverrides((prev) => ({
+                              ...prev,
+                              [creatorOverrideKey]: { subject: subjLine, body: bodyText },
+                            }));
+                          }}
+                          className="rounded-full bg-lime px-3 py-1 text-xs font-medium text-ink hover:opacity-90"
+                        >
+                          Instant Day-4 Bump
+                        </button>
+                      ) : null}
+                      {selectedCreator.igDmFollowUp ? (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setCreatorOverrides((prev) => ({
+                              ...prev,
+                              [creatorOverrideKey]: {
+                                subject: "Instagram DM Nudge (Day 7)",
+                                body: selectedCreator.igDmFollowUp || "",
+                              },
+                            }))
+                          }
+                          className="rounded-full border border-ink/20 bg-paper px-3 py-1 text-xs font-medium text-ink hover:bg-ink hover:text-paper"
+                        >
+                          IG DM Nudge (Day 7)
+                        </button>
+                      ) : null}
+                    </div>
                   </div>
                 ) : null}
 
@@ -1237,6 +1415,39 @@ export function PitchStudioClient() {
               ) : null}
 
               <div className="mt-5 space-y-4">
+                <div className="flex flex-wrap items-center gap-2 rounded-xl border border-ink/10 bg-paper-2/40 px-3 py-2.5">
+                  <span className="text-[0.68rem] font-medium uppercase tracking-[0.12em] text-slate">
+                    AskFred Follow-Up Stage:
+                  </span>
+                  {FOLLOWUP_STAGES.map((st) => (
+                    <button
+                      key={st.id}
+                      type="button"
+                      onClick={() => setFollowupStage(st.id)}
+                      className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+                        followupStage === st.id
+                          ? "bg-ink text-paper"
+                          : "border border-ink/15 bg-paper text-ink hover:border-ink/40"
+                      }`}
+                    >
+                      {st.label}
+                    </button>
+                  ))}
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setBrandOverrides((prev) => {
+                        const next = { ...prev };
+                        delete next[brandOverrideKey];
+                        return next;
+                      })
+                    }
+                    className="ml-auto rounded-full border border-ink/20 bg-paper px-3 py-1 text-xs font-medium text-ink hover:bg-ink hover:text-paper"
+                  >
+                    Reset Initial Pitch
+                  </button>
+                </div>
+
                 <div className="grid gap-3 md:grid-cols-2">
                   <div className="rounded-xl border border-ink/10 bg-paper-2/40 p-3.5 text-xs leading-relaxed text-slate">
                     <p className="font-medium uppercase tracking-[0.1em] text-ink">
