@@ -173,3 +173,86 @@ export function buildPitchFromBrief(
     body: `${greeting}\n\n${hook}\n\n${pitchParagraph}\n\n${cta}\n\n${sender}`,
   };
 }
+
+export type FollowUpStage = "day3_bump" | "day7_proof" | "day12_breakup";
+
+function cleanSponsorProof(apiSponsors?: string): string | null {
+  if (!apiSponsors) return null;
+  const trimmed = apiSponsors.trim();
+  if (!trimmed || trimmed.startsWith("[") || trimmed.toLowerCase().includes("none detected")) {
+    return null;
+  }
+  const first = trimmed.split(";")[0]?.trim() || trimmed;
+  return first.slice(0, 56);
+}
+
+/**
+ * Generates concrete, visual, falsifiable 2-line-paragraph ("Monkey Bars") follow-ups
+ * modeled on Harry Dry's Three Rules (Visualize, Falsify, Only You Can Say It).
+ * Works locally with zero API key needed.
+ */
+export function buildHarryDryFollowUp(
+  creator: CreatorLead,
+  stage: FollowUpStage,
+  campaign: CampaignKey = "protoarc",
+  senderName = "Adil",
+): { subject: string; body: string } {
+  const first = extractGreetingName(creator.name).split(" ")[0] || extractGreetingName(creator.name);
+  const sender = senderName.trim() || "Adil";
+  const isChillblast = Boolean(creator.tier?.includes("Chillblast"));
+  const brand =
+    campaign === "ceptics"
+      ? "Ceptics"
+      : isChillblast
+        ? "Chillblast"
+        : "ProtoArc";
+  const sku = creator.sponsor || (isChillblast ? "Custom RTX 50-series PC" : "EC300 Chair & EKM01 Plus");
+  const cleanOrigSubject = creator.subject.replace(/^re:\s*/i, "");
+  const proof = cleanSponsorProof(creator.apiSponsors12Mo);
+  const viewStat =
+    creator.medianViews && creator.medianViews >= 1000
+      ? `${Math.round(creator.medianViews / 1000)}K median views`
+      : creator.viewRange && creator.viewRange !== "Unknown"
+        ? `${creator.viewRange} views`
+        : null;
+
+  if (stage === "day7_proof") {
+    const line1 = proof
+      ? `Hey ${first} — saw your ${proof} spot.`
+      : viewStat
+        ? `Hey ${first} — your videos pull ~${viewStat} steadily.`
+        : `Hey ${first} — quick fresh angle on my note below.`;
+
+    const line2 = isChillblast
+      ? `Let us courier a custom ${sku} test rig straight to your UK studio bench. Film your own 60s benchmark test, keep the fee + zero-obligation trial first.`
+      : `Instead of a scripted ad, we'll FedEx the ${sku} straight to your desk. Film 60 seconds after week one on how your wrists or back actually feel — paid flat fee.`;
+
+    const line3 = `Worth sending one out Tuesday, or are Q1 slots full?`;
+
+    return {
+      subject: `Re: ${cleanOrigSubject}`,
+      body: `${line1}\n\n${line2}\n\n${line3}\n\n${sender}`,
+    };
+  }
+
+  if (stage === "day12_breakup") {
+    const line1 = `Hey ${first} — don't want to crowd your inbox.`;
+    const line2 = `Still have one unboxed ${brand} ${sku} sample + a paid 60s Q1 slot set aside.`;
+    const line3 = `Reply "pass" and I'll close this file, or "send it" with an address.`;
+
+    return {
+      subject: `Re: ${cleanOrigSubject}`,
+      body: `${line1}\n\n${line2}\n\n${line3}\n\n${sender}`,
+    };
+  }
+
+  // Day-3 Bump: ultra-short visual, zero-friction sample-first bump
+  const line1 = `Hey ${first}, pushing this up in case my note slipped under Monday uploads.`;
+  const line2 = `Zero lock-in upfront: we ship a free ${brand} ${sku} first. Put it on your desk for a week, then send your 60s mid-roll rate only if you like it.`;
+  const line3 = `Where can we ship the box, or what's your Q1 rate?`;
+
+  return {
+    subject: `Re: ${cleanOrigSubject}`,
+    body: `${line1}\n\n${line2}\n\n${line3}\n\n${sender}`,
+  };
+}

@@ -11,6 +11,7 @@ import {
   type BrandLead,
 } from "@/lib/brand-leads-data";
 import {
+  buildHarryDryFollowUp,
   buildPitchFromBrief,
   defaultCepticsBrief,
   defaultProtoarcBrief,
@@ -192,9 +193,28 @@ export function PitchStudioClient() {
       .then((r) => r.json())
       .then((d: { configured?: boolean }) => {
         setServerKeyConfigured(Boolean(d.configured));
+        try {
+          const saved = window.localStorage.getItem("hiq_fireflies_key");
+          if (saved) setSessionApiKey(saved);
+        } catch {
+          // Storage unavailable
+        }
       })
       .catch(() => setServerKeyConfigured(false));
   }, []);
+
+  function updateSessionApiKey(next: string) {
+    setSessionApiKey(next);
+    try {
+      if (next.trim()) {
+        window.localStorage.setItem("hiq_fireflies_key", next.trim());
+      } else {
+        window.localStorage.removeItem("hiq_fireflies_key");
+      }
+    } catch {
+      // Storage unavailable
+    }
+  }
 
   function handleTabChange(next: StudioTab) {
     setActiveTab(next);
@@ -436,9 +456,26 @@ export function PitchStudioClient() {
       const data = (await res.json()) as {
         subject?: string;
         body?: string;
+        needsKey?: boolean;
         error?: string;
       };
       if (!res.ok || !data.body) {
+        if (data.needsKey && targetType === "creator") {
+          const fallbackDraft = buildHarryDryFollowUp(
+            selectedCreator,
+            stage,
+            creatorCampaignKey,
+            brief.senderName,
+          );
+          setCreatorOverrides((prev) => ({
+            ...prev,
+            [creatorOverrideKey]: fallbackDraft,
+          }));
+          setFirefliesWriteError(
+            "No Fireflies API key configured on this server — loaded Harry Dry copywriting draft instead (or paste your Fireflies key above to use AskFred AI).",
+          );
+          return;
+        }
         setFirefliesWriteError(data.error || "Fireflies AskFred could not generate this draft.");
         return;
       }
@@ -465,6 +502,21 @@ export function PitchStudioClient() {
     } finally {
       setWritingWithFireflies(null);
     }
+  }
+
+  function fillAllFollowUpsHarryDry() {
+    setFirefliesWriteError("");
+    const updates: Record<string, { subject: string; body: string }> = {};
+    for (const c of filteredCreators) {
+      if (c.status.toLowerCase().includes("do not pitch")) continue;
+      updates[`${creatorCampaignKey}:${c.id}`] = buildHarryDryFollowUp(
+        c,
+        followupStage,
+        creatorCampaignKey,
+        brief.senderName,
+      );
+    }
+    setCreatorOverrides((prev) => ({ ...prev, ...updates }));
   }
 
   async function writeBatchFollowUpsWithFireflies(limit = 5) {
@@ -740,11 +792,11 @@ export function PitchStudioClient() {
               <input
                 type="password"
                 value={sessionApiKey}
-                onChange={(e) => setSessionApiKey(e.target.value)}
+                onChange={(e) => updateSessionApiKey(e.target.value)}
                 placeholder={
                   serverKeyConfigured
                     ? "Using .env.local key (optional override)"
-                    : "Paste Fireflies Developer API key"
+                    : "Paste Fireflies Developer API key (saved in browser)"
                 }
                 className="mt-2 w-full rounded-xl border border-ink/20 bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-slate/50 focus:border-ink focus:outline-none"
               />
@@ -890,11 +942,19 @@ export function PitchStudioClient() {
               <div className="flex flex-wrap gap-2">
                 <button
                   type="button"
+                  onClick={fillAllFollowUpsHarryDry}
+                  disabled={writingWithFireflies !== null}
+                  className="rounded-full bg-ink px-3.5 py-2 text-xs font-medium text-paper transition-opacity hover:opacity-90 disabled:opacity-50"
+                >
+                  Fill All Follow-Ups (Harry Dry)
+                </button>
+                <button
+                  type="button"
                   onClick={() => writeBatchFollowUpsWithFireflies(5)}
                   disabled={writingWithFireflies !== null}
                   className="rounded-full bg-lime px-3.5 py-2 text-xs font-medium text-ink transition-opacity hover:opacity-90 disabled:opacity-50"
                 >
-                  {batchProgress ? batchProgress : "Write Next 5 Follow-Ups (AskFred)"}
+                  {batchProgress ? batchProgress : "Write Next 5 (AskFred)"}
                 </button>
                 <button
                   type="button"
@@ -1094,13 +1154,26 @@ export function PitchStudioClient() {
                   <div className="space-y-2 rounded-xl border border-ink/10 bg-paper-2/40 p-3">
                     <div className="flex flex-wrap items-center gap-2">
                       <span className="text-[0.68rem] font-medium uppercase tracking-[0.12em] text-slate">
-                        AskFred Follow-Up Stage:
+                        Harry Dry Follow-Ups (Instant · Click to Load):
                       </span>
                       {FOLLOWUP_STAGES.map((st) => (
                         <button
                           key={st.id}
                           type="button"
-                          onClick={() => setFollowupStage(st.id)}
+                          onClick={() => {
+                            setFollowupStage(st.id);
+                            setFirefliesWriteError("");
+                            const draft = buildHarryDryFollowUp(
+                              selectedCreator,
+                              st.id,
+                              creatorCampaignKey,
+                              brief.senderName,
+                            );
+                            setCreatorOverrides((prev) => ({
+                              ...prev,
+                              [creatorOverrideKey]: draft,
+                            }));
+                          }}
                           className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
                             followupStage === st.id
                               ? "bg-ink text-paper"
@@ -1146,7 +1219,7 @@ export function PitchStudioClient() {
                           }}
                           className="rounded-full bg-lime px-3 py-1 text-xs font-medium text-ink hover:opacity-90"
                         >
-                          Instant Day-4 Bump
+                          Sheet Follow-Up
                         </button>
                       ) : null}
                       {selectedCreator.igDmFollowUp ? (

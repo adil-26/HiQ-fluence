@@ -169,7 +169,6 @@ export async function POST(request: Request) {
     const mode = String(payload.mode ?? "initial").trim(); // initial | followup
     const followupStage = String(payload.followupStage ?? "day3_bump").trim(); // day3_bump | day7_proof | day12_breakup
     const originalSubject = String(payload.originalSubject ?? "").trim().replace(/^re:\s*/i, "");
-    const originalBody = String(payload.originalBody ?? "").trim();
     const notes = String(payload.notes ?? "").trim();
     const fallbackSubject = String(
       payload.fallbackSubject ??
@@ -182,75 +181,79 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: "Missing targetName for AskFred." }, { status: 400 });
     }
 
+    const harryDryRules = `Harry Dry Copywriting Rules (STRICT):
+1. Can I visualize it? Concrete physical objects & real scenes (chair at your desk, FedEx box on Tuesday, RTX rig on your test bench) — ZERO abstract corporate words (synergy, elevate, seamless, best-in-class, amazing, streamlined).
+2. Can I falsify it? State real facts & numbers (60-second paid integration, zero-obligation kit shipped first, exact recent sponsor proof) — never empty hype.
+3. Can nobody else say it? ("Point, don't talk"): Reference a concrete detail specific ONLY to ${targetName}.
+4. Every paragraph <= 2 lines ("Monkey Bars") + Kaplan's Law: cut every spare word.`;
+
     const followupInstruction =
       followupStage === "day7_proof"
         ? `Stage: Day-7 Proof & Fresh Angle Follow-Up (creator did not reply to Day-0 or Day-3).
-- Reference their niche or recent sponsor proof (${recentSponsor || "recent video cadence"}) naturally in 1 line.
-- Offer a concrete 60s test/comparison slot + free hardware/kit sent first to keep.
-- Keep it 50-65 words, conversational, zero fluff.
-- Close with an easy yes/no prompt: "Open to testing a kit for Q1, or are your slots packed right now?"`
+- Line 1 (Point, don't talk): Reference their recent sponsor/proof (${recentSponsor || "recent uploads"}) cleanly in 1 line.
+- Line 2 (Visual + Falsifiable): Concrete 60s test angle + free hardware/kit sent first to keep + paid flat fee.
+- 45-60 words total. Zero adjectives.
+- Close with a simple binary question: "Worth sending one out, or are Q1 slots full?"`
         : followupStage === "day12_breakup"
           ? `Stage: Day-12 Polite Breakup Follow-Up (final gentle check).
-- Keep it 35-45 words total.
-- Respect their inbox, leave the door open, and ask: "Should I close the loop on ${brandName} for Q1, or check back next month?"`
+- 30-42 words total, 3 short 1-line paragraphs.
+- Concrete close: mention 1 unboxed ${brandName} kit/slot left and ask: "Reply 'pass' and I'll close this file, or 'send it' with your rate."`
           : `Stage: Day-3 Short Thread Bump (creator has not replied to the initial pitch).
-- Keep it 45-60 words max — punchy, warm, zero guilt-tripping.
-- Highlight the lowest-friction next step: shipping a zero-obligation ${productFocus || brandName} sample first to test in their studio before locking a paid 60s slot, or sharing their Q1 rate card.`;
+- 40-55 words max — concrete, low-friction bump.
+- Highlight shipping a zero-obligation ${productFocus || brandName} sample box first so they test it for a week before quoting a paid 60s slot.`;
 
     const prompt =
       targetType === "brand"
         ? mode === "followup"
-          ? `Write a concise 45-60 word agency follow-up email using AIDA + PAS in a crisp conversational tone.
+          ? `Write a concise 40-55 word agency follow-up email following Harry Dry's rules.
 Target brand: ${targetName} (${niche})
 Proof they sponsor YouTube: ${recentSponsor || "recent YouTube creator integration"}
 Original Subject: ${originalSubject || `YouTube Creator Roster for ${targetName}`}
-${followupStage === "day12_breakup" ? "Stage: Final polite close-the-loop bump." : followupStage === "day7_proof" ? "Stage: Day-7 proof bump offering 3-5 matched 50K-100K US/UK creators with rate cards." : "Stage: Day-3 friendly thread bump in the same conversation."}
+${followupStage === "day12_breakup" ? "Stage: Final polite close-the-loop bump." : followupStage === "day7_proof" ? "Stage: Day-7 proof bump offering 3-5 matched 50K-100K US/UK creators with rate cards." : "Stage: Day-3 friendly thread bump."}
+${harryDryRules}
 Sender: Adil Imteyaz, HiQfluence
 ${notes ? `Extra context: ${notes}` : ""}
 Return ONLY:
 Subject: Re: ${originalSubject || `YouTube Creator Roster for ${targetName}`}
 
 <email body signed Adil Imteyaz>`
-          : `Write a concise 70-85 word agency outreach email using AIDA + PAS + Benefits over Features in a conversational tone.
+          : `Write a concise 60-75 word agency outreach email following Harry Dry's rules.
 Target brand: ${targetName} (${niche})
 Proof they sponsor YouTube: ${recentSponsor || "recent YouTube creator integration"}
-Sender: Adil Imteyaz, HiQfluence (influencer agency with vetted US/UK YouTube creators getting 50K-100K+ consistent views).
-Pitch a curated creator roster for Q1 2027.
+Sender: Adil Imteyaz, HiQfluence (vetted US/UK YouTube creators hitting 50K-100K views/video).
+${harryDryRules}
 ${notes ? `Extra context: ${notes}` : ""}
 Return ONLY:
-Subject: <punchy subject line>
+Subject: <punchy concrete subject line>
 
 <email body signed Adil Imteyaz>`
         : mode === "followup"
-          ? `Write a follow-up email for a YouTube creator who did NOT reply to our initial sponsorship pitch.
+          ? `Write a follow-up email for a YouTube creator who did NOT reply to our initial pitch.
 Creator: ${targetName} (${niche})
 Sponsor Brand: ${brandName}
-Product / SKU to try first: ${productFocus || "creator hardware"}
-${recentSponsor ? `Creator context / recent sponsor: ${recentSponsor}` : ""}
+Product / SKU to ship first: ${productFocus || "creator hardware"}
+${recentSponsor ? `Concrete creator proof: ${recentSponsor}` : ""}
 Original Subject: ${originalSubject || fallbackSubject}
-${originalBody ? `Summary of what we already sent: ${originalBody.slice(0, 220)}` : ""}
-${notes ? `Extra meeting angle: ${notes}` : ""}
+${notes ? `Extra angle: ${notes}` : ""}
 ${followupInstruction}
-Rules:
-- Conversational, peer-to-peer creator tone (no corporate jargon like "synergy" or "hope this finds you well").
-- Sign off: Adil
+${harryDryRules}
+Sign off: Adil
 Return ONLY:
 Subject: Re: ${originalSubject || fallbackSubject.replace(/^re:\s*/i, "")}
 
 <email body>`
-          : `Write a concise 70-80 word creator sponsorship cold pitch email using AIDA + PAS + Benefits over Features in a conversational tone.
+          : `Write a concise 55-70 word creator sponsorship cold pitch email following Harry Dry's rules.
 Creator: ${targetName} (${niche})
 Brand: ${brandName}
-Product / Use case: ${productFocus || "creator hardware"}
-${recentSponsor ? `Creator's recent sponsor / context: ${recentSponsor}` : ""}
-${notes ? `Extra meeting angle: ${notes}` : ""}
-Rules:
-- Hook must be a punchy 2-beat Subject line + 1-2 line creator-specific pain opener.
-- Offer must ask for a paid 60-second integration and mention sending a free kit to try first, showing a real product use case.
-- Simple energetic CTA ("Got a slot? Send me your rate!").
+Physical Kit: ${productFocus || "creator hardware"}
+${recentSponsor ? `Concrete creator proof: ${recentSponsor}` : ""}
+${notes ? `Extra angle: ${notes}` : ""}
+${harryDryRules}
+- Ask for a paid 60-second mid-roll + offer to ship a free kit first to try.
+- Binary low-friction CTA ("Where can we ship one, or what's your rate?").
 - Sign off: Adil
 Return ONLY:
-Subject: <subject>
+Subject: <concrete 2-4 word subject>
 
 <email body>`;
 
