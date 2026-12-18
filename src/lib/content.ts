@@ -80,24 +80,24 @@ export const animationStyles: AnimationStyle[] = [
 
 export const clientProofStats = [
   {
-    label: "Featured collaborations",
+    label: "Markets we run",
+    value: "US & UK Brands",
+    detail: "Active brand & creator partnerships across North America, the UK, and Europe.",
+  },
+  {
+    label: "Named examples",
     value: "AI Labs & Toasty Bros",
-    detail: "Real YouTube campaigns spanning AI/SaaS workflows, PC builds & consumer hardware.",
+    detail: "Plus multi-brand campaigns across charging tech, PC rigs, travel gear & SaaS.",
   },
   {
-    label: "Genres & niches covered",
-    value: "AI · Tech · Travel · Lifestyle",
-    detail: "Vetted creators across AI tools, PC hardware, desk setup, vanlife & travel gear.",
+    label: "Genres covered",
+    value: "Tech · Travel · Gaming · SaaS",
+    detail: "Every channel vetted on real median long-form views across the past 12 months.",
   },
   {
-    label: "Speed to shortlist",
-    value: "48 Hours",
-    detail: "Every channel checked on last 12 months of uploads and median views, not sub count.",
-  },
-  {
-    label: "Creator trial guarantee",
+    label: "Creator animation trial",
     value: "First 2 Free",
-    detail: "Creators get their first two animations produced free before paying a cent.",
+    detail: "Creators test any of our 12 animation styles free on their own channel first.",
   },
 ];
 

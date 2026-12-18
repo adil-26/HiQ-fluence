@@ -28,7 +28,7 @@ const brandComparison = [
   {
     item: "Genre & scale range",
     oldWay: "Same 10 recycled mega-channels",
-    hiqWay: "PC builders like Toasty Bros + hungry 50K–250K niche specialists",
+    hiqWay: "US & UK brands across PC tech (Toasty Bros), AI Labs, travel & 50K–250K channels",
   },
 ];
 
@@ -108,8 +108,8 @@ export function HormoziOfferTabs() {
                   Everything handled from brief to live upload.
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-paper/65">
-                  Tested across multi-brand PC tech (including Toasty Bros),
-                  travel gear, desk hardware, and software campaigns.
+                  Built from real US &amp; UK campaigns across AI Labs, Toasty
+                  Bros, PC hardware, desk setups, charging tech, and travel.
                 </p>
 
                 <ul className="mt-6 space-y-3.5 border-t border-white/15 pt-6">
