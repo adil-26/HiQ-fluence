@@ -21,7 +21,7 @@ export function InsightsExplorer({ articles }: { articles: Article[] }) {
 
   return (
     <div>
-      <div className="flex flex-col gap-4 border-b border-ink/15 pb-6 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-4 border-b border-white/10 pb-6 sm:flex-row sm:items-center sm:justify-between">
         <div
           role="group"
           aria-label="Filter insights by category"
@@ -35,10 +35,10 @@ export function InsightsExplorer({ articles }: { articles: Article[] }) {
                 type="button"
                 onClick={() => setActive(category)}
                 aria-pressed={isActive}
-                className={`rounded-full border px-3.5 py-2 text-[0.75rem] font-medium transition-colors duration-200 ${
+                className={`rounded-full border px-3.5 py-2 font-mono text-[0.7rem] font-medium transition-colors duration-200 ${
                   isActive
-                    ? "border-ink bg-ink text-paper"
-                    : "border-ink/20 bg-transparent text-slate hover:border-ink/50 hover:text-ink"
+                    ? "border-[#6ee7b7] bg-[#6ee7b7] text-[#050a08]"
+                    : "border-white/15 bg-white/[0.03] text-paper/65 hover:border-emerald-400/40 hover:text-paper"
                 }`}
               >
                 {category}
@@ -46,12 +46,12 @@ export function InsightsExplorer({ articles }: { articles: Article[] }) {
             );
           })}
         </div>
-        <p className="text-[0.7rem] uppercase tracking-[0.14em] text-slate/60">
+        <p className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-paper/45">
           {filtered.length} {filtered.length === 1 ? "article" : "articles"}
         </p>
       </div>
 
-      <div className="mt-10 grid gap-x-8 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {filtered.map((article) => (
           <div key={article.slug} className="h-full">
             <ArticleCard article={article} />

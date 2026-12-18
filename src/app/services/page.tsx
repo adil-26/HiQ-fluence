@@ -1,63 +1,65 @@
 import type { Metadata } from "next";
-import { PageHero } from "@/components/page-hero";
-import { Reveal } from "@/components/reveal";
+import Link from "next/link";
 import { CtaBand } from "@/components/cta-band";
 import { Check } from "@/components/icons";
+import { PageHero } from "@/components/page-hero";
+import { Reveal } from "@/components/reveal";
 import { animationStyles, services } from "@/lib/content";
-import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Services & Creator Animation Studio",
   description:
-    "Creator vetting, outreach, campaign execution, reporting for brands — plus 12 animation styles for creators (first 2 animations free).",
+    "Creator vetting, outreach, campaign execution, and reporting for brands — plus 12 animation styles for creators (first 2 free).",
 };
 
 const engagementModels = [
   {
     title: "Sprint Test",
-    body: "A focused 3-to-5 creator launch across YouTube (mixing anchor builders and 50K–100K specialists). Proof before heavy spend.",
+    body: "Focused 3–5 creator launch across YouTube mixing anchor channels and 50K–100K specialists.",
     fit: "4–6 weeks",
   },
   {
     title: "Quarterly Pipeline",
-    body: "Consistent monthly integrations across PC tech, travel, or software channels with tracking links, shipping, and reporting handled.",
+    body: "Consistent monthly integrations across PC tech, travel, or SaaS with shipping and tracking handled.",
     fit: "3–12 months",
   },
   {
     title: "Creator Animation (2 Free)",
-    body: "Pick any of our 12 animation styles for YouTube retention or Shorts. Your first 2 animations are produced free with zero commitment.",
+    body: "Pick any of our 12 animation formats for retention or logo reveals. First 2 cuts free.",
     fit: "First 2 Free",
   },
 ];
 
 export default function ServicesPage() {
   return (
-    <>
+    <div className="silk-emerald-canvas overflow-x-clip text-paper">
       <PageHero
-        eyebrow="Services / Brands & Creators"
+        eyebrow="SERVICES / BRANDS & CREATORS"
         title={
           <>
             Real buyer channels.{" "}
-            <span className="serif-accent text-lime">Plus 12 animation styles.</span>
+            <span className="serif-accent font-normal text-[#6ee7b7]">
+              Plus 12 animation styles.
+            </span>
           </>
         }
-        intro="Brands get hand-vetted creator shortlists in 48 hours and full campaign execution. Creators get recurring sponsorships plus custom animation — starting with your first two animations free."
+        intro="Brands get median-vetted shortlists in 48 hours. Creators get recurring sponsorships and AI + After Effects animation—first 2 free."
         aside={
           <nav
             aria-label="Services on this page"
-            className="w-full rounded-xl border border-white/12 bg-white/[0.03] p-5 md:max-w-xs"
+            className="telemetry-card w-full rounded-xl p-5 md:max-w-xs"
           >
-            <p className="text-[0.6rem] font-medium uppercase tracking-[0.16em] text-paper/35">
-              On this page
+            <p className="font-mono text-[0.6rem] uppercase tracking-[0.16em] text-[#6ee7b7]">
+              ON THIS PAGE
             </p>
             <ul className="mt-3 space-y-1">
               {services.map((service) => (
                 <li key={service.slug}>
                   <Link
                     href={`#${service.slug}`}
-                    className="flex items-center gap-3 rounded-md px-2 py-2 text-[0.82rem] text-paper/65 transition-colors hover:bg-white/5 hover:text-paper"
+                    className="flex items-center gap-3 rounded-md px-2 py-1.5 text-[0.82rem] text-paper/70 transition hover:bg-white/[0.05] hover:text-paper"
                   >
-                    <span className="font-mono text-[0.6rem] text-lime/80">
+                    <span className="font-mono text-[0.62rem] text-[#6ee7b7]">
                       {service.index}
                     </span>
                     {service.title}
@@ -69,137 +71,117 @@ export default function ServicesPage() {
         }
       />
 
-      <section className="py-16 md:py-24">
-        <div className="shell">
-          <div className="space-y-16 md:space-y-24">
-            {services.map((service) => (
-              <article
-                key={service.slug}
-                id={service.slug}
-                className="scroll-mt-28 border-t border-ink/15 pt-10 md:pt-12"
-              >
-                <div className="grid gap-8 md:grid-cols-12 md:gap-10">
-                  <div className="md:col-span-4">
-                    <Reveal>
-                      <div className="md:sticky md:top-28">
-                        <span className="font-mono text-[0.7rem] tracking-[0.16em] text-slate/60">
-                          {service.index} / 05
-                        </span>
-                        <h2 className="display mt-4 max-w-[16ch] text-[clamp(1.9rem,3.6vw,2.8rem)]">
-                          {service.title}
-                        </h2>
-                        <p className="mt-4 max-w-[34ch] text-[0.95rem] leading-relaxed text-slate">
-                          {service.short}
-                        </p>
-                      </div>
-                    </Reveal>
-                  </div>
-
-                  <div className="md:col-span-7 md:col-start-6">
-                    <Reveal delay={60}>
-                      <p className="max-w-[54ch] text-[1.02rem] leading-relaxed text-ink/80">
-                        {service.description}
-                      </p>
-
-                      <div className="mt-8 rounded-xl border border-ink/15 bg-paper-2/50 p-6">
-                        <p className="eyebrow text-slate">Includes</p>
-                        <ul className="mt-4 grid gap-x-8 gap-y-3 sm:grid-cols-2">
-                          {service.includes.map((item) => (
-                            <li
-                              key={item}
-                              className="flex items-start gap-2.5 text-[0.88rem] leading-snug text-ink/75"
-                            >
-                              <Check className="mt-0.5 size-3.5 shrink-0 text-ink" />
-                              {item}
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-
-                      {service.slug === "creator-animation" ? (
-                        <div className="mt-6 rounded-xl border border-ink/15 bg-paper p-5">
-                          <div className="flex flex-wrap items-center justify-between gap-2">
-                            <p className="eyebrow text-ink">
-                              All 12 Animation Styles We Produce
-                            </p>
-                            <span className="rounded-full bg-lime px-3 py-1 text-[0.7rem] font-semibold text-ink">
-                              First 2 Animations Free
-                            </span>
-                          </div>
-                          <div className="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
-                            {animationStyles.map((st) => (
-                              <div
-                                key={st.name}
-                                className="rounded-lg border border-ink/10 bg-paper-2/40 px-3 py-2.5"
-                              >
-                                <p className="text-xs font-semibold text-ink">
-                                  {st.index}. {st.name}
-                                </p>
-                                <p className="mt-1 text-[0.72rem] leading-snug text-slate">
-                                  {st.bestFor}
-                                </p>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      ) : null}
-
-                      <div className="mt-7 border-l-2 border-lime pl-5">
-                        <p className="text-[0.6rem] font-medium uppercase tracking-[0.16em] text-slate/60">
-                          Why it matters
-                        </p>
-                        <p className="mt-2 max-w-[46ch] font-serif text-[1.25rem] italic leading-snug text-ink/90">
-                          {service.why}
-                        </p>
-                      </div>
-
-                      <p className="mt-6 inline-flex items-center gap-2 rounded-full border border-ink/12 px-3 py-1.5 text-[0.68rem] text-slate">
-                        <span className="size-1.5 rounded-full bg-signal" />
-                        {service.signal}
-                      </p>
-                    </Reveal>
-                  </div>
+      <section className="py-16 md:py-22">
+        <div className="shell space-y-10">
+          {services.map((service) => (
+            <article
+              key={service.slug}
+              id={service.slug}
+              className="telemetry-panel scroll-mt-28 rounded-2xl p-6 md:p-8"
+            >
+              <div className="grid gap-8 md:grid-cols-12">
+                <div className="md:col-span-4">
+                  <Reveal>
+                    <span className="font-mono text-xs text-[#6ee7b7]">
+                      {service.index} / 05
+                    </span>
+                    <h2 className="display mt-3 text-[clamp(1.65rem,3vw,2.25rem)] text-paper">
+                      {service.title}
+                    </h2>
+                    <p className="mt-3 text-sm leading-relaxed text-paper/60">
+                      {service.short}
+                    </p>
+                  </Reveal>
                 </div>
-              </article>
-            ))}
-          </div>
+
+                <div className="md:col-span-8">
+                  <Reveal delay={50}>
+                    <p className="text-[0.98rem] leading-relaxed text-paper/75">
+                      {service.description}
+                    </p>
+
+                    <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
+                      {service.includes.map((item) => (
+                        <li
+                          key={item}
+                          className="telemetry-subcard flex items-start gap-2.5 rounded-lg p-3 text-xs text-paper/80"
+                        >
+                          <Check className="mt-0.5 size-3.5 shrink-0 text-[#6ee7b7]" />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+
+                    {service.slug === "creator-animation" ? (
+                      <div className="telemetry-card mt-5 rounded-xl p-4">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <p className="font-mono text-[0.65rem] uppercase tracking-[0.12em] text-[#6ee7b7]">
+                            ALL 12 ANIMATION FORMATS
+                          </p>
+                          <span className="rounded bg-[#6ee7b7] px-2.5 py-0.5 font-mono text-[0.62rem] font-bold text-[#050a08]">
+                            FIRST 2 FREE
+                          </span>
+                        </div>
+                        <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                          {animationStyles.map((st) => (
+                            <div
+                              key={st.name}
+                              className="telemetry-subcard rounded-lg px-3 py-2 text-xs text-paper/85"
+                            >
+                              {st.index}. {st.name}
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    ) : null}
+
+                    <p className="mt-5 border-l-2 border-[#6ee7b7] pl-4 font-serif text-base italic text-paper/80">
+                      {service.why}
+                    </p>
+                  </Reveal>
+                </div>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
-      {/* Engagement models */}
-      <section className="bg-paper-2 py-20 md:py-24">
+      <section className="border-t border-white/[0.08] py-16 md:py-22">
         <div className="shell">
           <Reveal>
-            <p className="eyebrow text-slate">Ways to work together</p>
-            <h2 className="display mt-5 max-w-[16ch] text-[clamp(2rem,4.6vw,3.4rem)]">
-              Three options. Zero{" "}
-              <span className="serif-accent text-slate">filler.</span>
+            <p className="font-mono text-[0.68rem] uppercase tracking-[0.14em] text-[#6ee7b7]">
+              ENGAGEMENT MODELS
+            </p>
+            <h2 className="display mt-3 text-[clamp(1.85rem,3.8vw,2.9rem)] text-paper">
+              Three ways to work together.
             </h2>
           </Reveal>
 
-          <div className="mt-12 grid gap-6 md:grid-cols-3">
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
             {engagementModels.map((model, i) => (
-              <Reveal key={model.title} delay={i * 80}>
-                <div className="flex h-full flex-col rounded-xl border border-ink/15 bg-paper p-6">
-                  <div className="flex items-start justify-between gap-4">
-                    <h3 className="font-display text-[1.4rem] font-semibold tracking-[-0.03em]">
-                      {model.title}
-                    </h3>
-                    <span className="rounded-full border border-ink/15 px-2.5 py-1 text-[0.6rem] uppercase tracking-[0.1em] text-slate">
-                      {model.fit}
-                    </span>
+              <Reveal key={model.title} delay={i * 70}>
+                <div className="telemetry-card flex h-full flex-col justify-between rounded-2xl p-6">
+                  <div>
+                    <div className="flex items-start justify-between gap-4">
+                      <h3 className="text-lg font-semibold text-paper">
+                        {model.title}
+                      </h3>
+                      <span className="telemetry-subcard rounded-full px-2.5 py-0.5 font-mono text-[0.62rem] text-[#6ee7b7]">
+                        {model.fit}
+                      </span>
+                    </div>
+                    <p className="mt-3 text-sm leading-relaxed text-paper/60">
+                      {model.body}
+                    </p>
                   </div>
-                  <p className="mt-4 text-[0.9rem] leading-relaxed text-slate">
-                    {model.body}
-                  </p>
-                  <div className="mt-5 pt-4 border-t border-ink/10">
+                  <div className="mt-5 border-t border-white/[0.08] pt-4">
                     <Link
                       href={model.title.includes("Animation") ? "/creator-animation" : "/"}
-                      className="text-xs font-semibold text-ink underline-offset-4 hover:underline"
+                      className="font-mono text-xs font-semibold text-[#6ee7b7] hover:underline"
                     >
                       {model.title.includes("Animation")
-                        ? "Open Creator Animation Page →"
-                        : "Open Influencer Marketing Page →"}
+                        ? "OPEN ANIMATION STUDIO >"
+                        : "OPEN INFLUENCER MARKETING >"}
                     </Link>
                   </div>
                 </div>
@@ -213,11 +195,12 @@ export default function ServicesPage() {
         title={
           <>
             Need creators or your{" "}
-            <span className="serif-accent">2 free animations?</span>
+            <span className="serif-accent font-normal text-[#6ee7b7]">
+              2 free animations?
+            </span>
           </>
         }
-        text="Drop two lines about your brand campaign or YouTube channel. We answer personally within 48 hours."
       />
-    </>
+    </div>
   );
 }

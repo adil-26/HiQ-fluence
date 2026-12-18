@@ -481,6 +481,32 @@ body {
   border-color: #b42318;
 }
 
+.field-dark {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.035);
+  color: #f5f2eb;
+  border-radius: 0.65rem;
+  padding: 0.8rem 0.95rem;
+  font-size: 0.9375rem;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    background-color 160ms ease;
+}
+.field-dark::placeholder {
+  color: rgba(245, 242, 235, 0.38);
+}
+.field-dark:focus {
+  outline: none;
+  border-color: #6ee7b7;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 0 0 3px rgba(110, 231, 183, 0.22);
+}
+.field-dark[aria-invalid="true"] {
+  border-color: #f87171;
+}
+
 /* Native FAQ */
 details.faq > summary {
   cursor: pointer;

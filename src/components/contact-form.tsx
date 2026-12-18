@@ -91,20 +91,20 @@ export function ContactForm() {
   if (status === "success") {
     return (
       <div
-        className="rounded-2xl border border-ink/15 bg-paper-2/60 p-8 md:p-10"
+        className="telemetry-panel rounded-2xl p-8 md:p-10"
         role="status"
         aria-live="polite"
       >
-        <span className="flex size-11 items-center justify-center rounded-full bg-lime text-ink">
+        <span className="flex size-11 items-center justify-center rounded-full bg-[#6ee7b7] text-[#050a08]">
           <Check className="size-5" />
         </span>
-        <h2 className="display mt-6 text-[2rem]">Message sent.</h2>
-        <p className="mt-3 max-w-[42ch] text-[0.98rem] leading-relaxed text-slate">
-          Thanks — it has landed. We read every enquiry ourselves and reply
-          within two working days. If it is urgent, email{" "}
+        <h2 className="display mt-6 text-[2rem] text-paper">Message sent.</h2>
+        <p className="mt-3 max-w-[42ch] text-[0.95rem] leading-relaxed text-paper/65">
+          Thanks — it has landed. We read every enquiry ourselves and reply within two
+          working days. If urgent, email{" "}
           <a
             href="mailto:hello@hiqfluence.com"
-            className="link-mark font-medium text-ink"
+            className="font-medium text-[#6ee7b7] underline underline-offset-4"
           >
             hello@hiqfluence.com
           </a>
@@ -113,9 +113,9 @@ export function ContactForm() {
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className="link-mark mt-7 text-[0.85rem] font-medium text-ink"
+          className="mt-7 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#6ee7b7] hover:underline"
         >
-          Send another message
+          SEND ANOTHER MESSAGE
           <ArrowUpRight className="size-3.5" />
         </button>
       </div>
@@ -126,20 +126,20 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="rounded-2xl border border-ink/15 bg-paper-2/50 p-6 md:p-8"
+      className="telemetry-panel rounded-2xl p-6 md:p-8"
     >
       <div className="mb-6">
-        <p className="text-[0.72rem] font-medium uppercase tracking-[0.12em] text-ink/70">
-          I am reaching out as a
+        <p className="font-mono text-[0.68rem] font-medium uppercase tracking-[0.14em] text-paper/60">
+          I AM REACHING OUT AS A
         </p>
-        <div className="mt-2.5 flex flex-wrap gap-2">
+        <div className="mt-3 flex flex-wrap gap-2">
           <button
             type="button"
             onClick={() => setRole("brand")}
-            className={`rounded-full px-4 py-2 text-xs font-medium transition-colors ${
+            className={`rounded-lg px-4 py-2 font-mono text-xs font-semibold transition ${
               role === "brand"
-                ? "bg-ink text-paper"
-                : "border border-ink/20 bg-paper text-ink hover:border-ink"
+                ? "bg-[#6ee7b7] text-[#050a08]"
+                : "border border-white/15 bg-white/[0.03] text-paper/75 hover:border-emerald-400/40"
             }`}
           >
             Influencer Marketing (For Brands)
@@ -147,10 +147,10 @@ export function ContactForm() {
           <button
             type="button"
             onClick={() => setRole("creator")}
-            className={`rounded-full px-4 py-2 text-xs font-medium transition-colors ${
+            className={`rounded-lg px-4 py-2 font-mono text-xs font-semibold transition ${
               role === "creator"
-                ? "bg-lime text-ink"
-                : "border border-ink/20 bg-paper text-ink hover:border-ink"
+                ? "bg-[#6ee7b7] text-[#050a08]"
+                : "border border-white/15 bg-white/[0.03] text-paper/75 hover:border-emerald-400/40"
             }`}
           >
             Creator Animation (First 2 Free)
@@ -162,9 +162,9 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="name"
-            className="text-[0.72rem] font-medium uppercase tracking-[0.12em] text-ink/70"
+            className="font-mono text-[0.68rem] font-medium uppercase tracking-[0.12em] text-paper/65"
           >
-            Name <span className="text-signal">*</span>
+            Name <span className="text-[#6ee7b7]">*</span>
           </label>
           <input
             id="name"
@@ -174,10 +174,10 @@ export function ContactForm() {
             placeholder="Your name"
             aria-invalid={Boolean(errors.name)}
             aria-describedby={errors.name ? "name-error" : undefined}
-            className="field mt-2"
+            className="field-dark mt-2"
           />
           {errors.name ? (
-            <p id="name-error" className="mt-1.5 text-[0.75rem] text-[#b42318]">
+            <p id="name-error" className="mt-1.5 text-[0.75rem] text-red-400">
               {errors.name}
             </p>
           ) : null}
@@ -186,9 +186,9 @@ export function ContactForm() {
         <div>
           <label
             htmlFor="email"
-            className="text-[0.72rem] font-medium uppercase tracking-[0.12em] text-ink/70"
+            className="font-mono text-[0.68rem] font-medium uppercase tracking-[0.12em] text-paper/65"
           >
-            Email address <span className="text-signal">*</span>
+            Email address <span className="text-[#6ee7b7]">*</span>
           </label>
           <input
             id="email"
@@ -198,10 +198,10 @@ export function ContactForm() {
             placeholder="you@company.com"
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? "email-error" : undefined}
-            className="field mt-2"
+            className="field-dark mt-2"
           />
           {errors.email ? (
-            <p id="email-error" className="mt-1.5 text-[0.75rem] text-[#b42318]">
+            <p id="email-error" className="mt-1.5 text-[0.75rem] text-red-400">
               {errors.email}
             </p>
           ) : null}
@@ -211,7 +211,7 @@ export function ContactForm() {
       <div className="mt-5">
         <label
           htmlFor="company"
-          className="text-[0.72rem] font-medium uppercase tracking-[0.12em] text-ink/70"
+          className="font-mono text-[0.68rem] font-medium uppercase tracking-[0.12em] text-paper/65"
         >
           {role === "creator" ? "YouTube Channel / Handle" : "Company / Brand"}
         </label>
@@ -225,14 +225,14 @@ export function ContactForm() {
               ? "e.g. @YourChannel or link"
               : "Brand name"
           }
-          className="field mt-2"
+          className="field-dark mt-2"
         />
       </div>
 
       <div className="mt-5">
         <label
           htmlFor="message"
-          className="text-[0.72rem] font-medium uppercase tracking-[0.12em] text-ink/70"
+          className="font-mono text-[0.68rem] font-medium uppercase tracking-[0.12em] text-paper/65"
         >
           {role === "creator"
             ? "Which 2 free animation styles do you want to try (or brand deals)? *"
@@ -250,19 +250,19 @@ export function ContactForm() {
           }
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? "message-error" : "message-hint"}
-          className="field mt-2 resize-y"
+          className="field-dark mt-2 resize-y"
         />
         <div className="mt-1.5 flex items-start justify-between gap-4">
           {errors.message ? (
-            <p id="message-error" className="text-[0.75rem] text-[#b42318]">
+            <p id="message-error" className="text-[0.75rem] text-red-400">
               {errors.message}
             </p>
           ) : (
-            <p id="message-hint" className="text-[0.72rem] text-slate/70">
+            <p id="message-hint" className="text-[0.72rem] text-paper/45">
               A few lines is plenty. No brief required.
             </p>
           )}
-          <p className="shrink-0 text-[0.65rem] tabular-nums text-slate/50">
+          <p className="shrink-0 font-mono text-[0.65rem] tabular-nums text-paper/40">
             max 1,200
           </p>
         </div>
@@ -274,27 +274,27 @@ export function ContactForm() {
         <input id="fax" name="fax" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <div className="mt-7 flex flex-col gap-4 border-t border-ink/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
-        <p className="max-w-[34ch] text-[0.7rem] leading-relaxed text-slate/70">
-          Fields marked <span className="text-signal">*</span> are required. See
+      <div className="mt-7 flex flex-col gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <p className="max-w-[34ch] text-[0.72rem] leading-relaxed text-paper/50">
+          Fields marked <span className="text-[#6ee7b7]">*</span> are required. See
           our{" "}
-          <Link href="/privacy" className="underline decoration-ink/30 underline-offset-2 hover:text-ink">
+          <Link href="/privacy" className="text-paper/75 underline underline-offset-2 hover:text-[#6ee7b7]">
             privacy notice
           </Link>
           .
         </p>
         <Button
           type="submit"
-          variant="ink"
+          variant="lime"
           disabled={status === "submitting"}
-          className="shrink-0 disabled:cursor-wait disabled:opacity-70"
+          className="shrink-0 !rounded-lg !bg-[#6ee7b7] !font-mono !text-xs !font-bold !text-[#050a08] disabled:cursor-wait disabled:opacity-70"
         >
-          {status === "submitting" ? "Sending…" : "Send message"}
+          {status === "submitting" ? "SENDING…" : "SEND MESSAGE"}
         </Button>
       </div>
 
       {status === "error" ? (
-        <p className="mt-4 rounded-lg border border-[#b42318]/25 bg-[#b42318]/5 px-4 py-3 text-[0.8rem] text-[#b42318]">
+        <p className="mt-4 rounded-lg border border-red-400/30 bg-red-500/10 px-4 py-3 text-[0.8rem] text-red-300">
           {serverError} You can also email{" "}
           <a href="mailto:hello@hiqfluence.com" className="underline">
             hello@hiqfluence.com
