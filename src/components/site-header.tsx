@@ -34,35 +34,43 @@ export function SiteHeader() {
     pathname === href || (href !== "/" && pathname.startsWith(`${href}/`));
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/[0.08] bg-[#050814]/75 text-paper backdrop-blur-2xl">
-      <div className="shell flex h-16 items-center justify-between gap-5 md:h-[70px]">
+    <header className="sticky top-0 z-50 border-b border-white/[0.07] bg-[#03040a]/75 text-paper backdrop-blur-2xl">
+      <div className="shell flex h-16 items-center justify-between gap-4 md:h-[68px]">
         <Logo />
 
-        <nav aria-label="Primary" className="hidden items-center gap-0.5 md:flex">
-          {nav.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={isActive(item.href) ? "page" : undefined}
-              className={`rounded-full px-3.5 py-1.5 text-[0.86rem] transition-all duration-200 ${
-                isActive(item.href)
-                  ? "border border-white/15 bg-white/[0.1] text-paper shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]"
-                  : "text-paper/65 hover:bg-white/[0.06] hover:text-paper"
-              }`}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+        <div className="hidden items-center gap-6 md:flex">
+          <nav aria-label="Primary" className="flex items-center gap-1">
+            {nav.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={isActive(item.href) ? "page" : undefined}
+                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[0.84rem] transition-all duration-200 ${
+                  isActive(item.href)
+                    ? "bg-white/[0.09] text-paper shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]"
+                    : "text-paper/65 hover:text-paper"
+                }`}
+              >
+                <span>{item.label}</span>
+                {item.href === "/creator-animation" ? (
+                  <span className="rounded-full bg-lime/20 px-1.5 py-0.5 text-[0.62rem] font-semibold text-lime ring-1 ring-lime/35">
+                    2 Free
+                  </span>
+                ) : null}
+              </Link>
+            ))}
+          </nav>
 
-        <div className="flex items-center gap-3">
           <Link
             href="/contact"
-            className="btn btn-lime hidden !min-h-0 !px-4 !py-2 !text-[0.82rem] md:inline-flex"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-b from-[#2563eb] to-[#1d4ed8] px-4 py-2 text-[0.82rem] font-semibold text-white shadow-[0_0_24px_rgba(37,99,235,0.45),inset_0_1px_0_rgba(255,255,255,0.3)] transition hover:brightness-110"
           >
-            <span>Book Shortlist</span>
-            <ArrowUpRight className="arrow size-3.5" />
+            <span>Get Shortlist</span>
+            <ArrowUpRight className="size-3.5" />
           </Link>
+        </div>
+
+        <div className="flex items-center gap-2 md:hidden">
 
           <button
             type="button"
