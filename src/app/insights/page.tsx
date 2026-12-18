@@ -14,25 +14,25 @@ export default function InsightsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Insights"
+        eyebrow="Field Notes"
         title={
           <>
-            What actually works with{" "}
-            <span className="serif-accent text-lime">creators.</span>
+            Notes from real{" "}
+            <span className="serif-accent text-lime">creator deals.</span>
           </>
         }
-        intro="Short, practical reads for marketers planning their first or next creator campaign. No trend reports, no listicles — just the decisions that tend to matter."
+        intro="Short notes written from real campaigns, creator negotiations, and channel audits — no recycled marketing theory."
         aside={
           <div className="w-full rounded-xl border border-white/12 bg-white/[0.03] p-5 md:max-w-xs">
             <p className="text-[0.6rem] font-medium uppercase tracking-[0.16em] text-paper/35">
-              A note on the writing
+              Written from real inbox logs
             </p>
             <p className="mt-3 text-[0.82rem] leading-relaxed text-paper/60">
-              These pieces are written from live campaigns. Client names and
-              numbers are removed, but the situations are real.
+              Every piece here comes directly from working across tech builds like
+              Toasty Bros, travel channels, and creator animation timelines.
             </p>
             <p className="mt-4 font-serif text-[0.95rem] italic text-paper/45">
-              Updated when we learn something worth changing.
+              Updated whenever a channel test teaches us something new.
             </p>
           </div>
         }

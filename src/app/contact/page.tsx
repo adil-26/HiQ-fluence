@@ -35,11 +35,11 @@ export default function ContactPage() {
         eyebrow="Contact"
         title={
           <>
-            Let’s find your{" "}
-            <span className="serif-accent text-lime">creators.</span>
+            Book creators — or claim{" "}
+            <span className="serif-accent text-lime">2 free animations.</span>
           </>
         }
-        intro="A few lines about your product and audience is enough to start. No brief, no deck, no discovery-call funnel."
+        intro="Brands: tell us what you're launching for a 48-hour creator shortlist. Creators: drop your channel link to claim your first 2 animations free or get matched with sponsors."
         aside={
           <div className="w-full rounded-xl border border-white/12 bg-white/[0.03] p-5 md:max-w-xs">
             <p className="text-[0.6rem] font-medium uppercase tracking-[0.16em] text-paper/35">

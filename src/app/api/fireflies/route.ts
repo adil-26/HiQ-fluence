@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { isAdminAuthenticated } from "@/lib/admin-auth";
 
 const FIREFLIES_GRAPHQL_URL = "https://api.fireflies.ai/graphql";
 
@@ -130,11 +131,17 @@ async function callFireflies<T>(
 }
 
 export async function GET() {
+  if (!(await isAdminAuthenticated())) {
+    return NextResponse.json({ error: "Admin sign-in required.", configured: false }, { status: 401 });
+  }
   const configured = Boolean(process.env.FIREFLIES_API_KEY?.trim());
   return NextResponse.json({ configured });
 }
 
 export async function POST(request: Request) {
+  if (!(await isAdminAuthenticated())) {
+    return NextResponse.json({ error: "Admin sign-in required." }, { status: 401 });
+  }
   let payload: Record<string, unknown> = {};
   try {
     payload = (await request.json()) as Record<string, unknown>;

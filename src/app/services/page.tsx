@@ -2,31 +2,31 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/page-hero";
 import { Reveal } from "@/components/reveal";
 import { CtaBand } from "@/components/cta-band";
-import { Check, ArrowUpRight } from "@/components/icons";
-import { services } from "@/lib/content";
+import { Check } from "@/components/icons";
+import { animationStyles, services } from "@/lib/content";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: "Services & Creator Animation Studio",
   description:
-    "Creator discovery and vetting, campaign strategy, creator partnerships, campaign management and performance reporting for brands working with YouTube and social media creators.",
+    "Creator vetting, outreach, campaign execution, reporting for brands — plus 12 animation styles for creators (first 2 animations free).",
 };
 
 const engagementModels = [
   {
-    title: "Project",
-    body: "A single campaign, from discovery through report. Best for a launch, a test or a team that needs an extra pair of hands for one push.",
-    fit: "4–8 weeks",
+    title: "Sprint Test",
+    body: "A focused 3-to-5 creator launch across YouTube (mixing anchor builders and 50K–100K specialists). Proof before heavy spend.",
+    fit: "4–6 weeks",
   },
   {
-    title: "Retainer",
-    body: "A steady drumbeat of creator partnerships across a quarter. We plan, run and report, and you get a recurring channel instead of a one-off spike.",
+    title: "Quarterly Pipeline",
+    body: "Consistent monthly integrations across PC tech, travel, or software channels with tracking links, shipping, and reporting handled.",
     fit: "3–12 months",
   },
   {
-    title: "Advisory",
-    body: "You run the campaign; we build the shortlist, vet the creators and sit in the review calls. Useful when you have a team but not a specialist.",
-    fit: "Per engagement",
+    title: "Creator Animation (2 Free)",
+    body: "Pick any of our 12 animation styles for YouTube retention or Shorts. Your first 2 animations are produced free with zero commitment.",
+    fit: "First 2 Free",
   },
 ];
 
@@ -34,14 +34,14 @@ export default function ServicesPage() {
   return (
     <>
       <PageHero
-        eyebrow="Services / 01–05"
+        eyebrow="Services / Brands & Creators"
         title={
           <>
-            From the right creator to the{" "}
-            <span className="serif-accent text-lime">final report.</span>
+            Real buyer channels.{" "}
+            <span className="serif-accent text-lime">Plus 12 animation styles.</span>
           </>
         }
-        intro="Use all five together, or bring us in where your team needs support. The scope changes; the standard does not."
+        intro="Brands get hand-vetted creator shortlists in 48 hours and full campaign execution. Creators get recurring sponsorships plus custom animation — starting with your first two animations free."
         aside={
           <nav
             aria-label="Services on this page"
@@ -116,6 +116,34 @@ export default function ServicesPage() {
                         </ul>
                       </div>
 
+                      {service.slug === "creator-animation" ? (
+                        <div className="mt-6 rounded-xl border border-ink/15 bg-paper p-5">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <p className="eyebrow text-ink">
+                              All 12 Animation Styles We Produce
+                            </p>
+                            <span className="rounded-full bg-lime px-3 py-1 text-[0.7rem] font-semibold text-ink">
+                              First 2 Animations Free
+                            </span>
+                          </div>
+                          <div className="mt-4 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+                            {animationStyles.map((st) => (
+                              <div
+                                key={st.name}
+                                className="rounded-lg border border-ink/10 bg-paper-2/40 px-3 py-2.5"
+                              >
+                                <p className="text-xs font-semibold text-ink">
+                                  {st.index}. {st.name}
+                                </p>
+                                <p className="mt-1 text-[0.72rem] leading-snug text-slate">
+                                  {st.bestFor}
+                                </p>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      ) : null}
+
                       <div className="mt-7 border-l-2 border-lime pl-5">
                         <p className="text-[0.6rem] font-medium uppercase tracking-[0.16em] text-slate/60">
                           Why it matters
@@ -144,8 +172,8 @@ export default function ServicesPage() {
           <Reveal>
             <p className="eyebrow text-slate">Ways to work together</p>
             <h2 className="display mt-5 max-w-[16ch] text-[clamp(2rem,4.6vw,3.4rem)]">
-              Three shapes. Same{" "}
-              <span className="serif-accent text-slate">standard.</span>
+              Three options. Zero{" "}
+              <span className="serif-accent text-slate">filler.</span>
             </h2>
           </Reveal>
 
@@ -164,13 +192,6 @@ export default function ServicesPage() {
                   <p className="mt-4 text-[0.9rem] leading-relaxed text-slate">
                     {model.body}
                   </p>
-                  <Link
-                    href="/contact"
-                    className="link-mark mt-auto pt-6 text-[0.8rem] font-medium"
-                  >
-                    Talk it through
-                    <ArrowUpRight className="size-3.5" />
-                  </Link>
                 </div>
               </Reveal>
             ))}
@@ -181,11 +202,11 @@ export default function ServicesPage() {
       <CtaBand
         title={
           <>
-            Not sure which service you need?{" "}
-            <span className="serif-accent">Start here.</span>
+            Need creators or your{" "}
+            <span className="serif-accent">2 free animations?</span>
           </>
         }
-        text="Send us the brief, the budget range and the deadline. We’ll tell you what we would do first — even if it is less than you asked for."
+        text="Drop two lines about your brand campaign or YouTube channel. We answer personally within 48 hours."
       />
     </>
   );

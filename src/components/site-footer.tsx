@@ -4,17 +4,16 @@ import { ArrowUpRight } from "@/components/icons";
 
 const explore = [
   { href: "/services", label: "Services" },
+  { href: "/#animation-studio", label: "Creator Animation" },
   { href: "/approach", label: "Approach" },
   { href: "/insights", label: "Insights" },
-  { href: "/brand-sheets", label: "Brand Details" },
-  { href: "/pitch-studio", label: "Pitch Studio" },
   { href: "/contact", label: "Contact" },
 ];
 
 const services = [
-  { href: "/services#creator-discovery", label: "Creator discovery" },
-  { href: "/services#campaign-strategy", label: "Campaign strategy" },
-  { href: "/services#creator-partnerships", label: "Creator partnerships" },
+  { href: "/services#creator-discovery", label: "Creator vetting" },
+  { href: "/services#creator-partnerships", label: "Brand sponsorships" },
+  { href: "/services#creator-animation", label: "Creator animation (12 styles)" },
   { href: "/services#campaign-management", label: "Campaign management" },
   { href: "/services#performance-reporting", label: "Reporting" },
 ];

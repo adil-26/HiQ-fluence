@@ -11,6 +11,7 @@ type Status = "idle" | "submitting" | "success" | "error";
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export function ContactForm() {
+  const [role, setRole] = useState<"brand" | "creator">("brand");
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Errors>({});
   const [serverError, setServerError] = useState("");
@@ -51,7 +52,7 @@ export function ContactForm() {
           name,
           email,
           company: String(data.get("company") ?? "").trim(),
-          message,
+          message: `[${role === "creator" ? "Creator / 2 Free Animations" : "Brand Campaign"}] ${message}`,
           fax,
         }),
       });
@@ -115,6 +116,36 @@ export function ContactForm() {
       noValidate
       className="rounded-2xl border border-ink/15 bg-paper-2/50 p-6 md:p-8"
     >
+      <div className="mb-6">
+        <p className="text-[0.72rem] font-medium uppercase tracking-[0.12em] text-ink/70">
+          I am reaching out as a
+        </p>
+        <div className="mt-2.5 flex flex-wrap gap-2">
+          <button
+            type="button"
+            onClick={() => setRole("brand")}
+            className={`rounded-full px-4 py-2 text-xs font-medium transition-colors ${
+              role === "brand"
+                ? "bg-ink text-paper"
+                : "border border-ink/20 bg-paper text-ink hover:border-ink"
+            }`}
+          >
+            Brand / Sponsor (Book Creators)
+          </button>
+          <button
+            type="button"
+            onClick={() => setRole("creator")}
+            className={`rounded-full px-4 py-2 text-xs font-medium transition-colors ${
+              role === "creator"
+                ? "bg-lime text-ink"
+                : "border border-ink/20 bg-paper text-ink hover:border-ink"
+            }`}
+          >
+            Creator / Influencer (First 2 Animations Free + Brand Deals)
+          </button>
+        </div>
+      </div>
+
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label
@@ -170,14 +201,18 @@ export function ContactForm() {
           htmlFor="company"
           className="text-[0.72rem] font-medium uppercase tracking-[0.12em] text-ink/70"
         >
-          Company
+          {role === "creator" ? "YouTube Channel / Handle" : "Company / Brand"}
         </label>
         <input
           id="company"
           name="company"
           type="text"
           autoComplete="organization"
-          placeholder="Where you work"
+          placeholder={
+            role === "creator"
+              ? "e.g. @YourChannel or link"
+              : "Brand name"
+          }
           className="field mt-2"
         />
       </div>
@@ -187,14 +222,20 @@ export function ContactForm() {
           htmlFor="message"
           className="text-[0.72rem] font-medium uppercase tracking-[0.12em] text-ink/70"
         >
-          What are you working on? <span className="text-signal">*</span>
+          {role === "creator"
+            ? "Which 2 free animation styles do you want to try (or brand deals)? *"
+            : "What are you launching? *"}
         </label>
         <textarea
           id="message"
           name="message"
           rows={5}
           maxLength={1200}
-          placeholder="Your product, who it is for, and what you would like creators to help with."
+          placeholder={
+            role === "creator"
+              ? "e.g. Looking for 2D Stickman or 3D Documentary cutaways for my next YouTube upload — plus open to tech/travel sponsors."
+              : "Product, target audience, ideal launch window, and rough budget if known."
+          }
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? "message-error" : "message-hint"}
           className="field mt-2 resize-y"

@@ -5,6 +5,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
+      disallow: ["/admin", "/brand-sheets", "/pitch-studio", "/api/"],
     },
     sitemap: "https://hiqfluence.example/sitemap.xml",
   };
