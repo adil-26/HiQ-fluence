@@ -93,8 +93,8 @@ const CREATOR_CAMPAIGNS: Record<
 };
 
 const TABS: Array<{ id: StudioTab; label: string; badge: string }> = [
-  { id: "techlineup", label: "Tech Lineup · Follow-Ups", badge: "65" },
   { id: "newtravel", label: "New Travel · 4 View Tiers", badge: "120" },
+  { id: "techlineup", label: "Tech Lineup · Follow-Ups", badge: "65" },
   { id: "protoarc", label: "ProtoArc Creators", badge: "50" },
   { id: "ceptics", label: "Ceptics Travel", badge: "70" },
   { id: "tech-brands", label: "Tech & Desk Brand Leads", badge: "48" },
@@ -141,7 +141,7 @@ function downloadCsv(filename: string, headers: string[], rows: Array<Array<stri
 }
 
 export function PitchStudioClient() {
-  const [activeTab, setActiveTab] = useState<StudioTab>("techlineup");
+  const [activeTab, setActiveTab] = useState<StudioTab>("newtravel");
 
   // Fireflies API state
   const [serverKeyConfigured, setServerKeyConfigured] = useState<boolean | null>(null);

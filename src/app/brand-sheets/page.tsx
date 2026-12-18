@@ -19,18 +19,18 @@ export default function BrandSheetsPage() {
             <span className="serif-accent text-lime">row by column.</span>
           </>
         }
-        intro="Browse every creator and brand lead in Row × Column Excel tables — ranked top-to-bottom for 50K–100K consistent views and uploaders, with a dedicated Travel Niche tab, Instagram handles, follow-ups, and 777 raw YouTube API detections."
+        intro="Browse every creator and brand lead in Row × Column Excel tables — including 120 new travel creators across 4 view segments (30 each in 50K–100K, 100K–250K, 250K–500K, 500K+), 65 ranked tech creators, Instagram handles, and 1,022 raw YouTube API detections."
         aside={
           <div className="w-full rounded-xl border border-white/12 bg-white/[0.03] p-5 md:max-w-xs">
             <p className="text-[0.6rem] font-medium uppercase tracking-[0.16em] text-paper/35">
               8 Excel-Mirror Tabs
             </p>
             <p className="mt-2 text-[0.95rem] font-medium text-paper">
-              120 New Travel · 65 Tech · 70 Travel · 66 Brands
+              120 New Travel · 65 Tech · 70 Travel · 1,022 API Rows
             </p>
             <p className="mt-2 text-[0.78rem] leading-relaxed text-paper/50">
               Includes 30 new travel creators per view tier (50K–100K to 500K+),
-              IG handles, Harry Dry pitches, and 777 raw YouTube API rows.
+              IG handles, Harry Dry pitches, and 1-year sponsor proofs.
             </p>
           </div>
         }

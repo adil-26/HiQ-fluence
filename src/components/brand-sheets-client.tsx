@@ -26,9 +26,9 @@ type SheetTab =
   | "raw-api";
 
 const SHEET_TABS: Array<{ id: SheetTab; label: string; count: string }> = [
-  { id: "tech-lineup", label: "Tech Lineup · 50K–100K", count: String(techLineupData.length) },
   { id: "new-travel", label: "New Travel · 4 View Tiers", count: String(newTravelCreatorsData.length) },
-  { id: "travel-creators", label: "Travel Niche · Creators", count: String(creatorsData.length) },
+  { id: "tech-lineup", label: "Tech Lineup · 50K–100K", count: String(techLineupData.length) },
+  { id: "travel-creators", label: "Travel Niche · Old 70", count: String(creatorsData.length) },
   { id: "protoarc-creators", label: "ProtoArc Sheet", count: String(protoarcCreatorsData.length) },
   { id: "tech-brands", label: "Tech & Desk Brand Leads", count: String(techBrandLeadsData.length) },
   { id: "travel-brands", label: "Travel Brand Leads", count: String(travelBrandLeadsData.length) },
@@ -68,7 +68,7 @@ type ModalPreview = {
 };
 
 export function BrandSheetsClient() {
-  const [tab, setTab] = useState<SheetTab>("tech-lineup");
+  const [tab, setTab] = useState<SheetTab>("new-travel");
   const [search, setSearch] = useState("");
   const [nicheFilter, setNicheFilter] = useState("All");
   const [bandOrTier, setBandOrTier] = useState("All");
@@ -78,7 +78,9 @@ export function BrandSheetsClient() {
   const [onlyHasIg, setOnlyHasIg] = useState(false);
 
   // Raw API specific filters
-  const [rawDataset, setRawDataset] = useState<"All" | "Travel 70" | "ProtoArc 50" | "5 Tech Channels">("All");
+  const [rawDataset, setRawDataset] = useState<
+    "All" | "New Travel 120" | "Travel 70" | "ProtoArc 50" | "5 Tech Channels"
+  >("All");
   const [rawSignal, setRawSignal] = useState<"All" | "phrase" | "link/code" | "youtube-flag">("All");
   const [rawCreatorFilter, setRawCreatorFilter] = useState("All");
 
@@ -618,13 +620,19 @@ export function BrandSheetsClient() {
                   value={rawDataset}
                   onChange={(e) => {
                     setRawDataset(
-                      e.target.value as "All" | "Travel 70" | "ProtoArc 50" | "5 Tech Channels",
+                      e.target.value as
+                        | "All"
+                        | "New Travel 120"
+                        | "Travel 70"
+                        | "ProtoArc 50"
+                        | "5 Tech Channels",
                     );
                     setRawCreatorFilter("All");
                   }}
                   className="mt-1.5 w-full rounded-xl border border-ink/20 bg-paper px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
                 >
-                  <option value="All">All Scanned Batches</option>
+                  <option value="All">All Scanned Batches ({rawApiEvidenceData.length})</option>
+                  <option value="New Travel 120">New Travel 120 (245)</option>
                   <option value="Travel 70">Travel 70</option>
                   <option value="ProtoArc 50">ProtoArc 50</option>
                   <option value="5 Tech Channels">5 Tech Channels</option>
@@ -811,9 +819,35 @@ export function BrandSheetsClient() {
       {(tab === "travel-creators" || tab === "protoarc-creators" || tab === "new-travel") ? (
         <div className="overflow-hidden rounded-2xl border border-ink/15 bg-paper">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink/10 bg-paper-2/40 px-4 py-2.5 text-xs text-slate">
-            <span>
-              Showing <strong className="text-ink">{filteredCreators.length}</strong> creators
-            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <span>
+                Showing <strong className="text-ink">{filteredCreators.length}</strong> creators
+              </span>
+              {tab === "new-travel" ? (
+                <div className="ml-2 flex flex-wrap gap-1.5">
+                  {([
+                    ["All", "All 120"],
+                    ["50K-100K", "50K–100K (30)"],
+                    ["100K-250K", "100K–250K (30)"],
+                    ["250K-500K", "250K–500K (30)"],
+                    ["500K+", "500K+ (30)"],
+                  ] as const).map(([val, lbl]) => (
+                    <button
+                      key={val}
+                      type="button"
+                      onClick={() => setBandOrTier(val)}
+                      className={`rounded-full px-2.5 py-0.5 text-[0.7rem] font-medium transition-colors ${
+                        bandOrTier === val
+                          ? "bg-lime text-ink"
+                          : "border border-ink/15 bg-paper text-slate hover:border-ink/40"
+                      }`}
+                    >
+                      {lbl}
+                    </button>
+                  ))}
+                </div>
+              ) : null}
+            </div>
             <span>Includes live long-form median/avg views, upload cadence, IG handle &amp; 12-mo sponsors</span>
           </div>
           <div className="max-h-[720px] overflow-auto">
@@ -866,7 +900,7 @@ export function BrandSheetsClient() {
                       <td className="px-3 py-3">
                         <span
                           className={`inline-block rounded-full px-2.5 py-0.5 text-[0.68rem] font-medium ${
-                            c.viewBand === "50K–100K Constant"
+                            c.viewBand === "50K–100K Constant" || c.viewBand === "50K-100K"
                               ? "bg-lime text-ink"
                               : "bg-ink/10 text-slate"
                           }`}
