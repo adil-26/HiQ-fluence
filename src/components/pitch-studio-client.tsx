@@ -38,6 +38,12 @@ type FirefliesMeeting = {
   keywords: string[];
 };
 
+type AskFredThreadItem = {
+  id: string;
+  title: string;
+  createdAt: string;
+};
+
 const CREATOR_CAMPAIGNS: Record<
   CampaignKey,
   {
@@ -114,7 +120,10 @@ export function PitchStudioClient() {
   const [loadingMeetings, setLoadingMeetings] = useState(false);
   const [meetingsError, setMeetingsError] = useState("");
   const [meetings, setMeetings] = useState<FirefliesMeeting[]>([]);
+  const [askfredThreads, setAskfredThreads] = useState<AskFredThreadItem[]>([]);
   const [selectedMeetingId, setSelectedMeetingId] = useState<string | null>(null);
+  const [writingWithFireflies, setWritingWithFireflies] = useState<string | null>(null);
+  const [firefliesWriteError, setFirefliesWriteError] = useState("");
 
   const [briefs, setBriefs] = useState<Record<CampaignKey, PitchBrief>>({
     protoarc: defaultProtoarcBrief,
@@ -293,6 +302,7 @@ export function PitchStudioClient() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          action: "list",
           apiKey: sessionApiKey.trim() || undefined,
           keyword: keyword.trim() || undefined,
           limit: 10,
@@ -300,21 +310,100 @@ export function PitchStudioClient() {
       });
       const data = (await res.json()) as {
         transcripts?: FirefliesMeeting[];
+        askfredThreads?: AskFredThreadItem[];
         error?: string;
       };
       if (!res.ok) {
-        setMeetingsError(data.error || "Could not fetch Fireflies transcripts.");
+        setMeetingsError(data.error || "Could not fetch Fireflies workspace.");
         return;
       }
       const list = data.transcripts ?? [];
+      const threads = data.askfredThreads ?? [];
       setMeetings(list);
-      if (list.length === 0) {
-        setMeetingsError("Connected to Fireflies, but no matching meetings were returned.");
+      setAskfredThreads(threads);
+      if (list.length === 0 && threads.length === 0) {
+        setMeetingsError(
+          "Connected to Fireflies, but no recorded transcripts or AskFred threads were found yet.",
+        );
       }
     } catch {
       setMeetingsError("Network error while calling /api/fireflies.");
     } finally {
       setLoadingMeetings(false);
+    }
+  }
+
+  async function writeEmailWithFireflies(
+    targetType: "creator" | "brand",
+    mode: "initial" | "followup" = "initial",
+  ) {
+    const busyKey = `${targetType}:${mode}`;
+    setWritingWithFireflies(busyKey);
+    setFirefliesWriteError("");
+    try {
+      const bodyPayload =
+        targetType === "creator"
+          ? {
+              action: "write_mail",
+              apiKey: sessionApiKey.trim() || undefined,
+              targetType: "creator",
+              mode,
+              targetName: selectedCreator.name,
+              niche: `${selectedCreator.category} (${selectedCreator.focus})`,
+              brandName: brief.brandName,
+              productFocus: brief.productFocus,
+              recentSponsor: selectedCreator.sponsor,
+              notes: brief.meetingNotes,
+              fallbackSubject: activeCreatorDraft.subject,
+            }
+          : {
+              action: "write_mail",
+              apiKey: sessionApiKey.trim() || undefined,
+              targetType: "brand",
+              mode,
+              targetName: selectedBrand.brand,
+              niche: selectedBrand.vertical,
+              recentSponsor: selectedBrand.evidence,
+              notes: brief.meetingNotes,
+              fallbackSubject: activeBrandDraft.subject,
+            };
+
+      const res = await fetch("/api/fireflies", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(bodyPayload),
+      });
+      const data = (await res.json()) as {
+        subject?: string;
+        body?: string;
+        error?: string;
+      };
+      if (!res.ok || !data.body) {
+        setFirefliesWriteError(data.error || "Fireflies AskFred could not generate this draft.");
+        return;
+      }
+
+      if (targetType === "creator") {
+        setCreatorOverrides((prev) => ({
+          ...prev,
+          [creatorOverrideKey]: {
+            subject: data.subject || activeCreatorDraft.subject,
+            body: data.body ?? activeCreatorDraft.body,
+          },
+        }));
+      } else {
+        setBrandOverrides((prev) => ({
+          ...prev,
+          [brandOverrideKey]: {
+            subject: data.subject || activeBrandDraft.subject,
+            body: data.body ?? activeBrandDraft.body,
+          },
+        }));
+      }
+    } catch {
+      setFirefliesWriteError("Network error while contacting Fireflies AskFred.");
+    } finally {
+      setWritingWithFireflies(null);
     }
   }
 
@@ -548,6 +637,28 @@ export function PitchStudioClient() {
             </div>
           ) : null}
 
+          {askfredThreads.length > 0 ? (
+            <div className="mt-5 rounded-xl border border-ink/15 bg-paper p-4">
+              <p className="text-xs font-medium uppercase tracking-[0.12em] text-slate">
+                Fireflies AskFred Mail Threads ({askfredThreads.length})
+              </p>
+              <div className="mt-2.5 flex flex-wrap gap-2">
+                {askfredThreads.map((t) => (
+                  <span
+                    key={t.id}
+                    className="inline-flex items-center gap-2 rounded-full border border-ink/15 bg-paper-2/60 px-3 py-1.5 text-xs text-ink"
+                  >
+                    <span className="size-1.5 rounded-full bg-ink" />
+                    <span className="font-medium">{t.title}</span>
+                    <span className="text-[0.68rem] text-slate">
+                      {formatMeetingDate(t.createdAt)}
+                    </span>
+                  </span>
+                ))}
+              </div>
+            </div>
+          ) : null}
+
           {meetings.length > 0 ? (
             <div className="mt-5 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
               {meetings.map((m) => {
@@ -745,6 +856,26 @@ export function PitchStudioClient() {
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() => writeEmailWithFireflies("creator", "initial")}
+                    disabled={writingWithFireflies !== null}
+                    className="inline-flex items-center gap-1 rounded-full border border-ink/25 bg-paper-2/70 px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-ink hover:text-paper disabled:opacity-50"
+                  >
+                    {writingWithFireflies === "creator:initial"
+                      ? "Writing via AskFred…"
+                      : "Write with Fireflies AskFred"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => writeEmailWithFireflies("creator", "followup")}
+                    disabled={writingWithFireflies !== null}
+                    className="inline-flex items-center gap-1 rounded-full border border-ink/20 px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-ink hover:text-paper disabled:opacity-50"
+                  >
+                    {writingWithFireflies === "creator:followup"
+                      ? "Writing Follow-Up…"
+                      : "Follow-Up via AskFred"}
+                  </button>
                   {selectedCreator.channelUrl ? (
                     <a
                       href={selectedCreator.channelUrl}
@@ -763,6 +894,12 @@ export function PitchStudioClient() {
                   ) : null}
                 </div>
               </div>
+
+              {firefliesWriteError ? (
+                <div className="mt-4 rounded-xl border border-signal/40 bg-signal/10 px-4 py-2.5 text-xs text-ink">
+                  {firefliesWriteError}
+                </div>
+              ) : null}
 
               <div className="mt-5 space-y-4">
                 <div className="rounded-xl border border-ink/10 bg-paper-2/40 px-4 py-3 text-xs text-slate">
@@ -1054,6 +1191,26 @@ export function PitchStudioClient() {
                   <h3 className="display mt-2 text-2xl text-ink">{selectedBrand.brand}</h3>
                 </div>
                 <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() => writeEmailWithFireflies("brand", "initial")}
+                    disabled={writingWithFireflies !== null}
+                    className="inline-flex items-center gap-1 rounded-full border border-ink/25 bg-paper-2/70 px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-ink hover:text-paper disabled:opacity-50"
+                  >
+                    {writingWithFireflies === "brand:initial"
+                      ? "Writing via AskFred…"
+                      : "Write with Fireflies AskFred"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => writeEmailWithFireflies("brand", "followup")}
+                    disabled={writingWithFireflies !== null}
+                    className="inline-flex items-center gap-1 rounded-full border border-ink/20 px-3 py-1.5 text-xs font-medium text-ink transition-colors hover:bg-ink hover:text-paper disabled:opacity-50"
+                  >
+                    {writingWithFireflies === "brand:followup"
+                      ? "Writing Follow-Up…"
+                      : "Follow-Up via AskFred"}
+                  </button>
                   {selectedBrand.linkedinSearchUrl ? (
                     <a
                       href={selectedBrand.linkedinSearchUrl}
@@ -1072,6 +1229,12 @@ export function PitchStudioClient() {
                   ) : null}
                 </div>
               </div>
+
+              {firefliesWriteError ? (
+                <div className="mt-4 rounded-xl border border-signal/40 bg-signal/10 px-4 py-2.5 text-xs text-ink">
+                  {firefliesWriteError}
+                </div>
+              ) : null}
 
               <div className="mt-5 space-y-4">
                 <div className="grid gap-3 md:grid-cols-2">

@@ -2,8 +2,8 @@ import { NextResponse } from "next/server";
 
 const FIREFLIES_GRAPHQL_URL = "https://api.fireflies.ai/graphql";
 
-const TRANSCRIPTS_QUERY = `
-  query RecentTranscripts($limit: Int, $keyword: String) {
+const LOAD_WORKSPACE_QUERY = `
+  query LoadFirefliesWorkspace($limit: Int, $keyword: String) {
     transcripts(limit: $limit, keyword: $keyword) {
       id
       title
@@ -14,6 +14,26 @@ const TRANSCRIPTS_QUERY = `
         overview
         action_items
         keywords
+      }
+    }
+    askfred_threads {
+      id
+      title
+      transcript_id
+      created_at
+    }
+  }
+`;
+
+const CREATE_ASKFRED_MUTATION = `
+  mutation CreateAskFredMail($input: CreateAskFredThreadInput!) {
+    createAskFredThread(input: $input) {
+      message {
+        id
+        thread_id
+        answer
+        status
+        created_at
       }
     }
   }
@@ -32,6 +52,13 @@ type FirefliesTranscript = {
   } | null;
 };
 
+type AskFredThread = {
+  id: string;
+  title: string;
+  transcript_id?: string | null;
+  created_at: string;
+};
+
 function normalizeList(value: string[] | string | null | undefined): string[] {
   if (!value) return [];
   if (Array.isArray(value)) {
@@ -41,6 +68,65 @@ function normalizeList(value: string[] | string | null | undefined): string[] {
     .split(/\r?\n|•/)
     .map((line) => line.replace(/^[-*]\s*/, "").trim())
     .filter(Boolean);
+}
+
+function parseAskFredEmail(answer: string, fallbackSubject: string): {
+  subject: string;
+  body: string;
+} {
+  const cleaned = answer.replace(/\*\*/g, "").trim();
+  const lines = cleaned.split(/\r?\n/);
+  let subject = fallbackSubject;
+  const bodyLines: string[] = [];
+
+  for (const line of lines) {
+    const trimmed = line.trim();
+    if (/^to:\s*/i.test(trimmed)) continue;
+    const subjMatch = trimmed.match(/^subject:\s*(.+)$/i);
+    if (subjMatch) {
+      subject = subjMatch[1].trim();
+      continue;
+    }
+    bodyLines.push(line);
+  }
+
+  const body = bodyLines.join("\n").replace(/^\n+/, "").trim();
+  return { subject, body: body || cleaned };
+}
+
+async function callFireflies<T>(
+  apiKey: string,
+  query: string,
+  variables: Record<string, unknown>,
+): Promise<T> {
+  const res = await fetch(FIREFLIES_GRAPHQL_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${apiKey}`,
+      "User-Agent": "HiQfluence-PitchStudio/1.0",
+    },
+    body: JSON.stringify({ query, variables }),
+    cache: "no-store",
+  });
+
+  const data = (await res.json()) as {
+    data?: T;
+    errors?: Array<{ message?: string }>;
+  };
+
+  if (!res.ok || data.errors?.length) {
+    const msg =
+      data.errors?.map((e) => e.message).filter(Boolean).join("; ") ||
+      `Fireflies API returned status ${res.status}.`;
+    throw new Error(msg);
+  }
+
+  if (!data.data) {
+    throw new Error("Empty response from Fireflies API.");
+  }
+
+  return data.data;
 }
 
 export async function GET() {
@@ -70,6 +156,88 @@ export async function POST(request: Request) {
     );
   }
 
+  const action = String(payload.action ?? "list");
+
+  // Action 1: Write email live via Fireflies AskFred AI
+  if (action === "write_mail") {
+    const targetName = String(payload.targetName ?? "").trim();
+    const targetType = String(payload.targetType ?? "creator").trim(); // creator | brand
+    const niche = String(payload.niche ?? "").trim();
+    const brandName = String(payload.brandName ?? "ProtoArc").trim();
+    const productFocus = String(payload.productFocus ?? "").trim();
+    const recentSponsor = String(payload.recentSponsor ?? "").trim();
+    const mode = String(payload.mode ?? "initial").trim(); // initial | followup
+    const notes = String(payload.notes ?? "").trim();
+    const fallbackSubject = String(
+      payload.fallbackSubject ?? `Paid integration: ${brandName} x ${targetName}`,
+    );
+
+    if (!targetName) {
+      return NextResponse.json({ error: "Missing targetName for AskFred." }, { status: 400 });
+    }
+
+    const prompt =
+      targetType === "brand"
+        ? `Write a concise 70-85 word agency outreach email using AIDA + PAS + Benefits over Features in a conversational tone.
+Target brand: ${targetName} (${niche})
+Proof they sponsor YouTube: ${recentSponsor || "recent YouTube creator integration"}
+Sender: Adil Imteyaz, HiQfluence (influencer agency with vetted US/UK YouTube creators getting 50K-100K+ consistent views).
+${mode === "followup" ? "This is a polite Day-4 follow-up bump in the same thread." : "Pitch a curated creator roster for Q1 2027."}
+${notes ? `Extra context: ${notes}` : ""}
+Return ONLY:
+Subject: <punchy subject line>
+
+<email body signed Adil>`
+        : `Write a concise 70-80 word creator sponsorship ${
+            mode === "followup" ? "Day-4 follow-up bump email" : "cold pitch email"
+          } using AIDA + PAS + Benefits over Features in a conversational tone.
+Creator: ${targetName} (${niche})
+Brand: ${brandName}
+Product / Use case: ${productFocus || "creator hardware"}
+${recentSponsor ? `Creator's recent sponsor / context: ${recentSponsor}` : ""}
+${notes ? `Extra meeting angle: ${notes}` : ""}
+Rules:
+- Hook must be a punchy 2-beat Subject line + 1-2 line creator-specific pain opener.
+- Offer must ask for a paid 60-second integration and mention sending a free kit to try first, showing a real product use case.
+- Simple energetic CTA ("Got a slot? Send me your rate!").
+- Sign off: Adil
+Return ONLY:
+Subject: <subject>
+
+<email body>`;
+
+    try {
+      const result = await callFireflies<{
+        createAskFredThread: {
+          message: {
+            id: string;
+            thread_id: string;
+            answer: string;
+            status: string;
+            created_at: string;
+          };
+        };
+      }>(apiKey, CREATE_ASKFRED_MUTATION, {
+        input: { query: prompt },
+      });
+
+      const msg = result.createAskFredThread.message;
+      const parsed = parseAskFredEmail(msg.answer || "", fallbackSubject);
+      return NextResponse.json({
+        subject: parsed.subject,
+        body: parsed.body,
+        rawAnswer: msg.answer,
+        threadId: msg.thread_id,
+      });
+    } catch (err) {
+      return NextResponse.json(
+        { error: err instanceof Error ? err.message : "AskFred generation failed." },
+        { status: 502 },
+      );
+    }
+  }
+
+  // Action 2 (default): List Fireflies transcripts + AskFred threads
   const rawLimit = Number(payload.limit ?? 12);
   const limit = Number.isFinite(rawLimit) ? Math.min(Math.max(rawLimit, 1), 25) : 12;
   const keyword = String(payload.keyword ?? "").trim();
@@ -80,32 +248,12 @@ export async function POST(request: Request) {
   }
 
   try {
-    const res = await fetch(FIREFLIES_GRAPHQL_URL, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${apiKey}`,
-      },
-      body: JSON.stringify({
-        query: TRANSCRIPTS_QUERY,
-        variables,
-      }),
-      cache: "no-store",
-    });
+    const data = await callFireflies<{
+      transcripts?: FirefliesTranscript[];
+      askfred_threads?: AskFredThread[];
+    }>(apiKey, LOAD_WORKSPACE_QUERY, variables);
 
-    const data = (await res.json()) as {
-      data?: { transcripts?: FirefliesTranscript[] };
-      errors?: Array<{ message?: string }>;
-    };
-
-    if (!res.ok || data.errors?.length) {
-      const msg =
-        data.errors?.map((e) => e.message).filter(Boolean).join("; ") ||
-        `Fireflies API returned status ${res.status}.`;
-      return NextResponse.json({ error: msg }, { status: res.ok ? 400 : res.status });
-    }
-
-    const transcripts = (data.data?.transcripts ?? []).map((item) => ({
+    const transcripts = (data.transcripts ?? []).map((item) => ({
       id: item.id,
       title: item.title?.trim() || "Untitled meeting",
       date: item.date ?? null,
@@ -117,10 +265,21 @@ export async function POST(request: Request) {
       keywords: normalizeList(item.summary?.keywords),
     }));
 
-    return NextResponse.json({ transcripts });
-  } catch {
+    const askfredThreads = (data.askfred_threads ?? []).map((t) => ({
+      id: t.id,
+      title: t.title,
+      createdAt: t.created_at,
+    }));
+
+    return NextResponse.json({ transcripts, askfredThreads });
+  } catch (err) {
     return NextResponse.json(
-      { error: "Could not reach Fireflies API. Check your network connection and API key." },
+      {
+        error:
+          err instanceof Error
+            ? err.message
+            : "Could not reach Fireflies API. Check your network connection and API key.",
+      },
       { status: 502 },
     );
   }
