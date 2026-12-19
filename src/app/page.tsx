@@ -3,101 +3,124 @@ import Link from "next/link";
 import { ArrowRight } from "@/components/icons";
 import { Reveal } from "@/components/reveal";
 import {
+  IPhoneLaunchFilmPlayer,
   ScalableHeroDashboard,
-  ScalableSectionTwoBento,
 } from "@/components/scalable-ui";
 
 export const metadata: Metadata = {
-  title: "HiQfluence — Influencer Marketing & Creator Animation Studio",
+  title: "HiQfluence — YouTube Sponsorships for US & UK Brands",
   description:
-    "Sponsor vetted US & UK creators and automate retention animation in one place—proven with Toasty Bros and AI Labs.",
+    "YouTube sponsorships that actually bring you buyers. We hand-vet US & UK creators on real recent views—proven with Toasty Bros and AI Labs.",
 };
 
-const proofHighlights = [
+const threeSteps = [
   {
-    tag: "Influencer Marketing",
-    title: "Toasty Bros & AI Labs",
-    body: "Verified PC hardware and AI software integrations turning long-form views into buyers.",
+    index: "01",
+    title: "Hand-Vetted Shortlist (48h)",
+    body: "Real median views + past 12-month sponsor check.",
   },
   {
-    tag: "48h Discovery",
-    title: "Median-View Vetting",
-    body: "Last 12–15 non-Short uploads checked plus verified 12-month sponsor history.",
+    index: "02",
+    title: "Outreach & Sample Shipping",
+    body: "Short human pitches, rate negotiation, and kit tracking.",
   },
   {
-    tag: "Campaign Ops",
-    title: "1-Page Human Briefs",
-    body: "Direct outreach, test-kit shipping, rough-cut QA, and clean 7/30-day reporting.",
+    index: "03",
+    title: "QA & Honest Reporting",
+    body: "1-page briefs, rough-cut approval, UTM links & 7/30-day numbers.",
+  },
+];
+
+const sixProofTiles = [
+  {
+    tag: "PC Hardware & Builds",
+    title: "Toasty Bros",
+    body: "Hardware integrations that hold buyer attention.",
   },
   {
-    tag: "Creator Animation",
-    title: "First 2 Animations Free",
-    body: "12 2D, 3D, Motion & Frame-by-Frame formats tested live on-channel at $0 deposit.",
+    tag: "AI & Software",
+    title: "AI Labs",
+    body: "Screen-led creator walkthroughs driving real product signups.",
   },
   {
-    tag: "Logo Motion",
-    title: "AI + After Effects",
-    body: "AI-accelerated brand & channel logo animation balancing delivery speed and craft.",
+    tag: "Multi-Genre US & UK Reach",
+    title: "Tech, Travel & SaaS",
+    body: "Consumer tech, travel gear, desk setups, and SaaS.",
   },
   {
     tag: "Low-Risk Entry",
-    title: "3–5 Creator Sprints",
-    body: "Validate channel conversion first before expanding into quarterly campaigns.",
+    title: "3–5 Creator Sprint",
+    body: "Validate conversions small before scaling quarterly spend.",
+  },
+  {
+    tag: "Two-Sided Advantage",
+    title: "Animation Builds Trust",
+    body: "Because we also help creators grow via animation, channels answer our inbox faster.",
+  },
+  {
+    tag: "Direct Founder Desk",
+    title: "Adil Imteyaz & Areeb Faridy",
+    body: "Led personally by Adil Imteyaz & Areeb Faridy—never passed to junior interns.",
   },
 ];
 
 export default function HomePage() {
   return (
-    <div className="silk-emerald-canvas overflow-x-clip text-paper">
-      {/* SECTION 1 — Scalable-Exact Centered Hero + Orbital Halo + Frosted Dashboard */}
-      <section className="relative overflow-hidden pb-20 pt-10 md:pb-28 md:pt-14">
+    <div className="silk-emerald-canvas overflow-x-clip text-slate-100">
+      {/* SECTION 1 — Above the Fold (3-Second Answer + Proof Window) */}
+      <section className="relative overflow-hidden pb-16 pt-10 md:pb-24 md:pt-14">
         <div className="shell relative z-10 flex flex-col items-center text-center">
           <Reveal>
-            <div className="glass-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-[0.72rem] font-medium text-paper/85">
-              <span className="size-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
-              New: Creator Animation Studio (First 2 Free)
+            <div className="glass-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium text-slate-200">
+              <span className="size-2 rounded-full bg-emerald-400" />
+              Proven with Toasty Bros & AI Labs · US & UK Brands
             </div>
 
-            <h1 className="display mx-auto mt-5 max-w-[17ch] text-[clamp(2.35rem,5.2vw,4.3rem)] leading-[1.03] tracking-[-0.03em] text-paper">
-              Manage creators and{" "}
-              <span className="serif-accent font-normal text-paper/95">
-                motion in one place.
+            <h1 className="display mx-auto mt-6 max-w-[18ch] text-[clamp(2.2rem,5vw,4.1rem)] leading-[1.04] tracking-[-0.03em] text-slate-50">
+              YouTube sponsorships that actually{" "}
+              <span className="serif-accent font-normal text-slate-100">
+                bring you buyers.
               </span>
             </h1>
 
-            <p className="mx-auto mt-4 max-w-[46ch] text-[0.94rem] leading-relaxed text-paper/55 sm:text-[1rem]">
-              Vet US & UK YouTube channels on real median views, run sponsorships
-              end to end, and test custom 2D/3D creator animations free.
+            <p className="mx-auto mt-4 max-w-[52ch] text-base leading-relaxed text-slate-300">
+              Subscriber counts lie. We hand-vet US & UK creators on real recent views,
+              write two-line pitches they reply to, and manage the entire deal—brief
+              to live video.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-b from-[#6366f1] to-[#4f46e5] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_0_28px_rgba(79,70,229,0.5),inset_0_1px_0_rgba(255,255,255,0.28)] transition hover:brightness-110"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#2563eb] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_0_24px_rgba(37,99,235,0.45),inset_0_1px_0_rgba(255,255,255,0.25)] transition hover:bg-[#3b82f6]"
               >
-                Book Your Demo Call
+                Get Your 48h Shortlist
               </Link>
               <Link
                 href="/creator-animation"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-paper/80 transition hover:border-indigo-400/50 hover:text-paper"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.05] px-4 py-2.5 text-sm font-medium text-slate-100 transition hover:border-blue-400/50"
               >
-                Creator Animation (2 Free)
-                <ArrowRight className="size-3.5" />
+                For YouTubers: Claim 2 Free Animations
+                <ArrowRight className="size-4" />
               </Link>
             </div>
 
-            {/* Edge-Faded Proof Bar matching Screenshot 1 */}
-            <div className="mt-10 w-full max-w-2xl">
-              <p className="text-[0.68rem] text-paper/40">
-                Proven across US & UK creator campaigns
-              </p>
-              <div className="edge-fade-mask mt-3 flex items-center justify-center gap-8 overflow-hidden whitespace-nowrap px-6 text-xs font-semibold tracking-[0.06em] text-paper/75 sm:text-sm">
-                <span className="opacity-60">Consumer Tech</span>
-                <span>Toasty Bros</span>
-                <span>AI Labs</span>
-                <span className="opacity-85">Travel Gear</span>
-                <span className="opacity-60">SaaS</span>
-              </div>
+            <p className="mt-3 text-xs text-slate-300">
+              Start with a 3–5 creator sprint. Zero retainers. First shortlist in 48
+              hours.
+            </p>
+
+            {/* Proof Strip */}
+            <div className="edge-fade-mask mx-auto mt-8 flex max-w-2xl items-center justify-center gap-7 overflow-hidden whitespace-nowrap px-6 text-xs font-semibold tracking-[0.06em] text-slate-300 sm:text-sm">
+              <span>Consumer Tech</span>
+              <span>·</span>
+              <span className="text-slate-50">Toasty Bros</span>
+              <span>·</span>
+              <span className="text-slate-50">AI Labs</span>
+              <span>·</span>
+              <span>Travel Gear</span>
+              <span>·</span>
+              <span>SaaS</span>
             </div>
           </Reveal>
 
@@ -105,44 +128,90 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 2 — Matching Screenshot 2 ("Track the things that matter most to you.") */}
-      <section className="border-t border-white/[0.07] py-16 md:py-24">
+      {/* SECTION 2 — Why Us, How It Works & Launch Video Showcase */}
+      <section className="border-t border-white/[0.08] py-16 md:py-24">
         <div className="shell">
           <Reveal>
             <div className="mx-auto max-w-2xl text-center">
-              <p className="text-xs font-medium text-paper/50">Workflow</p>
-              <h2 className="display mt-3 text-[clamp(2rem,4.2vw,3.2rem)] leading-[1.06] text-paper">
-                Track the creators that{" "}
-                <span className="serif-accent font-normal text-paper/90">
-                  matter most to you.
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-emerald-300">
+                Why Us & How It Works
+              </p>
+              <h2 className="display mt-3 text-[clamp(1.9rem,4vw,3rem)] leading-[1.08] text-slate-50">
+                Built by people who close creator deals{" "}
+                <span className="serif-accent font-normal text-slate-200">
+                  every single day.
                 </span>
               </h2>
-              <p className="mx-auto mt-3 max-w-[44ch] text-sm leading-relaxed text-paper/55">
-                From median-view auditing and sample shipping to AI + After Effects
-                channel motion, HiQfluence keeps both engines together.
-              </p>
             </div>
           </Reveal>
 
-          <ScalableSectionTwoBento />
+          <div className="mt-12 grid items-center gap-8 lg:grid-cols-12">
+            {/* Real Launch Film inside Realistic iPhone Pro Frame */}
+            <Reveal delay={40} className="lg:col-span-4">
+              <IPhoneLaunchFilmPlayer caption="How HiQfluence finds buyers & launches in 48h" />
+            </Reveal>
+
+            {/* Clean 2-Card Stack matching CEO Draft */}
+            <div className="space-y-5 lg:col-span-8">
+              <Reveal delay={80}>
+                <div className="telemetry-card rounded-2xl p-6 sm:p-7">
+                  <p className="text-xs font-semibold uppercase tracking-[0.12em] text-blue-300">
+                    Why Brands Trust HiQfluence
+                  </p>
+                  <h3 className="mt-2 text-xl font-semibold text-slate-50">
+                    No vanity metrics. No robotic scripts.
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-300">
+                    Most agencies hand you a spreadsheet sorted by subscriber count and
+                    force creators to read stiff corporate paragraphs viewers skip. We
+                    pick consistent channels buyers trust, ship test units early, and
+                    keep integrations natural.
+                  </p>
+                </div>
+              </Reveal>
+
+              <Reveal delay={120}>
+                <div className="telemetry-card rounded-2xl p-6 sm:p-7">
+                  <p className="text-xs font-semibold uppercase tracking-[0.12em] text-emerald-300">
+                    From Brief to Live Video (3 Clear Steps)
+                  </p>
+                  <div className="mt-4 grid gap-4 sm:grid-cols-3">
+                    {threeSteps.map((step) => (
+                      <div key={step.index} className="telemetry-subcard rounded-xl p-4">
+                        <span className="font-mono text-xs font-semibold text-emerald-300">
+                          {step.index}
+                        </span>
+                        <h4 className="mt-2 text-sm font-semibold text-slate-50">
+                          {step.title}
+                        </h4>
+                        <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
+                          {step.body}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </Reveal>
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* SECTION 3 — Real-Time Grid + Dual Service Launch Card matching Screenshot 2 */}
-      <section className="border-t border-white/[0.07] py-16 md:py-24">
+      {/* SECTION 3 — Social Proof, About Us & Final CTA */}
+      <section className="border-t border-white/[0.08] py-16 md:py-24">
         <div className="shell">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {proofHighlights.map((item, i) => (
-              <Reveal key={item.title} delay={i * 45}>
-                <div className="telemetry-card flex h-full flex-col justify-between rounded-2xl p-5">
+            {sixProofTiles.map((item, i) => (
+              <Reveal key={item.title} delay={i * 40}>
+                <div className="telemetry-card flex h-full flex-col justify-between rounded-2xl p-5 sm:p-6">
                   <div>
-                    <span className="text-[0.68rem] font-medium text-indigo-300">
+                    <span className="text-xs font-medium text-blue-300">
                       {item.tag}
                     </span>
-                    <h3 className="mt-2 text-base font-semibold text-paper">
+                    <h3 className="mt-2 text-base font-semibold text-slate-50">
                       {item.title}
                     </h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-paper/55">
+                    <p className="mt-1.5 text-sm leading-relaxed text-slate-300">
                       {item.body}
                     </p>
                   </div>
@@ -154,65 +223,52 @@ export default function HomePage() {
           <Reveal delay={80}>
             <div className="telemetry-panel mt-10 grid items-center gap-8 rounded-2xl p-7 md:grid-cols-12 md:p-10">
               <div className="md:col-span-6">
-                <h2 className="display text-[clamp(1.85rem,3.6vw,2.75rem)] leading-[1.05] text-paper">
-                  See your creator pipeline{" "}
-                  <span className="serif-accent font-normal text-paper/90">
-                    in real-time.
+                <h2 className="display text-[clamp(1.85rem,3.6vw,2.75rem)] leading-[1.06] text-slate-50">
+                  Need vetted creators{" "}
+                  <span className="serif-accent font-normal text-slate-200">
+                    for this month’s launch?
                   </span>
                 </h2>
-                <p className="mt-3 max-w-[42ch] text-sm leading-relaxed text-paper/55">
-                  Request a 48-hour US & UK brand shortlist or jump into our Creator
-                  Animation Studio with your first two cuts free.
+                <p className="mt-3 max-w-[44ch] text-sm leading-relaxed text-slate-300">
+                  Send your product link and target budget—get a vetted US & UK
+                  shortlist inside 48 hours.
                 </p>
-                <div className="mt-6 flex flex-wrap gap-3">
+                <div className="mt-6">
                   <Link
                     href="/contact"
-                    className="inline-flex items-center gap-2 rounded-lg bg-gradient-to-b from-[#6366f1] to-[#4f46e5] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_0_24px_rgba(79,70,229,0.45)] transition hover:brightness-110"
+                    className="inline-flex items-center gap-2 rounded-lg bg-[#2563eb] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_0_20px_rgba(37,99,235,0.4)] transition hover:bg-[#3b82f6]"
                   >
-                    Book Your Demo
-                  </Link>
-                  <Link
-                    href="/creator-animation"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-paper/85 transition hover:border-indigo-400/50"
-                  >
-                    Creator Animation Studio
+                    Get Your 48h Shortlist
                   </Link>
                 </div>
               </div>
 
-              {/* Right Integrations Stack Widget matching bottom-right of Screenshot 2 */}
               <div className="md:col-span-6">
                 <div className="telemetry-card rounded-2xl p-5">
-                  <p className="text-xs font-medium text-paper/55">Active Services</p>
+                  <p className="text-xs font-medium text-slate-300">
+                    Switch Between Our Two Services
+                  </p>
                   <div className="mt-3 space-y-2.5">
                     <Link
                       href="/contact"
-                      className="telemetry-subcard flex items-center justify-between rounded-xl px-4 py-3 transition hover:border-indigo-400/45"
+                      className="telemetry-subcard flex items-center justify-between rounded-xl px-4 py-3 transition hover:border-blue-400/50"
                     >
-                      <div className="flex items-center gap-3">
-                        <span className="flex size-7 items-center justify-center rounded-lg bg-indigo-500/20 text-xs font-bold text-indigo-300">
-                          01
-                        </span>
-                        <span className="text-xs font-semibold text-paper">
-                          Influencer Marketing · 48h Shortlists
-                        </span>
-                      </div>
-                      <span className="text-[0.68rem] text-emerald-300">US & UK</span>
+                      <span className="text-sm font-semibold text-slate-50">
+                        01 Influencer Marketing · 48h Shortlists
+                      </span>
+                      <span className="text-xs font-medium text-emerald-300">
+                        For Brands
+                      </span>
                     </Link>
 
                     <Link
                       href="/creator-animation"
-                      className="telemetry-subcard flex items-center justify-between rounded-xl px-4 py-3 transition hover:border-indigo-400/45"
+                      className="telemetry-subcard flex items-center justify-between rounded-xl px-4 py-3 transition hover:border-blue-400/50"
                     >
-                      <div className="flex items-center gap-3">
-                        <span className="flex size-7 items-center justify-center rounded-lg bg-cyan-500/20 text-xs font-bold text-cyan-300">
-                          02
-                        </span>
-                        <span className="text-xs font-semibold text-paper">
-                          Creator Animation Studio · 12 Formats
-                        </span>
-                      </div>
-                      <span className="text-[0.68rem] text-emerald-300">2 Free</span>
+                      <span className="text-sm font-semibold text-slate-50">
+                        02 Creator Animation · First 2 Free
+                      </span>
+                      <ArrowRight className="size-4 text-emerald-300" />
                     </Link>
                   </div>
                 </div>

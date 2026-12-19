@@ -61,9 +61,9 @@ export function SiteHeader() {
 
           <Link
             href="/contact"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-b from-[#6366f1] to-[#4f46e5] px-4 py-2 text-[0.82rem] font-semibold text-white shadow-[0_0_24px_rgba(79,70,229,0.45),inset_0_1px_0_rgba(255,255,255,0.28)] transition hover:brightness-110"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[#2563eb] px-4 py-2 text-[0.84rem] font-semibold text-white shadow-[0_0_20px_rgba(37,99,235,0.4),inset_0_1px_0_rgba(255,255,255,0.25)] transition hover:bg-[#3b82f6]"
           >
-            <span>Book a Call</span>
+            <span>Get 48h Shortlist</span>
           </Link>
         </div>
 

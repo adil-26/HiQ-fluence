@@ -211,9 +211,9 @@ export function ContactForm() {
       <div className="mt-5">
         <label
           htmlFor="company"
-          className="font-mono text-[0.68rem] font-medium uppercase tracking-[0.12em] text-paper/65"
+          className="font-mono text-[0.72rem] font-medium uppercase tracking-[0.12em] text-slate-200"
         >
-          {role === "creator" ? "YouTube Channel / Handle" : "Company / Brand"}
+          Product URL or Channel Handle
         </label>
         <input
           id="company"
@@ -222,8 +222,8 @@ export function ContactForm() {
           autoComplete="organization"
           placeholder={
             role === "creator"
-              ? "e.g. @YourChannel or link"
-              : "Brand name"
+              ? "e.g. youtube.com/@YourChannel"
+              : "e.g. https://yourbrand.com"
           }
           className="field-dark mt-2"
         />
@@ -232,21 +232,19 @@ export function ContactForm() {
       <div className="mt-5">
         <label
           htmlFor="message"
-          className="font-mono text-[0.68rem] font-medium uppercase tracking-[0.12em] text-paper/65"
+          className="font-mono text-[0.72rem] font-medium uppercase tracking-[0.12em] text-slate-200"
         >
-          {role === "creator"
-            ? "Which 2 free animation styles do you want to try (or brand deals)? *"
-            : "What are you launching? *"}
+          Short Note <span className="text-emerald-300">*</span>
         </label>
         <textarea
           id="message"
           name="message"
-          rows={5}
+          rows={4}
           maxLength={1200}
           placeholder={
             role === "creator"
-              ? "e.g. Looking for 2D Stickman or 3D Documentary cutaways for my next YouTube upload — plus open to tech/travel sponsors."
-              : "Product, target audience, ideal launch window, and rough budget if known."
+              ? "Which 2 free animation styles do you want to try (or drop a voiceover note)?"
+              : "Product, target audience, and ideal launch month."
           }
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? "message-error" : "message-hint"}
@@ -254,15 +252,15 @@ export function ContactForm() {
         />
         <div className="mt-1.5 flex items-start justify-between gap-4">
           {errors.message ? (
-            <p id="message-error" className="text-[0.75rem] text-red-400">
+            <p id="message-error" className="text-xs text-red-400">
               {errors.message}
             </p>
           ) : (
-            <p id="message-hint" className="text-[0.72rem] text-paper/45">
-              A few lines is plenty. No brief required.
+            <p id="message-hint" className="text-xs text-slate-300">
+              Direct reply from Adil or Areeb within 48 hours · hello@hiqfluence.com
             </p>
           )}
-          <p className="shrink-0 font-mono text-[0.65rem] tabular-nums text-paper/40">
+          <p className="shrink-0 font-mono text-xs tabular-nums text-slate-400">
             max 1,200
           </p>
         </div>
