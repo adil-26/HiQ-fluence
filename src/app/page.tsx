@@ -10,24 +10,24 @@ import {
 export const metadata: Metadata = {
   title: "HiQfluence — YouTube Sponsorships for US & UK Brands",
   description:
-    "YouTube sponsorships that actually bring you buyers. We hand-vet US & UK creators on real recent views—proven with Toasty Bros and AI Labs.",
+    "YouTube sponsorships that actually bring you buyers. Hand-vetted US & UK creators, transparent 50/50 milestone payouts, proven with Toasty Bros and AI Labs.",
 };
 
-const threeSteps = [
+const workingSteps = [
   {
     index: "01",
-    title: "Hand-Vetted Shortlist (48h)",
-    body: "Real median views + past 12-month sponsor check.",
+    title: "48h Shortlist & Exact Rates",
+    body: "Real 12-month median views, past sponsors, and agreed creator pricing up front.",
   },
   {
     index: "02",
-    title: "Outreach & Sample Shipping",
-    body: "Short human pitches, rate negotiation, and kit tracking.",
+    title: "50% Booking & Kit Shipping",
+    body: "Test units ship early. One-page natural briefs and rough-cut checks before filming.",
   },
   {
     index: "03",
-    title: "QA & Honest Reporting",
-    body: "1-page briefs, rough-cut approval, UTM links & 7/30-day numbers.",
+    title: "Live Video & 50% Balance",
+    body: "UTM link + disclosure QA, 7/30-day reporting, and remaining 50% settled within 15 days.",
   },
 ];
 
@@ -35,39 +35,39 @@ const sixProofTiles = [
   {
     tag: "PC Hardware & Builds",
     title: "Toasty Bros",
-    body: "Hardware integrations that hold buyer attention.",
+    body: "Hardware integrations that hold real buyer attention—never skimmed ad reads.",
   },
   {
     tag: "AI & Software",
     title: "AI Labs",
-    body: "Screen-led creator walkthroughs driving real product signups.",
+    body: "Screen-led creator walkthroughs driving real product trials and signups.",
   },
   {
-    tag: "Multi-Genre US & UK Reach",
-    title: "Tech, Travel & SaaS",
-    body: "Consumer tech, travel gear, desk setups, and SaaS.",
+    tag: "Clear Billing & Payouts",
+    title: "All-In Sprint or Fee + Rate",
+    body: "One clean invoice covering creator fees + management, paid on 50/50 live milestones.",
   },
   {
     tag: "Low-Risk Entry",
     title: "3–5 Creator Sprint",
-    body: "Validate conversions small before scaling quarterly spend.",
+    body: "Validate conversions small first (zero retainers) before scaling quarterly spend.",
   },
   {
     tag: "Two-Sided Advantage",
     title: "Animation Builds Trust",
-    body: "Because we also help creators grow via animation, channels answer our inbox faster.",
+    body: "Because we also produce retention animation for YouTubers, channels answer our inbox faster.",
   },
   {
     tag: "Direct Founder Desk",
     title: "Adil Imteyaz & Areeb Faridy",
-    body: "Led personally by Adil Imteyaz & Areeb Faridy—never passed to junior interns.",
+    body: "Handled directly by Adil & Areeb—never handed off to junior account coordinators.",
   },
 ];
 
 export default function HomePage() {
   return (
     <div className="silk-emerald-canvas overflow-x-clip text-slate-100">
-      {/* SECTION 1 — Above the Fold (3-Second Answer + Proof Window) */}
+      {/* SECTION 1 — Above the Fold (3-Second Answer + Sober Informative Proof Window) */}
       <section className="relative overflow-hidden pb-16 pt-10 md:pb-24 md:pt-14">
         <div className="shell relative z-10 flex flex-col items-center text-center">
           <Reveal>
@@ -83,22 +83,22 @@ export default function HomePage() {
               </span>
             </h1>
 
-            <p className="mx-auto mt-4 max-w-[52ch] text-base leading-relaxed text-slate-300">
+            <p className="mx-auto mt-4 max-w-[54ch] text-base leading-relaxed text-slate-300">
               Subscriber counts lie. We hand-vet US & UK creators on real recent views,
-              write two-line pitches they reply to, and manage the entire deal—brief
-              to live video.
+              write two-line pitches they reply to, and manage every deal from brief to
+              verified payout.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-2 rounded-lg bg-[#2563eb] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_0_24px_rgba(37,99,235,0.45),inset_0_1px_0_rgba(255,255,255,0.25)] transition hover:bg-[#3b82f6]"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#2563eb] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#3b82f6]"
               >
                 Get Your 48h Shortlist
               </Link>
               <Link
                 href="/creator-animation"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.05] px-4 py-2.5 text-sm font-medium text-slate-100 transition hover:border-blue-400/50"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-slate-100 transition hover:border-white/30"
               >
                 For YouTubers: Claim 2 Free Animations
                 <ArrowRight className="size-4" />
@@ -106,35 +106,24 @@ export default function HomePage() {
             </div>
 
             <p className="mt-3 text-xs text-slate-300">
-              Start with a 3–5 creator sprint. Zero retainers. First shortlist in 48
-              hours.
+              Start with a 3–5 creator sprint. Zero retainers. 50/50 milestone payouts.
             </p>
-
-            {/* Proof Strip */}
-            <div className="edge-fade-mask mx-auto mt-8 flex max-w-2xl items-center justify-center gap-7 overflow-hidden whitespace-nowrap px-6 text-xs font-semibold tracking-[0.06em] text-slate-300 sm:text-sm">
-              <span>Consumer Tech</span>
-              <span>·</span>
-              <span className="text-slate-50">Toasty Bros</span>
-              <span>·</span>
-              <span className="text-slate-50">AI Labs</span>
-              <span>·</span>
-              <span>Travel Gear</span>
-              <span>·</span>
-              <span>SaaS</span>
-            </div>
           </Reveal>
 
           <ScalableHeroDashboard mode="brand" />
         </div>
       </section>
 
-      {/* SECTION 2 — Why Us, How It Works & Launch Video Showcase */}
-      <section className="border-t border-white/[0.08] py-16 md:py-24">
+      {/* SECTION 2 — Working, Payouts & Launch Film Showcase */}
+      <section
+        id="how-it-works"
+        className="scroll-mt-24 border-t border-white/[0.08] py-16 md:py-24"
+      >
         <div className="shell">
           <Reveal>
             <div className="mx-auto max-w-2xl text-center">
-              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-emerald-300">
-                Why Us & How It Works
+              <p className="text-xs font-semibold uppercase tracking-[0.12em] text-slate-300">
+                How We Work & Payout Structure
               </p>
               <h2 className="display mt-3 text-[clamp(1.9rem,4vw,3rem)] leading-[1.08] text-slate-50">
                 Built by people who close creator deals{" "}
@@ -146,26 +135,30 @@ export default function HomePage() {
           </Reveal>
 
           <div className="mt-12 grid items-center gap-8 lg:grid-cols-12">
-            {/* Real Launch Film inside Realistic iPhone Pro Frame */}
+            {/* Real Launch Film inside Sleek iPhone Frame */}
             <Reveal delay={40} className="lg:col-span-4">
-              <IPhoneLaunchFilmPlayer caption="How HiQfluence finds buyers & launches in 48h" />
+              <IPhoneLaunchFilmPlayer caption="38-second HiQfluence brand & creator overview" />
             </Reveal>
 
-            {/* Clean 2-Card Stack matching CEO Draft */}
+            {/* Sober, Informative Working + Commercial Payout Cards */}
             <div className="space-y-5 lg:col-span-8">
               <Reveal delay={80}>
                 <div className="telemetry-card rounded-2xl p-6 sm:p-7">
-                  <p className="text-xs font-semibold uppercase tracking-[0.12em] text-blue-300">
-                    Why Brands Trust HiQfluence
-                  </p>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="text-xs font-semibold uppercase tracking-[0.12em] text-blue-300">
+                      Why Brands Switch to HiQfluence
+                    </p>
+                    <span className="text-xs text-emerald-300">No Secret Markups</span>
+                  </div>
                   <h3 className="mt-2 text-xl font-semibold text-slate-50">
-                    No vanity metrics. No robotic scripts.
+                    No vanity metrics. No robotic scripts. Clear creator payouts.
                   </h3>
                   <p className="mt-3 text-sm leading-relaxed text-slate-300">
-                    Most agencies hand you a spreadsheet sorted by subscriber count and
-                    force creators to read stiff corporate paragraphs viewers skip. We
-                    pick consistent channels buyers trust, ship test units early, and
-                    keep integrations natural.
+                    Most agencies sort spreadsheets by subscriber badges, force stiff
+                    corporate copy, and lock you into monthly retainers. We pick
+                    consistent US & UK uploaders buyers actually trust, ship samples
+                    early, and settle deals cleanly on verified milestones—so every dollar
+                    stays visible.
                   </p>
                 </div>
               </Reveal>
@@ -173,10 +166,10 @@ export default function HomePage() {
               <Reveal delay={120}>
                 <div className="telemetry-card rounded-2xl p-6 sm:p-7">
                   <p className="text-xs font-semibold uppercase tracking-[0.12em] text-emerald-300">
-                    From Brief to Live Video (3 Clear Steps)
+                    Working & Payout Schedule (3 Simple Milestones)
                   </p>
                   <div className="mt-4 grid gap-4 sm:grid-cols-3">
-                    {threeSteps.map((step) => (
+                    {workingSteps.map((step) => (
                       <div key={step.index} className="telemetry-subcard rounded-xl p-4">
                         <span className="font-mono text-xs font-semibold text-emerald-300">
                           {step.index}
@@ -197,13 +190,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* SECTION 3 — Social Proof, About Us & Final CTA */}
+      {/* SECTION 3 — Social Proof, Founder Desk & Dual Switch CTA */}
       <section className="border-t border-white/[0.08] py-16 md:py-24">
         <div className="shell">
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {sixProofTiles.map((item, i) => (
               <Reveal key={item.title} delay={i * 40}>
-                <div className="telemetry-card flex h-full flex-col justify-between rounded-2xl p-5 sm:p-6">
+                <div className="telemetry-card flex h-full flex-col justify-between rounded-xl p-5 sm:p-6">
                   <div>
                     <span className="text-xs font-medium text-blue-300">
                       {item.tag}
@@ -211,7 +204,7 @@ export default function HomePage() {
                     <h3 className="mt-2 text-base font-semibold text-slate-50">
                       {item.title}
                     </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-slate-300">
+                    <p className="mt-2 text-sm leading-relaxed text-slate-300">
                       {item.body}
                     </p>
                   </div>
@@ -230,13 +223,13 @@ export default function HomePage() {
                   </span>
                 </h2>
                 <p className="mt-3 max-w-[44ch] text-sm leading-relaxed text-slate-300">
-                  Send your product link and target budget—get a vetted US & UK
-                  shortlist inside 48 hours.
+                  Share your product link and rough sprint budget—get a hand-checked
+                  US & UK shortlist with creator rates inside 48 hours.
                 </p>
                 <div className="mt-6">
                   <Link
                     href="/contact"
-                    className="inline-flex items-center gap-2 rounded-lg bg-[#2563eb] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_0_20px_rgba(37,99,235,0.4)] transition hover:bg-[#3b82f6]"
+                    className="inline-flex items-center gap-2 rounded-lg bg-[#2563eb] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#3b82f6]"
                   >
                     Get Your 48h Shortlist
                   </Link>
@@ -244,14 +237,14 @@ export default function HomePage() {
               </div>
 
               <div className="md:col-span-6">
-                <div className="telemetry-card rounded-2xl p-5">
+                <div className="telemetry-card rounded-xl p-5">
                   <p className="text-xs font-medium text-slate-300">
-                    Switch Between Our Two Services
+                    Two Dedicated HiQfluence Services
                   </p>
                   <div className="mt-3 space-y-2.5">
                     <Link
                       href="/contact"
-                      className="telemetry-subcard flex items-center justify-between rounded-xl px-4 py-3 transition hover:border-blue-400/50"
+                      className="telemetry-subcard flex items-center justify-between rounded-lg px-4 py-3 transition hover:border-white/25"
                     >
                       <span className="text-sm font-semibold text-slate-50">
                         01 Influencer Marketing · 48h Shortlists
@@ -263,7 +256,7 @@ export default function HomePage() {
 
                     <Link
                       href="/creator-animation"
-                      className="telemetry-subcard flex items-center justify-between rounded-xl px-4 py-3 transition hover:border-blue-400/50"
+                      className="telemetry-subcard flex items-center justify-between rounded-lg px-4 py-3 transition hover:border-white/25"
                     >
                       <span className="text-sm font-semibold text-slate-50">
                         02 Creator Animation · First 2 Free

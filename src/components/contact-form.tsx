@@ -42,9 +42,9 @@ export function ContactForm() {
     if (name.length < 2) nextErrors.name = "Please tell us your name.";
     if (!emailPattern.test(email))
       nextErrors.email = "Please use a valid email address.";
-    if (message.length < 20)
+    if (message.length < 10)
       nextErrors.message =
-        "A sentence or two about the project helps us reply properly.";
+        "A short note about the product or channel helps us reply properly.";
 
     setErrors(nextErrors);
     setServerError("");
@@ -64,7 +64,8 @@ export function ContactForm() {
           name,
           email,
           company: String(data.get("company") ?? "").trim(),
-          message: `[${role === "creator" ? "Creator / 2 Free Animations" : "Brand Campaign"}] ${message}`,
+          scope: `${role === "creator" ? "Creator" : "Brand"} · ${String(data.get("scope") ?? "").trim()}`,
+          message,
           fax,
         }),
       });
@@ -208,25 +209,60 @@ export function ContactForm() {
         </div>
       </div>
 
-      <div className="mt-5">
-        <label
-          htmlFor="company"
-          className="font-mono text-[0.72rem] font-medium uppercase tracking-[0.12em] text-slate-200"
-        >
-          Product URL or Channel Handle
-        </label>
-        <input
-          id="company"
-          name="company"
-          type="text"
-          autoComplete="organization"
-          placeholder={
-            role === "creator"
-              ? "e.g. youtube.com/@YourChannel"
-              : "e.g. https://yourbrand.com"
-          }
-          className="field-dark mt-2"
-        />
+      <div className="mt-5 grid gap-5 sm:grid-cols-2">
+        <div>
+          <label
+            htmlFor="company"
+            className="font-mono text-[0.72rem] font-medium uppercase tracking-[0.12em] text-slate-200"
+          >
+            Product URL or Channel Handle
+          </label>
+          <input
+            id="company"
+            name="company"
+            type="text"
+            autoComplete="organization"
+            placeholder={
+              role === "creator"
+                ? "e.g. youtube.com/@YourChannel"
+                : "e.g. https://yourbrand.com"
+            }
+            className="field-dark mt-2"
+          />
+        </div>
+
+        <div>
+          <label
+            htmlFor="scope"
+            className="font-mono text-[0.72rem] font-medium uppercase tracking-[0.12em] text-slate-200"
+          >
+            {role === "creator" ? "Channel Tier / Goal" : "Campaign Sprint Budget"}
+          </label>
+          <select
+            id="scope"
+            name="scope"
+            className="field-dark mt-2 bg-[#0b101d]"
+            defaultValue=""
+          >
+            <option value="" disabled>
+              {role === "creator" ? "Select your channel focus" : "Select approximate range"}
+            </option>
+            {role === "creator" ? (
+              <>
+                <option value="2 Free Animations Trial">First 2 Free Animations ($0)</option>
+                <option value="10K-50K Channel + Animation">10K–50K Views · Per-Cut Pack</option>
+                <option value="50K+ Brand Deals & Animation">50K+ Views · Sponsorships & Animation</option>
+              </>
+            ) : (
+              <>
+                <option value="Sprint Test ($2.5k-$5k)">3–5 Creator Sprint ($2.5k–$5k)</option>
+                <option value="Growth Batch ($5k-$12k)">Growth Batch ($5k–$12k)</option>
+                <option value="Quarterly Pipeline ($12k+)">Quarterly Pipeline ($12k+)</option>
+                <option value="Custom / Need Advice">Not decided — advise on budget</option>
+              </>
+            )}
+          </select>
+        </div>
       </div>
 
       <div className="mt-5">

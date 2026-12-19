@@ -8,13 +8,13 @@ import { ArrowUpRight } from "@/components/icons";
 const explore = [
   { href: "/", label: "Influencer Marketing" },
   { href: "/creator-animation", label: "Creator Animation" },
-  { href: "/services", label: "Services" },
   { href: "/contact", label: "Contact" },
+  { href: "/privacy", label: "Privacy" },
 ];
 
 const services = [
-  { href: "/", label: "Creator discovery & vetting" },
-  { href: "/contact", label: "48h creator shortlists" },
+  { href: "/", label: "48h creator shortlists" },
+  { href: "/#how-it-works", label: "50/50 milestone payouts" },
   { href: "/creator-animation", label: "Creator Animation (12 styles)" },
   { href: "/creator-animation#free-trial", label: "First 2 animations free" },
 ];

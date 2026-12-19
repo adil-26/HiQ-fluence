@@ -11,31 +11,31 @@ import {
 export const metadata: Metadata = {
   title: "Creator Animation Studio — First 2 Animations Free",
   description:
-    "Hold viewers past minute three—test your first 2 custom animations free across 12 2D, 3D, and Motion formats crafted with AI and After Effects.",
+    "Hold viewers past minute three—test your first 2 custom animations free across 12 formats crafted with AI and After Effects.",
 };
 
 const threeGuarantees = [
   {
-    tag: "Zero Risk",
-    title: "First 2 Animations Free",
-    body: "$0 upfront. Test directly inside your next upload.",
+    tag: "01 / Trial Offer",
+    title: "First 2 Animations Free ($0)",
+    body: "Send a voiceover or timestamp—test two full custom cuts directly inside your next upload before spending anything.",
   },
   {
-    tag: "Real Integrity",
-    title: "Zero Fake Channel Claims",
-    body: "We never attach our name to creators we haven't animated—your own retention graph proves it.",
+    tag: "02 / After Your Trial",
+    title: "Clear Per-Cut or Batch Pricing",
+    body: "Keep scaling only if watch time holds. Simple pricing by style (2D vs 3D vs Frame-by-Frame), pause anytime.",
   },
   {
-    tag: "Ready Formats",
-    title: "16:9 & 9:16 Masters",
-    body: "Delivered frame-accurate for your editor or Shorts feed.",
+    tag: "03 / Sponsorship Payouts",
+    title: "50% Signing / 15-Day Live Balance",
+    body: "When we also book sponsors for your channel, sample gear ships upfront and payouts clear fast—never Net-90.",
   },
 ];
 
 export default function CreatorAnimationPage() {
   return (
     <div className="silk-emerald-canvas overflow-x-clip text-slate-100">
-      {/* SECTION 1 — Creator Hook + AI & After Effects Showcase */}
+      {/* SECTION 1 — Creator Hook + Sober Trial & Payout Dashboard */}
       <section className="relative overflow-hidden pb-16 pt-10 md:pb-24 md:pt-14">
         <div className="shell relative z-10 flex flex-col items-center text-center">
           <Reveal>
@@ -51,7 +51,7 @@ export default function CreatorAnimationPage() {
               </span>
             </h1>
 
-            <p className="mx-auto mt-4 max-w-[52ch] text-base leading-relaxed text-slate-300">
+            <p className="mx-auto mt-4 max-w-[54ch] text-base leading-relaxed text-slate-300">
               Static facecam cuts cost watch time. Our AI + After Effects studio
               animates custom scenes timed to your voiceover so you see the retention
               lift live before paying a dollar.
@@ -60,13 +60,13 @@ export default function CreatorAnimationPage() {
             <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
               <Link
                 href="/contact?role=creator"
-                className="inline-flex items-center gap-2 rounded-lg bg-[#2563eb] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_0_24px_rgba(37,99,235,0.45),inset_0_1px_0_rgba(255,255,255,0.25)] transition hover:bg-[#3b82f6]"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#2563eb] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#3b82f6]"
               >
                 Claim Your 2 Free Animations
               </Link>
               <Link
                 href="/"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.05] px-4 py-2.5 text-sm font-medium text-slate-100 transition hover:border-blue-400/50"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-slate-100 transition hover:border-white/30"
               >
                 ← Back to Influencer Marketing
               </Link>
@@ -97,28 +97,28 @@ export default function CreatorAnimationPage() {
         </div>
       </section>
 
-      {/* SECTION 3 — Honest Policy, Motion Sample Film & Free Claim CTA */}
+      {/* SECTION 3 — Clear Post-Trial & Payout Guarantees + Launch Film */}
       <section
         id="free-trial"
         className="scroll-mt-24 border-t border-white/[0.08] py-16 md:py-24"
       >
         <div className="shell grid items-center gap-8 lg:grid-cols-12">
           <Reveal className="lg:col-span-4">
-            <IPhoneLaunchFilmPlayer caption="Real HiQfluence UI & motion pace sample" />
+            <IPhoneLaunchFilmPlayer caption="HiQfluence motion pace & UI sample" />
           </Reveal>
 
           <div className="space-y-6 lg:col-span-8">
             <div className="grid gap-4 md:grid-cols-3">
               {threeGuarantees.map((item, i) => (
                 <Reveal key={item.title} delay={i * 50}>
-                  <div className="telemetry-card h-full rounded-2xl p-5">
+                  <div className="telemetry-card h-full rounded-xl p-5">
                     <span className="text-xs font-semibold text-blue-300">
                       {item.tag}
                     </span>
                     <h3 className="mt-2 text-base font-semibold text-slate-50">
                       {item.title}
                     </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-slate-300">
+                    <p className="mt-2 text-sm leading-relaxed text-slate-300">
                       {item.body}
                     </p>
                   </div>
@@ -134,10 +134,13 @@ export default function CreatorAnimationPage() {
                     get 2 custom cuts free.
                   </span>
                 </h2>
+                <p className="mt-2 text-sm text-slate-300">
+                  Zero fake channel claims—test live on your own channel first.
+                </p>
               </div>
               <Link
                 href="/contact?role=creator"
-                className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-[#2563eb] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_0_20px_rgba(37,99,235,0.4)] transition hover:bg-[#3b82f6]"
+                className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-[#2563eb] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#3b82f6]"
               >
                 Claim 2 Free Cuts
                 <ArrowRight className="size-4" />
