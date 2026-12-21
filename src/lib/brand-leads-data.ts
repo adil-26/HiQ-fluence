@@ -25,6 +25,7 @@ export type BrandLead = {
   decisionMakers: string;
   linkedinSearchUrl: string;
   contact: string;
+  phone?: string;
   priority: string;
   subject: string;
   emailBody: string;
@@ -350,7 +351,8 @@ export const techBrandLeadsData: BrandLead[] = [
     "priority": "Tier 1: Fast Reply",
     "subject": "US/UK Tech & Setup Creators for Anker (Saw ScatterVolt & Josh Fenn)",
     "emailBody": "Hi Anker Partnerships Team,\n\nOur team saw your recent Anker Nano & Soundcore sponsorships across ScatterVolt, Josh Fenn, and Work From Hype. Great fit for desk-setup and PC audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators in desk setup, PC building, and WFH tech (25K–500K+ views). Want a curated Q1 2027 shortlist with audience demographics and rates?\n\nBest,\nAdil Imteyaz",
-    "status": "Ready to Pitch"
+    "status": "Ready to Pitch",
+    "phone": "+1 (800) 988-7973 (US · Bellevue, WA)"
   },
   {
     "id": 2,
@@ -363,7 +365,8 @@ export const techBrandLeadsData: BrandLead[] = [
     "priority": "Tier 1: Fast Reply",
     "subject": "PC & Tech YouTube Creators for Boot.dev (Saw ScatterVolt & LTT)",
     "emailBody": "Hi Lane & Boot.dev Team,\n\nSaw your recent YouTube integrations on ScatterVolt (Code SCATTERVOLT) and Linus Tech Tips (Code LTT).\n\nI run HiQfluence, working directly with vetted US and UK PC-building, Linux, and coding-adjacent tech YouTubers (25K–500K+ views). If you’re booking Q1 2027 creator slots, I’d love to send a short vetted roster with rates.\n\nBest,\nAdil Imteyaz",
-    "status": "Ready to Pitch"
+    "status": "Ready to Pitch",
+    "phone": "—"
   },
   {
     "id": 3,
@@ -376,7 +379,8 @@ export const techBrandLeadsData: BrandLead[] = [
     "priority": "Tier 1: Fast Reply",
     "subject": "US Desk Setup & Streaming Creators for OBSBOT (Saw Fluxphy & Patrick Rambles)",
     "emailBody": "Hi Rain & OBSBOT Partnerships Team,\n\nSaw your recent Tiny 2 Lite and camera integrations on Fluxphy and Patrick Rambles.\n\nAt HiQfluence, we work directly with vetted US and UK desk-setup, streaming, and PC creators (25K–300K+ views). Happy to share a curated Q1 2027 creator shortlist with demographics and rates.\n\nBest,\nAdil Imteyaz",
-    "status": "Ready to Pitch"
+    "status": "Ready to Pitch",
+    "phone": "—"
   },
   {
     "id": 4,
@@ -389,7 +393,8 @@ export const techBrandLeadsData: BrandLead[] = [
     "priority": "Tier 1: Fast Reply",
     "subject": "US PC Build Creators for Micro Center (Saw Toasty Bros)",
     "emailBody": "Hi Chalin & Micro Center Influencer Team,\n\nSaw your ongoing PC-build sponsorships with Toasty Bros. We represent vetted US PC-building and gaming setup creators (50K–500K+ views) who drive store visits and build showcases.\n\nWould you like our Q1 2027 US creator roster and rates?\n\nBest,\nAdil Imteyaz",
-    "status": "Ready to Pitch"
+    "status": "Ready to Pitch",
+    "phone": "+1 (614) 850-3675 (Corporate HQ · Hilliard, OH)"
   },
   {
     "id": 5,
@@ -402,7 +407,8 @@ export const techBrandLeadsData: BrandLead[] = [
     "priority": "Tier 1: Fast Reply",
     "subject": "US/UK Tech & Setup Creator Roster for UGREEN",
     "emailBody": "Hi UGREEN Partnerships Team,\n\nOur team saw your recent YouTube sponsorship (LTT NAS DXP4800 GT & charger spots). It was a super clean fit for PC setup and WFH tech audiences.\n\nI run HiQfluence, an influencer agency working directly with vetted US and UK YouTube creators in the desk-setup, PC build, and tech niche (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we can send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Ready to Pitch"
+    "status": "Ready to Pitch",
+    "phone": "+1 (888) 820-8830 (US Office · Bellevue, WA)"
   },
   {
     "id": 6,
@@ -415,7 +421,8 @@ export const techBrandLeadsData: BrandLead[] = [
     "priority": "Tier 1: Fast Reply",
     "subject": "US/UK Tech & Setup Creator Roster for SIHOO",
     "emailBody": "Hi SIHOO Partnerships Team,\n\nOur team saw your recent YouTube sponsorship (Zollotech Dec 2026 sponsorship). It was a super clean fit for WFH, desk setup, and Apple/tech audiences.\n\nI run HiQfluence, an influencer agency working directly with vetted US and UK YouTube creators in the desk-setup, PC build, and tech niche (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we can send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Ready to Pitch"
+    "status": "Ready to Pitch",
+    "phone": "—"
   },
   {
     "id": 7,
@@ -428,7 +435,8 @@ export const techBrandLeadsData: BrandLead[] = [
     "priority": "Tier 1: Fast Reply",
     "subject": "US/UK Tech & Setup Creator Roster for Epomaker",
     "emailBody": "Hi Epomaker Partnerships Team,\n\nOur team saw your recent YouTube sponsorship (Hipyo Tech keyboard integrations). It was a super clean fit for keyboard and desk setup audiences.\n\nI run HiQfluence, an influencer agency working directly with vetted US and UK YouTube creators in the desk-setup, PC build, and tech niche (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we can send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Ready to Pitch"
+    "status": "Ready to Pitch",
+    "phone": "—"
   },
   {
     "id": 8,
@@ -441,7 +449,8 @@ export const techBrandLeadsData: BrandLead[] = [
     "priority": "Tier 1: Fast Reply",
     "subject": "US/UK Tech & Setup Creator Roster for Lofree",
     "emailBody": "Hi Lofree Partnerships Team,\n\nOur team saw your recent YouTube sponsorship (Glarses & Keybored keyboard features). It was a super clean fit for aesthetic desk setup and keyboard audiences.\n\nI run HiQfluence, an influencer agency working directly with vetted US and UK YouTube creators in the desk-setup, PC build, and tech niche (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we can send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Ready to Pitch"
+    "status": "Ready to Pitch",
+    "phone": "—"
   },
   {
     "id": 9,
@@ -454,7 +463,8 @@ export const techBrandLeadsData: BrandLead[] = [
     "priority": "Tier 1: Fast Reply",
     "subject": "US/UK Tech & Setup Creator Roster for PCBWay",
     "emailBody": "Hi PCBWay Partnerships Team,\n\nOur team saw your recent YouTube sponsorship (Keybored recurring keyboard/CNC spots). It was a super clean fit for DIY tech, modding, and custom hardware audiences.\n\nI run HiQfluence, an influencer agency working directly with vetted US and UK YouTube creators in the desk-setup, PC build, and tech niche (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we can send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Ready to Pitch"
+    "status": "Ready to Pitch",
+    "phone": "—"
   },
   {
     "id": 10,
@@ -467,7 +477,8 @@ export const techBrandLeadsData: BrandLead[] = [
     "priority": "Tier 1: Fast Reply",
     "subject": "US/UK Tech & Setup Creator Roster for Fanttik",
     "emailBody": "Hi Fanttik Partnerships Team,\n\nOur team saw your recent YouTube sponsorship (TechSource build & desk tool placements). It was a super clean fit for PC building and EDC tech audiences.\n\nI run HiQfluence, an influencer agency working directly with vetted US and UK YouTube creators in the desk-setup, PC build, and tech niche (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we can send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Ready to Pitch"
+    "status": "Ready to Pitch",
+    "phone": "—"
   },
   {
     "id": 11,
@@ -480,7 +491,8 @@ export const techBrandLeadsData: BrandLead[] = [
     "priority": "Tier 1: Fast Reply",
     "subject": "US/UK Tech & Setup Creator Roster for Insta360",
     "emailBody": "Hi Insta360 Partnerships Team,\n\nOur team saw your recent YouTube sponsorship (Zollotech Dec 2026 spot). It was a super clean fit for tech review and desk setup audiences.\n\nI run HiQfluence, an influencer agency working directly with vetted US and UK YouTube creators in the desk-setup, PC build, and tech niche (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we can send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Ready to Pitch"
+    "status": "Ready to Pitch",
+    "phone": "+1 (800) 692-0360 (US Support Line)"
   },
   {
     "id": 12,
@@ -493,7 +505,8 @@ export const techBrandLeadsData: BrandLead[] = [
     "priority": "Tier 1: Fast Reply",
     "subject": "US/UK Tech & Setup Creator Roster for Govee",
     "emailBody": "Hi Govee Partnerships Team,\n\nOur team saw your recent YouTube sponsorship (Work From Hype Backlight 3 Lite feature). It was a super clean fit for gaming room and desk setup audiences.\n\nI run HiQfluence, an influencer agency working directly with vetted US and UK YouTube creators in the desk-setup, PC build, and tech niche (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we can send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Ready to Pitch"
+    "status": "Ready to Pitch",
+    "phone": "+1 (855) 925-3570 (US · Mon–Fri 9AM–5PM EST)"
   },
   {
     "id": 13,
@@ -506,7 +519,8 @@ export const techBrandLeadsData: BrandLead[] = [
     "priority": "Tier 1: Fast Reply",
     "subject": "US/UK Tech & Setup Creator Roster for Levoit / VeSync",
     "emailBody": "Hi Levoit / VeSync Partnerships Team,\n\nOur team saw your recent YouTube sponsorship (Josh Fenn studio tech integration). It was a super clean fit for home office and studio setup audiences.\n\nI run HiQfluence, an influencer agency working directly with vetted US and UK YouTube creators in the desk-setup, PC build, and tech niche (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we can send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Ready to Pitch"
+    "status": "Ready to Pitch",
+    "phone": "—"
   },
   {
     "id": 14,
@@ -519,7 +533,8 @@ export const techBrandLeadsData: BrandLead[] = [
     "priority": "Tier 1: Fast Reply",
     "subject": "US/UK Tech & Setup Creator Roster for Fosi Audio",
     "emailBody": "Hi Fosi Audio Partnerships Team,\n\nOur team saw your recent YouTube sponsorship (BadSeed Tech Dec 2026 sponsor spot). It was a super clean fit for desk audio and PC peripheral audiences.\n\nI run HiQfluence, an influencer agency working directly with vetted US and UK YouTube creators in the desk-setup, PC build, and tech niche (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we can send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Ready to Pitch"
+    "status": "Ready to Pitch",
+    "phone": "—"
   },
   {
     "id": 15,
@@ -532,7 +547,8 @@ export const techBrandLeadsData: BrandLead[] = [
     "priority": "Tier 1: Fast Reply",
     "subject": "US/UK Tech & Setup Creator Roster for WOLFBOX",
     "emailBody": "Hi WOLFBOX Partnerships Team,\n\nOur team saw your recent YouTube sponsorship (ScatterVolt $2000 Gaming PC build). It was a super clean fit for PC building and setup cleaning audiences.\n\nI run HiQfluence, an influencer agency working directly with vetted US and UK YouTube creators in the desk-setup, PC build, and tech niche (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we can send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Ready to Pitch"
+    "status": "Ready to Pitch",
+    "phone": "+1 (888) 296-8399 (US · Mon–Fri 9AM–7PM EST)"
   },
   {
     "id": 16,
@@ -545,7 +561,8 @@ export const techBrandLeadsData: BrandLead[] = [
     "priority": "Tier 1: Fast Reply",
     "subject": "US/UK Tech & Setup Creator Roster for Corsair",
     "emailBody": "Hi Corsair Partnerships Team,\n\nOur team saw your recent YouTube sponsorship (ScatterVolt & TechSource 2026 integrations). It was a super clean fit for PC gaming and setup audiences.\n\nI run HiQfluence, an influencer agency working directly with vetted US and UK YouTube creators in the desk-setup, PC build, and tech niche (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we can send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Portal Application"
+    "status": "Portal Application",
+    "phone": "+1 (510) 657-8747 (HQ · Milpitas, CA)\n+1 (888) 222-4346 (US Support)"
   },
   {
     "id": 17,
@@ -558,7 +575,8 @@ export const techBrandLeadsData: BrandLead[] = [
     "priority": "Tier 1: Fast Reply",
     "subject": "US/UK Tech & Setup Creator Roster for Holafly",
     "emailBody": "Hi Holafly Partnerships Team,\n\nOur team saw your recent YouTube sponsorship (ScatterVolt & top travel creators). It was a super clean fit for tech and international travel audiences.\n\nI run HiQfluence, an influencer agency working directly with vetted US and UK YouTube creators in the desk-setup, PC build, and tech niche (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we can send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Ready to Pitch"
+    "status": "Ready to Pitch",
+    "phone": "—"
   },
   {
     "id": 18,
@@ -571,7 +589,8 @@ export const techBrandLeadsData: BrandLead[] = [
     "priority": "Tier 1: Fast Reply",
     "subject": "US/UK Tech & Setup Creator Roster for NZXT",
     "emailBody": "Hi NZXT Partnerships Team,\n\nOur team saw your recent YouTube sponsorship (ScatterVolt & Hardware Canucks case builds). It was a super clean fit for PC building and gaming setup audiences.\n\nI run HiQfluence, an influencer agency working directly with vetted US and UK YouTube creators in the desk-setup, PC build, and tech niche (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we can send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Ready to Pitch"
+    "status": "Ready to Pitch",
+    "phone": "+1 (626) 269-5276 (HQ · Monrovia, CA)\n+1 (800) 228-9395 (US Support)"
   },
   {
     "id": 19,
@@ -584,7 +603,8 @@ export const techBrandLeadsData: BrandLead[] = [
     "priority": "Tier 1: Fast Reply",
     "subject": "US/UK Tech & Setup Creator Roster for WinProKeys",
     "emailBody": "Hi WinProKeys Partnerships Team,\n\nOur team saw your recent YouTube sponsorship (ScatterVolt PC build videos (PCBUILDSGG)). It was a super clean fit for PC building and budget setup audiences.\n\nI run HiQfluence, an influencer agency working directly with vetted US and UK YouTube creators in the desk-setup, PC build, and tech niche (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we can send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Ready to Pitch"
+    "status": "Ready to Pitch",
+    "phone": "—"
   },
   {
     "id": 20,
@@ -597,7 +617,8 @@ export const techBrandLeadsData: BrandLead[] = [
     "priority": "Tier 2: High Fit",
     "subject": "US/UK Tech & Setup Creator Roster for CASEKOO",
     "emailBody": "Hi CASEKOO Partnerships Team,\n\nOur team saw your recent YouTube sponsorship (Patrick Rambles 2026 spot). It was a super clean fit for Apple, EDC, and desk setup audiences.\n\nI run HiQfluence, an influencer agency working directly with vetted US and UK YouTube creators in the desk-setup, PC build, and tech niche (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we can send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Ready to Pitch"
+    "status": "Ready to Pitch",
+    "phone": "—"
   },
   {
     "id": 21,
@@ -610,7 +631,8 @@ export const techBrandLeadsData: BrandLead[] = [
     "priority": "Tier 2: High Fit",
     "subject": "US/UK Tech & Setup Creator Roster for MOFT",
     "emailBody": "Hi MOFT Partnerships Team,\n\nOur team saw your recent YouTube sponsorship (Andrew Clare desk setup sponsorship). It was a super clean fit for hybrid work and minimalist Mac desk audiences.\n\nI run HiQfluence, an influencer agency working directly with vetted US and UK YouTube creators in the desk-setup, PC build, and tech niche (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we can send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Ready to Pitch"
+    "status": "Ready to Pitch",
+    "phone": "—"
   },
   {
     "id": 22,
@@ -623,7 +645,8 @@ export const techBrandLeadsData: BrandLead[] = [
     "priority": "Tier 2: High Fit",
     "subject": "US/UK Tech & Setup Creator Roster for Keychron",
     "emailBody": "Hi Keychron Partnerships Team,\n\nOur team saw your recent YouTube sponsorship (US desk-setup & keyboard channel campaigns). It was a super clean fit for keyboard, Mac, and developer desk audiences.\n\nI run HiQfluence, an influencer agency working directly with vetted US and UK YouTube creators in the desk-setup, PC build, and tech niche (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we can send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Ready to Pitch"
+    "status": "Ready to Pitch",
+    "phone": "—"
   },
   {
     "id": 23,
@@ -636,7 +659,8 @@ export const techBrandLeadsData: BrandLead[] = [
     "priority": "Tier 1: Fast Reply",
     "subject": "US/UK Tech & Setup Creator Roster for Secretlab",
     "emailBody": "Hi Secretlab Partnerships Team,\n\nOur team saw your recent YouTube sponsorship (TechSource & BadSeed Tech Dec 2026 features). It was a super clean fit for desk setup and PC gaming audiences.\n\nI run HiQfluence, an influencer agency working directly with vetted US and UK YouTube creators in the desk-setup, PC build, and tech niche (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we can send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Portal Application"
+    "status": "Portal Application",
+    "phone": "—"
   },
   {
     "id": 24,
@@ -649,7 +673,8 @@ export const techBrandLeadsData: BrandLead[] = [
     "priority": "Tier 2: High Fit",
     "subject": "US/UK Tech & Setup Creator Roster for Jawa.gg",
     "emailBody": "Hi Jawa.gg Partnerships Team,\n\nOur team saw your recent YouTube sponsorship (ScatterVolt & Fluxphy 2026 PC build features). It was a super clean fit for PC gaming and budget builds audiences.\n\nI run HiQfluence, an influencer agency working directly with vetted US and UK YouTube creators in the desk-setup, PC build, and tech niche (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we can send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "LinkedIn Outreach"
+    "status": "LinkedIn Outreach",
+    "phone": "—"
   },
   {
     "id": 25,
@@ -662,20 +687,22 @@ export const techBrandLeadsData: BrandLead[] = [
     "priority": "Tier 2: High Fit",
     "subject": "US/UK Tech & Setup Creator Roster for Newegg",
     "emailBody": "Hi Newegg Partnerships Team,\n\nOur team saw your recent YouTube sponsorship (ScatterVolt Dec 2026 & Toasty Bros features). It was a super clean fit for PC building and hardware audiences.\n\nI run HiQfluence, an influencer agency working directly with vetted US and UK YouTube creators in the desk-setup, PC build, and tech niche (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we can send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Portal Application"
+    "status": "Portal Application",
+    "phone": "+1 (626) 271-1420 (HQ · City of Industry, CA)"
   },
   {
     "id": 26,
     "brand": "INIU",
     "vertical": "Portable Power Banks & Chargers",
     "evidence": "Josh Fenn (Dec 10, 2026), Zollotech (Dec 2026), Fluxphy (Pocket Rocket P50)",
-    "decisionMakers": "• YouTube Partnerships Team (yt.collabs@iniu.tech)\n• Shenshen — Media Partnerships\n• Lessar — FB/IG | Aimee — TikTok | Scarlett — Amazon\n• Estelle — Retail/Wholesale | Gloria — Affiliate (Awin)\n• Phone Desk (Mon–Fri 9AM–6PM): US +1 606-220-6170 | CA +1 289-814-3336 | UK +44 1604-343-123 | DE +49 800-000-7100",
+    "decisionMakers": "• YouTube Partnerships Team (yt.collabs@iniu.tech)\n• Shenshen — Media Partnerships\n• Lessar — Facebook / Instagram | Aimee — TikTok\n• Scarlett — Amazon | Estelle — Retail/Wholesale | Gloria — Awin Affiliate",
     "linkedinSearchUrl": "https://www.linkedin.com/search/results/people/?keywords=INIU%20Influencer%20Marketing%20OR%20PR%20OR%20Partnerships",
     "contact": "yt.collabs@iniu.tech\nshenshen.pr@iniu.tech\nlessar@iniu.tech\naimee.marketing@iniu.tech\nscarlett@iniu.tech\nestelle.iniu.service@iniu.shop\ngloria@iniu.tech",
     "priority": "Tier 2: High Fit",
     "subject": "US/UK Tech & Setup Creator Roster for INIU",
     "emailBody": "Hi INIU Partnerships Team,\n\nOur team saw your recent YouTube sponsorship (Josh Fenn, Zollotech & Fluxphy Dec 2026 spots). It was a super clean fit for EDC, mobile tech, and desk setup audiences.\n\nI run HiQfluence, an influencer agency working directly with vetted US and UK YouTube creators in the desk-setup, PC build, and tech niche (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we can send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Portal Application"
+    "status": "Portal Application",
+    "phone": "US: +1 606-220-6170 (Mon–Fri 9AM–6PM ET)\nCA: +1 289-814-3336 (ET)\nUK: +44 1604-343-123 (BT)\nDE: +49 800-000-7100 (Berlin)"
   },
   {
     "id": 27,
@@ -688,7 +715,8 @@ export const techBrandLeadsData: BrandLead[] = [
     "priority": "Tier 2: High Fit",
     "subject": "US/UK Tech & Setup Creator Roster for TORRAS",
     "emailBody": "Hi TORRAS Partnerships Team,\n\nOur team saw your recent YouTube sponsorship (Work From Hype Flexline Charger spot). It was a super clean fit for desk setup and Apple accessories audiences.\n\nI run HiQfluence, an influencer agency working directly with vetted US and UK YouTube creators in the desk-setup, PC build, and tech niche (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we can send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Portal Application"
+    "status": "Portal Application",
+    "phone": "—"
   },
   {
     "id": 28,
@@ -701,7 +729,8 @@ export const techBrandLeadsData: BrandLead[] = [
     "priority": "Tier 2: High Fit",
     "subject": "US/UK Tech & Setup Creator Roster for ESR",
     "emailBody": "Hi ESR Partnerships Team,\n\nOur team saw your recent YouTube sponsorship (Andrew Clare & Patrick Rambles spots). It was a super clean fit for Apple and desk setup audiences.\n\nI run HiQfluence, an influencer agency working directly with vetted US and UK YouTube creators in the desk-setup, PC build, and tech niche (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we can send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Portal Application"
+    "status": "Portal Application",
+    "phone": "—"
   },
   {
     "id": 29,
@@ -714,7 +743,8 @@ export const techBrandLeadsData: BrandLead[] = [
     "priority": "Tier 2: High Fit",
     "subject": "US/UK Tech & Setup Creator Roster for Hinomi",
     "emailBody": "Hi Hinomi Partnerships Team,\n\nOur team saw your recent YouTube sponsorship (Andrew Clare ergonomic chair feature). It was a super clean fit for WFH and ergonomic desk setup audiences.\n\nI run HiQfluence, an influencer agency working directly with vetted US and UK YouTube creators in the desk-setup, PC build, and tech niche (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we can send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Ready to Pitch"
+    "status": "Ready to Pitch",
+    "phone": "—"
   },
   {
     "id": 30,
@@ -727,7 +757,8 @@ export const techBrandLeadsData: BrandLead[] = [
     "priority": "Tier 2: High Fit",
     "subject": "US/UK Tech & Setup Creator Roster for Anthros",
     "emailBody": "Hi Anthros Partnerships Team,\n\nOur team saw your recent YouTube sponsorship (BigE Sep 2026 home office setup spot). It was a super clean fit for WFH and ergonomic chair audiences.\n\nI run HiQfluence, an influencer agency working directly with vetted US and UK YouTube creators in the desk-setup, PC build, and tech niche (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we can send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Ready to Pitch"
+    "status": "Ready to Pitch",
+    "phone": "—"
   },
   {
     "id": 31,
@@ -740,7 +771,8 @@ export const techBrandLeadsData: BrandLead[] = [
     "priority": "Tier 2: High Fit",
     "subject": "US/UK Tech & Setup Creator Roster for Vernal Desks",
     "emailBody": "Hi Vernal Desks Partnerships Team,\n\nOur team saw your recent YouTube sponsorship (Nick Beckett Dec 2026 desk rebuild). It was a super clean fit for home office and standing desk audiences.\n\nI run HiQfluence, an influencer agency working directly with vetted US and UK YouTube creators in the desk-setup, PC build, and tech niche (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we can send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Ready to Pitch"
+    "status": "Ready to Pitch",
+    "phone": "—"
   },
   {
     "id": 32,
@@ -753,7 +785,8 @@ export const techBrandLeadsData: BrandLead[] = [
     "priority": "Tier 2: High Fit",
     "subject": "US/UK Tech & Setup Creator Roster for Phanteks",
     "emailBody": "Hi Phanteks Partnerships Team,\n\nOur team saw your recent YouTube sponsorship (TechSource, ScatterVolt & Hardware Canucks EX5/EX6 builds). It was a super clean fit for PC building and hardware audiences.\n\nI run HiQfluence, an influencer agency working directly with vetted US and UK YouTube creators in the desk-setup, PC build, and tech niche (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we can send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "LinkedIn Outreach"
+    "status": "LinkedIn Outreach",
+    "phone": "—"
   },
   {
     "id": 33,
@@ -766,7 +799,8 @@ export const techBrandLeadsData: BrandLead[] = [
     "priority": "Tier 2: High Fit",
     "subject": "US/UK Tech & Setup Creator Roster for KTC",
     "emailBody": "Hi KTC Partnerships Team,\n\nOur team saw your recent YouTube sponsorship (Toasty Bros Dec 12 H27E6S monitor spot). It was a super clean fit for PC gaming and monitor review audiences.\n\nI run HiQfluence, an influencer agency working directly with vetted US and UK YouTube creators in the desk-setup, PC build, and tech niche (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we can send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "LinkedIn Outreach"
+    "status": "LinkedIn Outreach",
+    "phone": "—"
   },
   {
     "id": 34,
@@ -779,7 +813,8 @@ export const techBrandLeadsData: BrandLead[] = [
     "priority": "Tier 1: Fast Reply",
     "subject": "US/UK Tech & Setup Creator Roster for Private Internet Access",
     "emailBody": "Hi Private Internet Access Partnerships Team,\n\nOur team saw your recent YouTube sponsorship (Linus Tech Tips recurring spots). It was a super clean fit for tech, privacy, and PC setup audiences.\n\nI run HiQfluence, an influencer agency working directly with vetted US and UK YouTube creators in the desk-setup, PC build, and tech niche (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we can send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Portal Application"
+    "status": "Portal Application",
+    "phone": "—"
   },
   {
     "id": 35,
@@ -792,7 +827,8 @@ export const techBrandLeadsData: BrandLead[] = [
     "priority": "Tier 2: Enterprise",
     "subject": "US/UK Tech & Setup Creator Roster for MSI",
     "emailBody": "Hi MSI Partnerships Team,\n\nOur team saw your recent YouTube sponsorship (LTT Prestige Flip AI+ laptop spots). It was a super clean fit for PC gaming and tech review audiences.\n\nI run HiQfluence, an influencer agency working directly with vetted US and UK YouTube creators in the desk-setup, PC build, and tech niche (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we can send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "LinkedIn Outreach"
+    "status": "LinkedIn Outreach",
+    "phone": "+1 (626) 271-1004 (Components · PST)\n+1 (888) 796-2664 (US Store)"
   },
   {
     "id": 36,
@@ -805,7 +841,8 @@ export const techBrandLeadsData: BrandLead[] = [
     "priority": "Tier 2: Enterprise",
     "subject": "US/UK Tech & Setup Creator Roster for Samsung",
     "emailBody": "Hi Samsung Partnerships Team,\n\nOur team saw your recent YouTube sponsorship (ScatterVolt 9100 Pro & BadSeed Tech spots). It was a super clean fit for PC hardware and mobile tech audiences.\n\nI run HiQfluence, an influencer agency working directly with vetted US and UK YouTube creators in the desk-setup, PC build, and tech niche (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we can send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "LinkedIn Outreach"
+    "status": "LinkedIn Outreach",
+    "phone": "+1 (800) 726-7864 (1-800-SAMSUNG · NJ HQ)"
   },
   {
     "id": 37,
@@ -818,7 +855,8 @@ export const techBrandLeadsData: BrandLead[] = [
     "priority": "Tier 2: Enterprise",
     "subject": "US/UK Tech & Setup Creator Roster for Intel",
     "emailBody": "Hi Intel Partnerships Team,\n\nOur team saw your recent YouTube sponsorship (ScatterVolt 2026 PC build content). It was a super clean fit for US & UK PC gaming and tech audiences.\n\nI run HiQfluence, an influencer agency working directly with vetted US and UK YouTube creators in the desk-setup, PC build, and tech niche (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we can send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "LinkedIn Outreach"
+    "status": "LinkedIn Outreach",
+    "phone": "+1 (408) 765-8080 (Corporate HQ · Santa Clara, CA)"
   },
   {
     "id": 38,
@@ -831,7 +869,8 @@ export const techBrandLeadsData: BrandLead[] = [
     "priority": "Tier 1: Fast Reply",
     "subject": "US/UK Creator Roster for Deltahub",
     "emailBody": "Hi Deltahub Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (4x LTT integrations) and it looks like a strong fit for desk setup and ergonomic WFH audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Ready to Pitch"
+    "status": "Ready to Pitch",
+    "phone": "—"
   },
   {
     "id": 39,
@@ -844,7 +883,8 @@ export const techBrandLeadsData: BrandLead[] = [
     "priority": "Tier 1: Fast Reply",
     "subject": "US/UK Creator Roster for Maono",
     "emailBody": "Hi Maono Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (Patrick Rambles & Toasty Bros spots) and it looks like a strong fit for desk setup and streaming audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Ready to Pitch"
+    "status": "Ready to Pitch",
+    "phone": "—"
   },
   {
     "id": 40,
@@ -857,7 +897,8 @@ export const techBrandLeadsData: BrandLead[] = [
     "priority": "Tier 1: Fast Reply",
     "subject": "US/UK Creator Roster for Vessi",
     "emailBody": "Hi Vessi Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (22x LTT integrations in 2026) and it looks like a strong fit for tech and lifestyle audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Portal Application"
+    "status": "Portal Application",
+    "phone": "Digital Only (support@vessi.com / Live Chat)"
   },
   {
     "id": 41,
@@ -870,7 +911,8 @@ export const techBrandLeadsData: BrandLead[] = [
     "priority": "Tier 1: Fast Reply",
     "subject": "US/UK Creator Roster for DeleteMe",
     "emailBody": "Hi DeleteMe Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (13x LTT integrations in 2026) and it looks like a strong fit for tech and privacy audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Portal Application"
+    "status": "Portal Application",
+    "phone": "+1 (833) 335-3836 (Boston, MA)"
   },
   {
     "id": 42,
@@ -883,7 +925,8 @@ export const techBrandLeadsData: BrandLead[] = [
     "priority": "Tier 1: Fast Reply",
     "subject": "US/UK Creator Roster for ExpressVPN",
     "emailBody": "Hi ExpressVPN Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (3x TechSource spots) and it looks like a strong fit for PC gaming and tech audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Portal Application"
+    "status": "Portal Application",
+    "phone": "—"
   },
   {
     "id": 43,
@@ -896,7 +939,8 @@ export const techBrandLeadsData: BrandLead[] = [
     "priority": "Tier 1: Fast Reply",
     "subject": "US/UK Creator Roster for Squarespace",
     "emailBody": "Hi Squarespace Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (20x LTT & top travel channels) and it looks like a strong fit for tech and creator business audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Portal Application"
+    "status": "Portal Application",
+    "phone": "+1 (646) 580-3456 (NYC HQ)"
   },
   {
     "id": 44,
@@ -909,7 +953,8 @@ export const techBrandLeadsData: BrandLead[] = [
     "priority": "Tier 1: Fast Reply",
     "subject": "US/UK Creator Roster for Opera GX",
     "emailBody": "Hi Opera GX Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (Toasty Bros, Glarses & Work From Hype) and it looks like a strong fit for PC gaming and desk setup audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "LinkedIn Outreach"
+    "status": "LinkedIn Outreach",
+    "phone": "—"
   },
   {
     "id": 45,
@@ -922,7 +967,8 @@ export const techBrandLeadsData: BrandLead[] = [
     "priority": "Tier 2: High Fit",
     "subject": "US/UK Creator Roster for Tello",
     "emailBody": "Hi Tello Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (7x LTT spots in 2026) and it looks like a strong fit for budget tech and US consumers audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Portal Application"
+    "status": "Portal Application",
+    "phone": "Digital Only (24/7 Portal / Chat)"
   },
   {
     "id": 46,
@@ -935,7 +981,8 @@ export const techBrandLeadsData: BrandLead[] = [
     "priority": "Tier 2: High Fit",
     "subject": "US/UK Creator Roster for Wispr Flow",
     "emailBody": "Hi Wispr Flow Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (3x LTT integrations) and it looks like a strong fit for productivity and WFH tech audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "LinkedIn Outreach"
+    "status": "LinkedIn Outreach",
+    "phone": "—"
   },
   {
     "id": 47,
@@ -948,7 +995,8 @@ export const techBrandLeadsData: BrandLead[] = [
     "priority": "Tier 1: Fast Reply",
     "subject": "US/UK Creator Roster for LiberNovo",
     "emailBody": "Hi LiberNovo Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (Ahnestly, Canoopsy, Josh Fenn & Work From Hype) and it looks like a strong fit for ergonomic WFH and desk setup audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Ready to Pitch"
+    "status": "Ready to Pitch",
+    "phone": "—"
   },
   {
     "id": 48,
@@ -961,7 +1009,8 @@ export const techBrandLeadsData: BrandLead[] = [
     "priority": "Tier 2: High Fit",
     "subject": "US/UK Creator Roster for Paperlike",
     "emailBody": "Hi Paperlike Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (Andrew Clare, Zollotech & Christopher Lawley) and it looks like a strong fit for Apple and hybrid desk audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Portal Application"
+    "status": "Portal Application",
+    "phone": "—"
   }
 ];
 
@@ -977,7 +1026,8 @@ export const travelBrandLeadsData: BrandLead[] = [
     "priority": "Tier 1: Fast Reply",
     "subject": "US/UK Creator Roster for Saily",
     "emailBody": "Hi Saily Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (11 travel creators (21 videos) + LTT) and it looks like a strong fit for international travel and tech audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Portal Application"
+    "status": "Portal Application",
+    "phone": "—"
   },
   {
     "id": 2,
@@ -990,7 +1040,8 @@ export const travelBrandLeadsData: BrandLead[] = [
     "priority": "Tier 1: Fast Reply",
     "subject": "US/UK Creator Roster for Surfshark",
     "emailBody": "Hi Surfshark Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (10 travel creators (43 videos)) and it looks like a strong fit for US/Canada international travel audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Ready to Pitch"
+    "status": "Ready to Pitch",
+    "phone": "—"
   },
   {
     "id": 3,
@@ -1003,7 +1054,8 @@ export const travelBrandLeadsData: BrandLead[] = [
     "priority": "Tier 1: Fast Reply",
     "subject": "US/UK Creator Roster for Incogni",
     "emailBody": "Hi Incogni Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (10 travel & 3 tech creators (38 videos)) and it looks like a strong fit for travel and digital privacy audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Ready to Pitch"
+    "status": "Ready to Pitch",
+    "phone": "—"
   },
   {
     "id": 4,
@@ -1016,7 +1068,8 @@ export const travelBrandLeadsData: BrandLead[] = [
     "priority": "Tier 1: Fast Reply",
     "subject": "US/UK Creator Roster for BetterHelp",
     "emailBody": "Hi BetterHelp Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (17 travel creators (59 videos)) and it looks like a strong fit for travel documentary and lifestyle audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Ready to Pitch"
+    "status": "Ready to Pitch",
+    "phone": "—"
   },
   {
     "id": 5,
@@ -1029,7 +1082,8 @@ export const travelBrandLeadsData: BrandLead[] = [
     "priority": "Tier 1: Fast Reply",
     "subject": "US/UK Creator Roster for Aura Frames",
     "emailBody": "Hi Aura Frames Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (20 videos across Trent & Allie, TimTracker, Ordinary Adventures) and it looks like a strong fit for family and travel vlog audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Ready to Pitch"
+    "status": "Ready to Pitch",
+    "phone": "+1 (646) 630-7237\n+1 (833) 552-2123"
   },
   {
     "id": 6,
@@ -1042,7 +1096,8 @@ export const travelBrandLeadsData: BrandLead[] = [
     "priority": "Tier 1: Fast Reply",
     "subject": "US/UK Creator Roster for Bombas",
     "emailBody": "Hi Bombas Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (Discover Connection, Sailing Uma & Ordinary Adventures) and it looks like a strong fit for travel and adventure audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Ready to Pitch"
+    "status": "Ready to Pitch",
+    "phone": "+1 (800) 314-0980 (US Line)"
   },
   {
     "id": 7,
@@ -1055,7 +1110,8 @@ export const travelBrandLeadsData: BrandLead[] = [
     "priority": "Tier 1: Fast Reply",
     "subject": "US/UK Creator Roster for SURI",
     "emailBody": "Hi SURI Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (Through My Lens, Endless Adventure & Trent & Allie) and it looks like a strong fit for US travel and packing audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Ready to Pitch"
+    "status": "Ready to Pitch",
+    "phone": "—"
   },
   {
     "id": 8,
@@ -1068,7 +1124,8 @@ export const travelBrandLeadsData: BrandLead[] = [
     "priority": "Tier 1: Fast Reply",
     "subject": "US/UK Creator Roster for Airalo",
     "emailBody": "Hi Airalo Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (Mike Okay & Yes Theory (13 videos)) and it looks like a strong fit for international backpacking and travel audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Ready to Pitch"
+    "status": "Ready to Pitch",
+    "phone": "—"
   },
   {
     "id": 9,
@@ -1081,7 +1138,8 @@ export const travelBrandLeadsData: BrandLead[] = [
     "priority": "Tier 1: Fast Reply",
     "subject": "US/UK Creator Roster for Jackery",
     "emailBody": "Hi Jackery Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (Jim Baird, Greg Ovens & Through My Lens) and it looks like a strong fit for overland, camping, and RV audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Ready to Pitch"
+    "status": "Ready to Pitch",
+    "phone": "+1 (888) 502-2236 (US & Canada · PST)"
   },
   {
     "id": 10,
@@ -1094,7 +1152,8 @@ export const travelBrandLeadsData: BrandLead[] = [
     "priority": "Tier 1: Fast Reply",
     "subject": "US/UK Creator Roster for EcoFlow",
     "emailBody": "Hi EcoFlow Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (The Chrome Project vanlife campaign) and it looks like a strong fit for North America vanlife and off-grid audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Ready to Pitch"
+    "status": "Ready to Pitch",
+    "phone": "+1 (800) 368-8604 (US · Mon–Fri 9AM–7PM EST)"
   },
   {
     "id": 11,
@@ -1107,7 +1166,8 @@ export const travelBrandLeadsData: BrandLead[] = [
     "priority": "Tier 1: Fast Reply",
     "subject": "US/UK Creator Roster for Monarch Money",
     "emailBody": "Hi Monarch Money Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (5 travel creators (16 videos)) and it looks like a strong fit for US lifestyle and travel audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Ready to Pitch"
+    "status": "Ready to Pitch",
+    "phone": "Digital Only (Help Center / support@monarchmoney.com)"
   },
   {
     "id": 12,
@@ -1120,7 +1180,8 @@ export const travelBrandLeadsData: BrandLead[] = [
     "priority": "Tier 1: Fast Reply",
     "subject": "US/UK Creator Roster for Zocdoc",
     "emailBody": "Hi Zocdoc Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (5 travel creators (13 videos)) and it looks like a strong fit for US lifestyle and adventure audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Ready to Pitch"
+    "status": "Ready to Pitch",
+    "phone": "+1 (855) 962-3621 (Patient)\n+1 (866) 962-3621 (Provider)"
   },
   {
     "id": 13,
@@ -1133,7 +1194,8 @@ export const travelBrandLeadsData: BrandLead[] = [
     "priority": "Tier 1: Fast Reply",
     "subject": "US/UK Creator Roster for Ground News",
     "emailBody": "Hi Ground News Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (Johnny Harris, Mike Okay, Sabbatical & Peter Santenello) and it looks like a strong fit for travel documentary audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Portal Application"
+    "status": "Portal Application",
+    "phone": "+1 (866) 471-9181 (North America · Kitchener, ON)"
   },
   {
     "id": 14,
@@ -1146,7 +1208,8 @@ export const travelBrandLeadsData: BrandLead[] = [
     "priority": "Tier 1: Fast Reply",
     "subject": "US/UK Creator Roster for Holafly",
     "emailBody": "Hi Holafly Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (Drew Binsky, DownieLive & Endless Adventure) and it looks like a strong fit for international travel audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Ready to Pitch"
+    "status": "Ready to Pitch",
+    "phone": "—"
   },
   {
     "id": 15,
@@ -1159,7 +1222,8 @@ export const travelBrandLeadsData: BrandLead[] = [
     "priority": "Tier 2: High Fit",
     "subject": "US/UK Creator Roster for Unbound Merino",
     "emailBody": "Hi Unbound Merino Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (Strictly Dumpling, Endless Adventure & Through My Lens) and it looks like a strong fit for carry-on travel audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Portal Application"
+    "status": "Portal Application",
+    "phone": "—"
   },
   {
     "id": 16,
@@ -1172,7 +1236,8 @@ export const travelBrandLeadsData: BrandLead[] = [
     "priority": "Tier 2: High Fit",
     "subject": "US/UK Creator Roster for LMNT",
     "emailBody": "Hi LMNT Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (Lexie Limitless, RyanTwomey & Through My Lens (12 videos)) and it looks like a strong fit for outdoor and road travel audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Portal Application"
+    "status": "Portal Application",
+    "phone": "Digital Only (hello@drinklmnt.com / Live Chat)"
   },
   {
     "id": 17,
@@ -1185,7 +1250,8 @@ export const travelBrandLeadsData: BrandLead[] = [
     "priority": "Tier 2: Enterprise",
     "subject": "US/UK Creator Roster for Revolut",
     "emailBody": "Hi Revolut Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (7 international travel creators (11 videos)) and it looks like a strong fit for global travel audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "LinkedIn Outreach"
+    "status": "LinkedIn Outreach",
+    "phone": "+1 (844) 744-3512 (US Card Line · UK London In-App)"
   },
   {
     "id": 18,
@@ -1198,6 +1264,7 @@ export const travelBrandLeadsData: BrandLead[] = [
     "priority": "Tier 2: High Fit",
     "subject": "US/UK Creator Roster for BLUETTI",
     "emailBody": "Hi BLUETTI Partnerships Team,\n\nOur team spotted your active YouTube sponsorships (Work Less Enjoy Life More truck camper spot) and it looks like a strong fit for RV and overlanding audiences.\n\nI run HiQfluence, working directly with vetted US and UK YouTube creators (25K–500K+ views per video). If you’re planning Q1 2027 creator campaigns, we’d love to send a tailored shortlist with audience demos and rates.\n\nWho is the best person on your team to share this roster with?\n\nBest,\nAdil Imteyaz",
-    "status": "Portal Application"
+    "status": "Portal Application",
+    "phone": "Digital Only (service@bluettipower.com / Portal)"
   }
 ];

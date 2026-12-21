@@ -26,12 +26,12 @@ type SheetTab =
   | "raw-api";
 
 const SHEET_TABS: Array<{ id: SheetTab; label: string; count: string }> = [
+  { id: "tech-brands", label: "Tech & Desk Brand Leads", count: String(techBrandLeadsData.length) },
+  { id: "travel-brands", label: "Travel Brand Leads", count: String(travelBrandLeadsData.length) },
   { id: "new-travel", label: "New Travel · 4 View Tiers", count: String(newTravelCreatorsData.length) },
   { id: "tech-lineup", label: "Tech Lineup · 50K–100K", count: String(techLineupData.length) },
   { id: "travel-creators", label: "Travel Niche · Old 70", count: String(creatorsData.length) },
   { id: "protoarc-creators", label: "ProtoArc Sheet", count: String(protoarcCreatorsData.length) },
-  { id: "tech-brands", label: "Tech & Desk Brand Leads", count: String(techBrandLeadsData.length) },
-  { id: "travel-brands", label: "Travel Brand Leads", count: String(travelBrandLeadsData.length) },
   { id: "tech5-audit", label: "5 Tech Channels Audit", count: String(tech5AuditData.length) },
   { id: "raw-api", label: "Raw YouTube API Scraping", count: String(rawApiEvidenceData.length) },
 ];
@@ -61,6 +61,9 @@ type ModalPreview = {
   title: string;
   subtitle: string;
   contact: string;
+  phone?: string;
+  team?: string;
+  evidence?: string;
   subject: string;
   body: string;
   followUpEmail?: string;
@@ -68,7 +71,7 @@ type ModalPreview = {
 };
 
 export function BrandSheetsClient() {
-  const [tab, setTab] = useState<SheetTab>("new-travel");
+  const [tab, setTab] = useState<SheetTab>("tech-brands");
   const [search, setSearch] = useState("");
   const [nicheFilter, setNicheFilter] = useState("All");
   const [bandOrTier, setBandOrTier] = useState("All");
@@ -76,6 +79,7 @@ export function BrandSheetsClient() {
   const [brandTargetFilter, setBrandTargetFilter] = useState("All");
   const [onlyDirectEmail, setOnlyDirectEmail] = useState(false);
   const [onlyHasIg, setOnlyHasIg] = useState(false);
+  const [onlyHasPhone, setOnlyHasPhone] = useState(false);
 
   // Raw API specific filters
   const [rawDataset, setRawDataset] = useState<
@@ -97,6 +101,7 @@ export function BrandSheetsClient() {
     setBrandTargetFilter("All");
     setOnlyDirectEmail(false);
     setOnlyHasIg(false);
+    setOnlyHasPhone(false);
     setRawDataset("All");
     setRawSignal("All");
     setRawCreatorFilter("All");
@@ -210,16 +215,18 @@ export function BrandSheetsClient() {
       if (bandOrTier !== "All" && !b.priority.startsWith(bandOrTier)) return false;
       if (uploaderOrStatus !== "All" && b.status !== uploaderOrStatus) return false;
       if (onlyDirectEmail && !extractPrimaryEmail(b.contact)) return false;
+      if (onlyHasPhone && (!b.phone || b.phone === "—" || b.phone.startsWith("Digital Only"))) return false;
       if (!q) return true;
       return (
         b.brand.toLowerCase().includes(q) ||
         b.vertical.toLowerCase().includes(q) ||
         b.evidence.toLowerCase().includes(q) ||
         b.decisionMakers.toLowerCase().includes(q) ||
-        b.contact.toLowerCase().includes(q)
+        b.contact.toLowerCase().includes(q) ||
+        (b.phone || "").toLowerCase().includes(q)
       );
     });
-  }, [tab, search, nicheFilter, bandOrTier, uploaderOrStatus, onlyDirectEmail]);
+  }, [tab, search, nicheFilter, bandOrTier, uploaderOrStatus, onlyDirectEmail, onlyHasPhone]);
 
   const filteredTech5 = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -266,10 +273,10 @@ export function BrandSheetsClient() {
     } else if (tab === "tech-brands" || tab === "travel-brands") {
       downloadCsv(
         tab === "travel-brands" ? "Travel_Brand_Leads.csv" : "Tech_Desk_Brand_Leads.csv",
-        ["#", "Brand", "Vertical", "Sponsored Creators", "Decision-Makers", "LinkedIn", "Email / Portal", "Priority", "Subject", "Pitch", "Status"],
+        ["#", "Brand", "Vertical", "Sponsored Creators", "Marketing Team / Decision-Makers", "LinkedIn", "Email / Portal", "Phone Number(s)", "Priority", "Subject", "Pitch", "Status"],
         filteredBrands.map((b) => [
           b.id, b.brand, b.vertical, b.evidence, b.decisionMakers,
-          b.linkedinSearchUrl, b.contact, b.priority, b.subject, b.emailBody, b.status,
+          b.linkedinSearchUrl, b.contact, b.phone || "—", b.priority, b.subject, b.emailBody, b.status,
         ]),
       );
     } else if (tab === "protoarc-creators" || tab === "travel-creators" || tab === "new-travel") {
@@ -596,7 +603,7 @@ export function BrandSheetsClient() {
                   <option value="LinkedIn Outreach">LinkedIn Outreach</option>
                 </select>
               </div>
-              <div className="flex items-end md:col-span-2">
+              <div className="flex flex-wrap items-end gap-3 md:col-span-2">
                 <label className="flex cursor-pointer items-center gap-1.5 py-2 text-xs text-ink">
                   <input
                     type="checkbox"
@@ -604,7 +611,16 @@ export function BrandSheetsClient() {
                     onChange={(e) => setOnlyDirectEmail(e.target.checked)}
                     className="size-4 accent-ink"
                   />
-                  Direct Email Only
+                  Email
+                </label>
+                <label className="flex cursor-pointer items-center gap-1.5 py-2 text-xs text-ink">
+                  <input
+                    type="checkbox"
+                    checked={onlyHasPhone}
+                    onChange={(e) => setOnlyHasPhone(e.target.checked)}
+                    className="size-4 accent-ink"
+                  />
+                  Has Phone
                 </label>
               </div>
             </>
@@ -1005,10 +1021,11 @@ export function BrandSheetsClient() {
                   <th className="w-12 px-3 py-3 font-medium">#</th>
                   <th className="w-40 px-3 py-3 font-medium">Sponsor Brand</th>
                   <th className="w-40 px-3 py-3 font-medium">Category / Vertical</th>
-                  <th className="w-72 px-3 py-3 font-medium">Sponsored Creators &amp; Evidence</th>
-                  <th className="w-64 px-3 py-3 font-medium">LinkedIn Decision-Makers</th>
+                  <th className="w-72 px-3 py-3 font-medium">Who Sponsors This Brand (Creators)</th>
+                  <th className="w-72 px-3 py-3 font-medium">Marketing Team &amp; Decision-Makers</th>
                   <th className="w-32 px-3 py-3 font-medium">LinkedIn Search</th>
                   <th className="w-56 px-3 py-3 font-medium">Official Email / Portal</th>
+                  <th className="w-56 px-3 py-3 font-medium">Phone Desk</th>
                   <th className="w-32 px-3 py-3 font-medium">Priority</th>
                   <th className="w-56 px-3 py-3 font-medium">Agency Pitch Subject</th>
                   <th className="w-32 px-3 py-3 font-medium">Status</th>
@@ -1043,6 +1060,9 @@ export function BrandSheetsClient() {
                       <td className="whitespace-pre-line break-all px-3 py-3 text-ink">
                         {b.contact}
                       </td>
+                      <td className="whitespace-pre-line px-3 py-3 font-mono text-[0.72rem] leading-relaxed text-ink">
+                        {b.phone || "—"}
+                      </td>
                       <td className="px-3 py-3">
                         <span
                           className={`inline-block rounded-full px-2.5 py-0.5 text-[0.68rem] font-medium ${
@@ -1065,13 +1085,16 @@ export function BrandSheetsClient() {
                                 title: b.brand,
                                 subtitle: `${b.vertical} · ${b.priority}`,
                                 contact: b.contact,
+                                phone: b.phone,
+                                team: b.decisionMakers,
+                                evidence: b.evidence,
                                 subject: b.subject,
                                 body: b.emailBody,
                               })
                             }
                             className="rounded-full bg-ink px-2.5 py-1 text-[0.7rem] font-medium text-paper hover:bg-ink/85"
                           >
-                            View Pitch
+                            Team &amp; Pitch
                           </button>
                           {email ? (
                             <a
@@ -1227,6 +1250,11 @@ export function BrandSheetsClient() {
                 <p className="eyebrow text-slate">{preview.subtitle}</p>
                 <h3 className="display mt-1.5 text-2xl text-ink">{preview.title}</h3>
                 <p className="mt-1 break-all text-xs text-slate">To: {preview.contact}</p>
+                {preview.phone && preview.phone !== "—" ? (
+                  <p className="mt-1 whitespace-pre-line font-mono text-xs text-ink">
+                    Phone: {preview.phone}
+                  </p>
+                ) : null}
               </div>
               <button
                 type="button"
@@ -1280,6 +1308,30 @@ export function BrandSheetsClient() {
             ) : null}
 
             <div className="mt-4 space-y-3">
+              {preview.team || preview.evidence ? (
+                <div className="grid gap-3 rounded-xl border border-ink/10 bg-paper-2/30 p-3.5 text-xs sm:grid-cols-2">
+                  {preview.team ? (
+                    <div>
+                      <p className="font-semibold uppercase tracking-[0.08em] text-slate">
+                        Marketing Team
+                      </p>
+                      <p className="mt-1 whitespace-pre-line leading-relaxed text-ink">
+                        {preview.team}
+                      </p>
+                    </div>
+                  ) : null}
+                  {preview.evidence ? (
+                    <div>
+                      <p className="font-semibold uppercase tracking-[0.08em] text-slate">
+                        Sponsored Creators / Proof
+                      </p>
+                      <p className="mt-1 leading-relaxed text-ink/85">
+                        {preview.evidence}
+                      </p>
+                    </div>
+                  ) : null}
+                </div>
+              ) : null}
               {modalTab === "initial" ? (
                 <div className="flex items-center justify-between gap-2 rounded-xl border border-ink/10 bg-paper-2/40 px-3.5 py-2.5 text-xs">
                   <span>
