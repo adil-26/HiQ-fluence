@@ -12,10 +12,15 @@ import {
   type BrandLead,
 } from "@/lib/brand-leads-data";
 import { rawApiEvidenceData } from "@/lib/raw-api-evidence";
+import {
+  animationCreatorsData,
+  type AnimationCreatorLead,
+} from "@/lib/animation-creators-data";
 import { extractPrimaryEmail } from "@/lib/pitch-builder";
 import { ArrowUpRight, Check } from "@/components/icons";
 
 type SheetTab =
+  | "anim-creators"
   | "tech-lineup"
   | "new-travel"
   | "travel-creators"
@@ -26,6 +31,7 @@ type SheetTab =
   | "raw-api";
 
 const SHEET_TABS: Array<{ id: SheetTab; label: string; count: string }> = [
+  { id: "anim-creators", label: "Animation Creators · YT+TT+IG", count: String(animationCreatorsData.length) },
   { id: "tech-brands", label: "Tech & Desk Brand Leads", count: String(techBrandLeadsData.length) },
   { id: "travel-brands", label: "Travel Brand Leads", count: String(travelBrandLeadsData.length) },
   { id: "new-travel", label: "New Travel · 4 View Tiers", count: String(newTravelCreatorsData.length) },
@@ -71,7 +77,7 @@ type ModalPreview = {
 };
 
 export function BrandSheetsClient() {
-  const [tab, setTab] = useState<SheetTab>("tech-brands");
+  const [tab, setTab] = useState<SheetTab>("anim-creators");
   const [search, setSearch] = useState("");
   const [nicheFilter, setNicheFilter] = useState("All");
   const [bandOrTier, setBandOrTier] = useState("All");
@@ -142,6 +148,30 @@ export function BrandSheetsClient() {
     const src = tab === "travel-brands" ? travelBrandLeadsData : techBrandLeadsData;
     return ["All", ...Array.from(new Set(src.map((b) => b.vertical)))];
   }, [tab]);
+
+  const animNiches = useMemo(
+    () => ["All", ...Array.from(new Set(animationCreatorsData.map((a) => a.niche)))],
+    [],
+  );
+
+  const filteredAnimCreators: AnimationCreatorLead[] = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return animationCreatorsData.filter((a) => {
+      if (nicheFilter !== "All" && a.niche !== nicheFilter) return false;
+      if (bandOrTier !== "All" && !a.formatMatch.toLowerCase().includes(bandOrTier.toLowerCase())) {
+        return false;
+      }
+      if (!q) return true;
+      return (
+        a.creator.toLowerCase().includes(q) ||
+        a.niche.toLowerCase().includes(q) ||
+        a.tiktokHandle.toLowerCase().includes(q) ||
+        a.instagramHandle.toLowerCase().includes(q) ||
+        a.email.toLowerCase().includes(q) ||
+        a.formatMatch.toLowerCase().includes(q)
+      );
+    });
+  }, [search, nicheFilter, bandOrTier]);
 
   const rawCreatorsList = useMemo(() => {
     const src =
@@ -256,7 +286,20 @@ export function BrandSheetsClient() {
   }, [rawDataset, rawSignal, rawCreatorFilter, search]);
 
   function handleExportCsv() {
-    if (tab === "tech-lineup") {
+    if (tab === "anim-creators") {
+      downloadCsv(
+        "HiQfluence_Animation_Creators_YT_TT_IG.csv",
+        [
+          "#", "Creator", "Content Niche", "YouTube Scale", "YouTube Channel",
+          "TikTok Handle", "Instagram Handle", "Verified Collab Email",
+          "Best Animation Format Match", "Ready First 2 Free Pitch",
+        ],
+        filteredAnimCreators.map((a) => [
+          a.id, a.creator, a.niche, a.scale, a.youtubeUrl,
+          a.tiktokHandle, a.instagramHandle, a.email, a.formatMatch, a.pitchBody,
+        ]),
+      );
+    } else if (tab === "tech-lineup") {
       downloadCsv(
         "Tech_Creators_Top_To_Bottom_50K_100K_Lineup.csv",
         [
@@ -374,6 +417,48 @@ export function BrandSheetsClient() {
               className="mt-1.5 w-full rounded-xl border border-ink/20 bg-paper px-3.5 py-2 text-sm text-ink placeholder:text-slate/50 focus:border-ink focus:outline-none"
             />
           </div>
+
+          {tab === "anim-creators" ? (
+            <>
+              <div className="md:col-span-4">
+                <label className="block text-[0.65rem] font-medium uppercase tracking-[0.12em] text-slate">
+                  Content Niche
+                </label>
+                <select
+                  value={nicheFilter}
+                  onChange={(e) => setNicheFilter(e.target.value)}
+                  className="mt-1.5 w-full rounded-xl border border-ink/20 bg-paper px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
+                >
+                  {animNiches.map((n) => (
+                    <option key={n} value={n}>{n}</option>
+                  ))}
+                </select>
+              </div>
+              <div className="md:col-span-4">
+                <label className="block text-[0.65rem] font-medium uppercase tracking-[0.12em] text-slate">
+                  Animation Format Fit
+                </label>
+                <select
+                  value={bandOrTier}
+                  onChange={(e) => setBandOrTier(e.target.value)}
+                  className="mt-1.5 w-full rounded-xl border border-ink/20 bg-paper px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
+                >
+                  <option value="All">All Animation Formats</option>
+                  <option value="2D Cartoon">2D Cartoon Animation</option>
+                  <option value="2D Stickman">2D Stickman Animation</option>
+                  <option value="2D Explainer">2D Explainer Animation</option>
+                  <option value="3D Documentary">3D Documentary Animation</option>
+                  <option value="3D Horror">3D Horror Animation</option>
+                  <option value="3D Cinematic">3D Cinematic Animation</option>
+                  <option value="3D Character">3D Character Animation</option>
+                  <option value="Animated Shorts">Animated Shorts</option>
+                  <option value="Motion Graphics">Motion Graphics</option>
+                  <option value="Long-Form">Long-Form Animation</option>
+                  <option value="Frame-by-Frame">Frame-by-Frame Animation</option>
+                </select>
+              </div>
+            </>
+          ) : null}
 
           {tab === "tech-lineup" ? (
             <>
@@ -689,6 +774,115 @@ export function BrandSheetsClient() {
           ) : null}
         </div>
       </div>
+
+      {/* TAB: ANIMATION CREATORS (YOUTUBE + TIKTOK + INSTAGRAM) */}
+      {tab === "anim-creators" ? (
+        <div className="overflow-hidden rounded-2xl border border-ink/15 bg-paper">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink/10 bg-paper-2/40 px-4 py-2.5 text-xs text-slate">
+            <span>
+              Showing <strong className="text-ink">{filteredAnimCreators.length}</strong> verified cross-platform animation creators active across YouTube + TikTok + Instagram
+            </span>
+            <span>First 2 Animations Free outreach roster</span>
+          </div>
+          <div className="max-h-[720px] overflow-auto">
+            <table className="w-full min-w-[1380px] border-collapse text-left text-xs">
+              <thead className="sticky top-0 z-10 bg-ink text-paper">
+                <tr>
+                  <th className="w-12 px-3 py-3 font-medium">#</th>
+                  <th className="w-44 px-3 py-3 font-medium">Creator (YouTube)</th>
+                  <th className="w-48 px-3 py-3 font-medium">Content Niche</th>
+                  <th className="w-28 px-3 py-3 font-medium">YT Scale</th>
+                  <th className="w-40 px-3 py-3 font-medium">TikTok Handle</th>
+                  <th className="w-40 px-3 py-3 font-medium">Instagram Handle</th>
+                  <th className="w-60 px-3 py-3 font-medium">Verified Collab Email</th>
+                  <th className="w-52 px-3 py-3 font-medium">Best Format Match</th>
+                  <th className="w-36 px-3 py-3 font-medium">Pitch</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-ink/10">
+                {filteredAnimCreators.map((a, idx) => {
+                  const primaryEmail = extractPrimaryEmail(a.email);
+                  return (
+                    <tr
+                      key={a.id}
+                      className={idx % 2 === 0 ? "bg-paper align-top" : "bg-paper-2/25 align-top"}
+                    >
+                      <td className="px-3 py-3 font-mono text-slate">{a.id}</td>
+                      <td className="px-3 py-3 font-semibold text-ink">
+                        <a
+                          href={a.youtubeUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1 hover:underline"
+                        >
+                          {a.creator} <ArrowUpRight className="size-3 opacity-50" />
+                        </a>
+                      </td>
+                      <td className="px-3 py-3 text-slate">{a.niche}</td>
+                      <td className="px-3 py-3 font-mono text-ink">{a.scale}</td>
+                      <td className="px-3 py-3 font-mono text-ink/85">{a.tiktokHandle}</td>
+                      <td className="px-3 py-3 font-mono text-ink/85">{a.instagramHandle}</td>
+                      <td className="px-3 py-3">
+                        <div className="break-all font-medium text-ink">{a.email}</div>
+                        {primaryEmail ? (
+                          <button
+                            type="button"
+                            onClick={() => copyQuick(primaryEmail, `anim-em-${a.id}`)}
+                            className="mt-1 inline-flex items-center gap-1 text-[0.68rem] text-slate underline-offset-4 hover:text-ink hover:underline"
+                          >
+                            {copiedId === `anim-em-${a.id}` ? (
+                              <>
+                                <Check className="size-2.5" /> Copied email
+                              </>
+                            ) : (
+                              "Copy email"
+                            )}
+                          </button>
+                        ) : null}
+                      </td>
+                      <td className="px-3 py-3">
+                        <span className="rounded-full bg-ink/5 px-2.5 py-0.5 text-[0.68rem] font-medium text-ink">
+                          {a.formatMatch}
+                        </span>
+                      </td>
+                      <td className="px-3 py-3">
+                        <div className="flex flex-col gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              openModal({
+                                title: a.creator,
+                                subtitle: `${a.niche} · ${a.formatMatch}`,
+                                contact: a.email,
+                                evidence: `YT: ${a.youtubeUrl} | TT: ${a.tiktokHandle} | IG: ${a.instagramHandle}`,
+                                subject: `2 free ${a.formatMatch.split("/")[0].trim()} cuts for ${a.creator}`,
+                                body: a.pitchBody,
+                              })
+                            }
+                            className="rounded-full bg-ink px-2.5 py-1 text-[0.7rem] font-medium text-paper hover:bg-ink/85"
+                          >
+                            View Pitch
+                          </button>
+                          {primaryEmail ? (
+                            <a
+                              href={`mailto:${encodeURIComponent(primaryEmail)}?subject=${encodeURIComponent(
+                                `2 free ${a.formatMatch.split("/")[0].trim()} cuts for ${a.creator}`,
+                              )}&body=${encodeURIComponent(a.pitchBody)}`}
+                              className="inline-flex items-center justify-center gap-1 rounded-full border border-ink/20 px-2.5 py-1 text-[0.7rem] font-medium text-ink hover:bg-lime"
+                            >
+                              Mail <ArrowUpRight className="size-2.5" />
+                            </a>
+                          ) : null}
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ) : null}
 
       {/* TAB 1: TECH LINEUP TOP-TO-BOTTOM (50K-100K + CONSTANT UPLOADER) */}
       {tab === "tech-lineup" ? (
