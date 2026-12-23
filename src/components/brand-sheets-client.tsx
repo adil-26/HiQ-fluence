@@ -20,10 +20,15 @@ import {
   usUk100CreatorsData,
   type UsUkCreatorLead,
 } from "@/lib/usuk-100-creators-data";
+import {
+  facelessAiLeadsData,
+  type FacelessAiLead,
+} from "@/lib/faceless-ai-leads-data";
 import { extractPrimaryEmail } from "@/lib/pitch-builder";
 import { ArrowUpRight, Check } from "@/components/icons";
 
 type SheetTab =
+  | "faceless-ai"
   | "usuk-100"
   | "anim-creators"
   | "tech-lineup"
@@ -36,6 +41,7 @@ type SheetTab =
   | "raw-api";
 
 const SHEET_TABS: Array<{ id: SheetTab; label: string; count: string }> = [
+  { id: "faceless-ai", label: "Faceless AI & Animated · IG/TT", count: String(facelessAiLeadsData.length) },
   { id: "usuk-100", label: "Creator Animation Leads · USA/UK", count: String(usUk100CreatorsData.length) },
   { id: "anim-creators", label: "High-Chance Animation Leads · YT+TT+IG", count: String(animationCreatorsData.length) },
   { id: "tech-brands", label: "Tech & Desk Brand Leads", count: String(techBrandLeadsData.length) },
@@ -83,7 +89,7 @@ type ModalPreview = {
 };
 
 export function BrandSheetsClient() {
-  const [tab, setTab] = useState<SheetTab>("usuk-100");
+  const [tab, setTab] = useState<SheetTab>("faceless-ai");
   const [search, setSearch] = useState("");
   const [nicheFilter, setNicheFilter] = useState("All");
   const [bandOrTier, setBandOrTier] = useState("All");
@@ -154,6 +160,29 @@ export function BrandSheetsClient() {
     const src = tab === "travel-brands" ? travelBrandLeadsData : techBrandLeadsData;
     return ["All", ...Array.from(new Set(src.map((b) => b.vertical)))];
   }, [tab]);
+
+  const facelessNiches = useMemo(
+    () => ["All", ...Array.from(new Set(facelessAiLeadsData.map((f) => f.niche)))],
+    [],
+  );
+
+  const filteredFacelessAi: FacelessAiLead[] = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return facelessAiLeadsData.filter((f) => {
+      if (nicheFilter !== "All" && f.niche !== nicheFilter) return false;
+      if (bandOrTier !== "All" && !f.group.startsWith(bandOrTier)) return false;
+      if (onlyDirectEmail && !extractPrimaryEmail(f.contact)) return false;
+      if (!q) return true;
+      return (
+        f.name.toLowerCase().includes(q) ||
+        f.niche.toLowerCase().includes(q) ||
+        f.instagramHandle.toLowerCase().includes(q) ||
+        f.tiktokHandle.toLowerCase().includes(q) ||
+        f.contact.toLowerCase().includes(q) ||
+        f.formatMatch.toLowerCase().includes(q)
+      );
+    });
+  }, [search, nicheFilter, bandOrTier, onlyDirectEmail]);
 
   const usUkNiches = useMemo(
     () => ["All", ...Array.from(new Set(usUk100CreatorsData.map((u) => u.niche)))],
@@ -320,7 +349,21 @@ export function BrandSheetsClient() {
   }, [rawDataset, rawSignal, rawCreatorFilter, search]);
 
   function handleExportCsv() {
-    if (tab === "usuk-100") {
+    if (tab === "faceless-ai") {
+      downloadCsv(
+        "HiQfluence_Faceless_AI_Animated_IG_TikTok_Leads.csv",
+        [
+          "#", "Creator / Page", "Segment", "Country", "Niche", "Scale",
+          "Instagram Handle", "TikTok Handle", "Contact / Email",
+          "Animation Format", "Why They Convert", "Ready Pitch", "Ready IG/TT DM",
+        ],
+        filteredFacelessAi.map((f) => [
+          f.id, f.name, f.group, f.country, f.niche, f.scale,
+          f.instagramHandle, f.tiktokHandle, f.contact,
+          f.formatMatch, f.whyFit, f.pitchBody, f.dm,
+        ]),
+      );
+    } else if (tab === "usuk-100") {
       downloadCsv(
         "HiQfluence_100Plus_US_UK_Sponsored_IG_Creators.csv",
         [
@@ -465,6 +508,50 @@ export function BrandSheetsClient() {
               className="mt-1.5 w-full rounded-xl border border-ink/20 bg-paper px-3.5 py-2 text-sm text-ink placeholder:text-slate/50 focus:border-ink focus:outline-none"
             />
           </div>
+
+          {tab === "faceless-ai" ? (
+            <>
+              <div className="md:col-span-3">
+                <label className="block text-[0.65rem] font-medium uppercase tracking-[0.12em] text-slate">
+                  Faceless Niche
+                </label>
+                <select
+                  value={nicheFilter}
+                  onChange={(e) => setNicheFilter(e.target.value)}
+                  className="mt-1.5 w-full rounded-xl border border-ink/20 bg-paper px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
+                >
+                  {facelessNiches.map((n) => (
+                    <option key={n} value={n}>{n}</option>
+                  ))}
+                </select>
+              </div>
+              <div className="md:col-span-3">
+                <label className="block text-[0.65rem] font-medium uppercase tracking-[0.12em] text-slate">
+                  Creator Segment
+                </label>
+                <select
+                  value={bandOrTier}
+                  onChange={(e) => setBandOrTier(e.target.value)}
+                  className="mt-1.5 w-full rounded-xl border border-ink/20 bg-paper px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
+                >
+                  <option value="All">All Faceless Segments ({facelessAiLeadsData.length})</option>
+                  <option value="Group 1">Group 1: AI &amp; 3D Reels/TikTok</option>
+                  <option value="Group 2">Group 2: Voiceover -&gt; Needs AI/3D</option>
+                </select>
+              </div>
+              <div className="flex items-end gap-3 md:col-span-3">
+                <label className="flex cursor-pointer items-center gap-1.5 py-2 text-xs text-ink">
+                  <input
+                    type="checkbox"
+                    checked={onlyDirectEmail}
+                    onChange={(e) => setOnlyDirectEmail(e.target.checked)}
+                    className="size-4 accent-ink"
+                  />
+                  Direct Email Only
+                </label>
+              </div>
+            </>
+          ) : null}
 
           {tab === "usuk-100" ? (
             <>
@@ -875,6 +962,119 @@ export function BrandSheetsClient() {
           ) : null}
         </div>
       </div>
+
+      {/* TAB: FACELESS AI & ANIMATED IG/TIKTOK CREATORS */}
+      {tab === "faceless-ai" ? (
+        <div className="overflow-hidden rounded-2xl border border-ink/15 bg-paper">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink/10 bg-paper-2/40 px-4 py-2.5 text-xs text-slate">
+            <span>
+              Showing <strong className="text-ink">{filteredFacelessAi.length}</strong> faceless (&ldquo;without face&rdquo;) AI video, 3D CGI &amp; animated Reels/TikTok/Shorts creators
+            </span>
+            <span>Email + IG/TikTok DM ready</span>
+          </div>
+          <div className="max-h-[720px] overflow-auto">
+            <table className="w-full min-w-[1620px] border-collapse text-left text-xs">
+              <thead className="sticky top-0 z-10 bg-ink text-paper">
+                <tr>
+                  <th className="w-12 px-3 py-3 font-medium">#</th>
+                  <th className="w-44 px-3 py-3 font-medium">Creator / Page</th>
+                  <th className="w-44 px-3 py-3 font-medium">Segment</th>
+                  <th className="w-44 px-3 py-3 font-medium">Faceless Niche</th>
+                  <th className="w-28 px-3 py-3 font-medium">Scale</th>
+                  <th className="w-40 px-3 py-3 font-medium">Instagram</th>
+                  <th className="w-40 px-3 py-3 font-medium">TikTok</th>
+                  <th className="w-56 px-3 py-3 font-medium">Contact / Email</th>
+                  <th className="w-48 px-3 py-3 font-medium">Animation Format</th>
+                  <th className="w-64 px-3 py-3 font-medium">Why They Convert</th>
+                  <th className="w-32 px-3 py-3 font-medium">Outreach</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-ink/10">
+                {filteredFacelessAi.map((f, idx) => {
+                  const primaryEmail = extractPrimaryEmail(f.contact);
+                  return (
+                    <tr
+                      key={f.id}
+                      className={idx % 2 === 0 ? "bg-paper align-top" : "bg-paper-2/25 align-top"}
+                    >
+                      <td className="px-3 py-3 font-mono text-slate">{f.id}</td>
+                      <td className="px-3 py-3 font-semibold text-ink">{f.name}</td>
+                      <td className="px-3 py-3">
+                        <span
+                          className={`inline-block rounded-full px-2.5 py-0.5 text-[0.68rem] font-medium ${
+                            f.group.startsWith("Group 1") ? "bg-lime text-ink" : "bg-ink/5 text-slate"
+                          }`}
+                        >
+                          {f.group.split(":")[0]}
+                        </span>
+                      </td>
+                      <td className="px-3 py-3 text-slate">{f.niche}</td>
+                      <td className="px-3 py-3 font-mono text-ink">{f.scale}</td>
+                      <td className="px-3 py-3 font-mono text-ink/85">{f.instagramHandle}</td>
+                      <td className="px-3 py-3 font-mono text-ink/85">{f.tiktokHandle}</td>
+                      <td className="px-3 py-3">
+                        <div className="break-all font-medium text-ink">{f.contact}</div>
+                        {primaryEmail ? (
+                          <button
+                            type="button"
+                            onClick={() => copyQuick(primaryEmail, `face-em-${f.id}`)}
+                            className="mt-1 inline-flex items-center gap-1 text-[0.68rem] text-slate underline-offset-4 hover:text-ink hover:underline"
+                          >
+                            {copiedId === `face-em-${f.id}` ? (
+                              <>
+                                <Check className="size-2.5" /> Copied email
+                              </>
+                            ) : (
+                              "Copy email"
+                            )}
+                          </button>
+                        ) : null}
+                      </td>
+                      <td className="px-3 py-3">
+                        <span className="rounded-full bg-ink/5 px-2.5 py-0.5 text-[0.68rem] font-medium text-ink">
+                          {f.formatMatch}
+                        </span>
+                      </td>
+                      <td className="px-3 py-3 leading-relaxed text-ink/80">{f.whyFit}</td>
+                      <td className="px-3 py-3">
+                        <div className="flex flex-col gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              openModal({
+                                title: f.name,
+                                subtitle: `${f.group} · ${f.niche}`,
+                                contact: f.contact,
+                                evidence: `IG: ${f.instagramHandle} | TikTok: ${f.tiktokHandle}`,
+                                subject: `2 free faceless ${f.formatMatch.split("/")[0].trim()} cuts for ${f.name}`,
+                                body: f.pitchBody,
+                                igDm: f.dm,
+                              })
+                            }
+                            className="rounded-full bg-ink px-2.5 py-1 text-[0.7rem] font-medium text-paper hover:bg-ink/85"
+                          >
+                            View Pitch
+                          </button>
+                          {primaryEmail ? (
+                            <a
+                              href={`mailto:${encodeURIComponent(primaryEmail)}?subject=${encodeURIComponent(
+                                `2 free faceless ${f.formatMatch.split("/")[0].trim()} cuts for ${f.name}`,
+                              )}&body=${encodeURIComponent(f.pitchBody)}`}
+                              className="inline-flex items-center justify-center gap-1 rounded-full border border-ink/20 px-2.5 py-1 text-[0.7rem] font-medium text-ink hover:bg-lime"
+                            >
+                              Mail <ArrowUpRight className="size-2.5" />
+                            </a>
+                          ) : null}
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ) : null}
 
       {/* TAB 0: 156 US & UK MULTI-NICHE SPONSORED CREATORS */}
       {tab === "usuk-100" ? (
