@@ -16,10 +16,15 @@ import {
   animationCreatorsData,
   type AnimationCreatorLead,
 } from "@/lib/animation-creators-data";
+import {
+  usUk100CreatorsData,
+  type UsUkCreatorLead,
+} from "@/lib/usuk-100-creators-data";
 import { extractPrimaryEmail } from "@/lib/pitch-builder";
 import { ArrowUpRight, Check } from "@/components/icons";
 
 type SheetTab =
+  | "usuk-100"
   | "anim-creators"
   | "tech-lineup"
   | "new-travel"
@@ -31,6 +36,7 @@ type SheetTab =
   | "raw-api";
 
 const SHEET_TABS: Array<{ id: SheetTab; label: string; count: string }> = [
+  { id: "usuk-100", label: "US/UK Sponsored IG · All Niches", count: String(usUk100CreatorsData.length) },
   { id: "anim-creators", label: "High-Chance Animation Leads · YT+TT+IG", count: String(animationCreatorsData.length) },
   { id: "tech-brands", label: "Tech & Desk Brand Leads", count: String(techBrandLeadsData.length) },
   { id: "travel-brands", label: "Travel Brand Leads", count: String(travelBrandLeadsData.length) },
@@ -77,7 +83,7 @@ type ModalPreview = {
 };
 
 export function BrandSheetsClient() {
-  const [tab, setTab] = useState<SheetTab>("anim-creators");
+  const [tab, setTab] = useState<SheetTab>("usuk-100");
   const [search, setSearch] = useState("");
   const [nicheFilter, setNicheFilter] = useState("All");
   const [bandOrTier, setBandOrTier] = useState("All");
@@ -148,6 +154,34 @@ export function BrandSheetsClient() {
     const src = tab === "travel-brands" ? travelBrandLeadsData : techBrandLeadsData;
     return ["All", ...Array.from(new Set(src.map((b) => b.vertical)))];
   }, [tab]);
+
+  const usUkNiches = useMemo(
+    () => ["All", ...Array.from(new Set(usUk100CreatorsData.map((u) => u.niche)))],
+    [],
+  );
+
+  const filteredUsUk: UsUkCreatorLead[] = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return usUk100CreatorsData.filter((u) => {
+      if (nicheFilter !== "All" && u.niche !== nicheFilter) return false;
+      if (bandOrTier === "USA" && !u.country.includes("USA")) return false;
+      if (bandOrTier === "UK" && !u.country.includes("UK") && !u.country.includes("United Kingdom")) {
+        return false;
+      }
+      if (onlyHasIg && !u.igStatus.startsWith("Verified 100K–1M IG")) return false;
+      if (onlyDirectEmail && !extractPrimaryEmail(u.contact)) return false;
+      if (!q) return true;
+      return (
+        u.name.toLowerCase().includes(q) ||
+        u.niche.toLowerCase().includes(q) ||
+        u.country.toLowerCase().includes(q) ||
+        u.igHandle.toLowerCase().includes(q) ||
+        u.contact.toLowerCase().includes(q) ||
+        u.verifiedSponsors.toLowerCase().includes(q) ||
+        u.formatMatch.toLowerCase().includes(q)
+      );
+    });
+  }, [search, nicheFilter, bandOrTier, onlyHasIg, onlyDirectEmail]);
 
   const animNiches = useMemo(
     () => ["All", ...Array.from(new Set(animationCreatorsData.map((a) => a.niche)))],
@@ -286,7 +320,21 @@ export function BrandSheetsClient() {
   }, [rawDataset, rawSignal, rawCreatorFilter, search]);
 
   function handleExportCsv() {
-    if (tab === "anim-creators") {
+    if (tab === "usuk-100") {
+      downloadCsv(
+        "HiQfluence_100Plus_US_UK_Sponsored_IG_Creators.csv",
+        [
+          "#", "Creator", "Country", "Niche", "IG Follower Verification", "Scale",
+          "Instagram Handle", "Verified Contact", "Verified Recent Sponsors",
+          "Animation Format Match", "Animation Fit Angle", "Source Pool", "Ready Pitch",
+        ],
+        filteredUsUk.map((u) => [
+          u.id, u.name, u.country, u.niche, u.igStatus, u.igFollowers,
+          u.igHandle, u.contact, u.verifiedSponsors, u.formatMatch,
+          u.whyAnimationFit, u.sourcePool, u.pitchBody,
+        ]),
+      );
+    } else if (tab === "anim-creators") {
       downloadCsv(
         "HiQfluence_High_Chance_Animation_Leads.csv",
         [
@@ -417,6 +465,59 @@ export function BrandSheetsClient() {
               className="mt-1.5 w-full rounded-xl border border-ink/20 bg-paper px-3.5 py-2 text-sm text-ink placeholder:text-slate/50 focus:border-ink focus:outline-none"
             />
           </div>
+
+          {tab === "usuk-100" ? (
+            <>
+              <div className="md:col-span-3">
+                <label className="block text-[0.65rem] font-medium uppercase tracking-[0.12em] text-slate">
+                  Niche
+                </label>
+                <select
+                  value={nicheFilter}
+                  onChange={(e) => setNicheFilter(e.target.value)}
+                  className="mt-1.5 w-full rounded-xl border border-ink/20 bg-paper px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
+                >
+                  {usUkNiches.map((n) => (
+                    <option key={n} value={n}>{n}</option>
+                  ))}
+                </select>
+              </div>
+              <div className="md:col-span-2">
+                <label className="block text-[0.65rem] font-medium uppercase tracking-[0.12em] text-slate">
+                  Market
+                </label>
+                <select
+                  value={bandOrTier}
+                  onChange={(e) => setBandOrTier(e.target.value)}
+                  className="mt-1.5 w-full rounded-xl border border-ink/20 bg-paper px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
+                >
+                  <option value="All">USA + UK ({usUk100CreatorsData.length})</option>
+                  <option value="USA">USA Only</option>
+                  <option value="UK">UK Only</option>
+                </select>
+              </div>
+              <div className="flex items-end gap-3 md:col-span-4">
+                <label className="flex cursor-pointer items-center gap-1.5 py-2 text-xs text-ink">
+                  <input
+                    type="checkbox"
+                    checked={onlyHasIg}
+                    onChange={(e) => setOnlyHasIg(e.target.checked)}
+                    className="size-4 accent-ink"
+                  />
+                  Verified 100K–1M IG Only (50)
+                </label>
+                <label className="flex cursor-pointer items-center gap-1.5 py-2 text-xs text-ink">
+                  <input
+                    type="checkbox"
+                    checked={onlyDirectEmail}
+                    onChange={(e) => setOnlyDirectEmail(e.target.checked)}
+                    className="size-4 accent-ink"
+                  />
+                  Direct Email Only
+                </label>
+              </div>
+            </>
+          ) : null}
 
           {tab === "anim-creators" ? (
             <>
@@ -774,6 +875,119 @@ export function BrandSheetsClient() {
           ) : null}
         </div>
       </div>
+
+      {/* TAB 0: 156 US & UK MULTI-NICHE SPONSORED CREATORS */}
+      {tab === "usuk-100" ? (
+        <div className="overflow-hidden rounded-2xl border border-ink/15 bg-paper">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink/10 bg-paper-2/40 px-4 py-2.5 text-xs text-slate">
+            <span>
+              Showing <strong className="text-ink">{filteredUsUk.length}</strong> US &amp; UK sponsored creators across all niches (50 explicitly verified at 100K–1M IG + 106 additional 100K+ scale creators with verified @IG &amp; sponsors)
+            </span>
+            <span>Animation outreach · Zero self-animators</span>
+          </div>
+          <div className="max-h-[720px] overflow-auto">
+            <table className="w-full min-w-[1680px] border-collapse text-left text-xs">
+              <thead className="sticky top-0 z-10 bg-ink text-paper">
+                <tr>
+                  <th className="w-12 px-3 py-3 font-medium">#</th>
+                  <th className="w-44 px-3 py-3 font-medium">Creator</th>
+                  <th className="w-28 px-3 py-3 font-medium">Market</th>
+                  <th className="w-44 px-3 py-3 font-medium">Niche</th>
+                  <th className="w-48 px-3 py-3 font-medium">IG Verification</th>
+                  <th className="w-36 px-3 py-3 font-medium">Instagram</th>
+                  <th className="w-56 px-3 py-3 font-medium">Contact / Email</th>
+                  <th className="w-60 px-3 py-3 font-medium">Verified Recent Sponsors</th>
+                  <th className="w-48 px-3 py-3 font-medium">Animation Format Match</th>
+                  <th className="w-64 px-3 py-3 font-medium">Why Animation Fits</th>
+                  <th className="w-32 px-3 py-3 font-medium">Pitch</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-ink/10">
+                {filteredUsUk.map((u, idx) => {
+                  const primaryEmail = extractPrimaryEmail(u.contact);
+                  const isVerifiedIg = u.igStatus.startsWith("Verified 100K–1M IG");
+                  return (
+                    <tr
+                      key={u.id}
+                      className={idx % 2 === 0 ? "bg-paper align-top" : "bg-paper-2/25 align-top"}
+                    >
+                      <td className="px-3 py-3 font-mono text-slate">{u.id}</td>
+                      <td className="px-3 py-3 font-semibold text-ink">{u.name}</td>
+                      <td className="px-3 py-3 text-slate">{u.country}</td>
+                      <td className="px-3 py-3 text-ink/85">{u.niche}</td>
+                      <td className="px-3 py-3">
+                        <span
+                          className={`inline-block rounded-full px-2.5 py-0.5 text-[0.68rem] font-medium ${
+                            isVerifiedIg ? "bg-lime text-ink" : "bg-ink/5 text-slate"
+                          }`}
+                        >
+                          {u.igFollowers}
+                        </span>
+                      </td>
+                      <td className="px-3 py-3 font-mono text-ink/85">{u.igHandle}</td>
+                      <td className="px-3 py-3">
+                        <div className="break-all font-medium text-ink">{u.contact}</div>
+                        {primaryEmail ? (
+                          <button
+                            type="button"
+                            onClick={() => copyQuick(primaryEmail, `usuk-em-${u.id}`)}
+                            className="mt-1 inline-flex items-center gap-1 text-[0.68rem] text-slate underline-offset-4 hover:text-ink hover:underline"
+                          >
+                            {copiedId === `usuk-em-${u.id}` ? (
+                              <>
+                                <Check className="size-2.5" /> Copied email
+                              </>
+                            ) : (
+                              "Copy email"
+                            )}
+                          </button>
+                        ) : null}
+                      </td>
+                      <td className="px-3 py-3 text-ink/80">{u.verifiedSponsors}</td>
+                      <td className="px-3 py-3">
+                        <span className="rounded-full bg-ink/5 px-2.5 py-0.5 text-[0.68rem] font-medium text-ink">
+                          {u.formatMatch}
+                        </span>
+                      </td>
+                      <td className="px-3 py-3 leading-relaxed text-ink/80">{u.whyAnimationFit}</td>
+                      <td className="px-3 py-3">
+                        <div className="flex flex-col gap-1.5">
+                          <button
+                            type="button"
+                            onClick={() =>
+                              openModal({
+                                title: u.name,
+                                subtitle: `${u.country} · ${u.niche} · ${u.igFollowers}`,
+                                contact: u.contact,
+                                evidence: `IG: ${u.igHandle} | Verified Sponsors: ${u.verifiedSponsors}`,
+                                subject: `2 free custom ${u.formatMatch.split("/")[0].trim()} cuts for ${u.name}`,
+                                body: u.pitchBody,
+                              })
+                            }
+                            className="rounded-full bg-ink px-2.5 py-1 text-[0.7rem] font-medium text-paper hover:bg-ink/85"
+                          >
+                            View Pitch
+                          </button>
+                          {primaryEmail ? (
+                            <a
+                              href={`mailto:${encodeURIComponent(primaryEmail)}?subject=${encodeURIComponent(
+                                `2 free custom ${u.formatMatch.split("/")[0].trim()} cuts for ${u.name}`,
+                              )}&body=${encodeURIComponent(u.pitchBody)}`}
+                              className="inline-flex items-center justify-center gap-1 rounded-full border border-ink/20 px-2.5 py-1 text-[0.7rem] font-medium text-ink hover:bg-lime"
+                            >
+                              Mail <ArrowUpRight className="size-2.5" />
+                            </a>
+                          ) : null}
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ) : null}
 
       {/* TAB: ANIMATION CREATORS (YOUTUBE + TIKTOK + INSTAGRAM) */}
       {tab === "anim-creators" ? (
