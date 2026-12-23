@@ -31,7 +31,7 @@ type SheetTab =
   | "raw-api";
 
 const SHEET_TABS: Array<{ id: SheetTab; label: string; count: string }> = [
-  { id: "anim-creators", label: "Animation Creators · YT+TT+IG", count: String(animationCreatorsData.length) },
+  { id: "anim-creators", label: "High-Chance Animation Leads · YT+TT+IG", count: String(animationCreatorsData.length) },
   { id: "tech-brands", label: "Tech & Desk Brand Leads", count: String(techBrandLeadsData.length) },
   { id: "travel-brands", label: "Travel Brand Leads", count: String(travelBrandLeadsData.length) },
   { id: "new-travel", label: "New Travel · 4 View Tiers", count: String(newTravelCreatorsData.length) },
@@ -288,15 +288,15 @@ export function BrandSheetsClient() {
   function handleExportCsv() {
     if (tab === "anim-creators") {
       downloadCsv(
-        "HiQfluence_Animation_Creators_YT_TT_IG.csv",
+        "HiQfluence_High_Chance_Animation_Leads.csv",
         [
-          "#", "Creator", "Content Niche", "YouTube Scale", "YouTube Channel",
-          "TikTok Handle", "Instagram Handle", "Verified Collab Email",
-          "Best Animation Format Match", "Ready First 2 Free Pitch",
+          "#", "Creator", "Outsource Chance", "Content Niche", "YouTube Scale",
+          "YouTube Channel", "TikTok Handle", "Instagram Handle", "Verified Collab Email",
+          "Best Animation Format Match", "Why They Will Hire HiQfluence", "Ready First 2 Free Pitch",
         ],
         filteredAnimCreators.map((a) => [
-          a.id, a.creator, a.niche, a.scale, a.youtubeUrl,
-          a.tiktokHandle, a.instagramHandle, a.email, a.formatMatch, a.pitchBody,
+          a.id, a.creator, a.hireChance, a.niche, a.scale, a.youtubeUrl,
+          a.tiktokHandle, a.instagramHandle, a.email, a.formatMatch, a.whyHighChance, a.pitchBody,
         ]),
       );
     } else if (tab === "tech-lineup") {
@@ -780,23 +780,25 @@ export function BrandSheetsClient() {
         <div className="overflow-hidden rounded-2xl border border-ink/15 bg-paper">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink/10 bg-paper-2/40 px-4 py-2.5 text-xs text-slate">
             <span>
-              Showing <strong className="text-ink">{filteredAnimCreators.length}</strong> verified cross-platform animation creators active across YouTube + TikTok + Instagram
+              Showing <strong className="text-ink">{filteredAnimCreators.length}</strong> non-animator creators across YouTube + TikTok + Instagram ranked by outsource probability
             </span>
-            <span>First 2 Animations Free outreach roster</span>
+            <span>Zero self-animators · First 2 Animations Free outreach roster</span>
           </div>
           <div className="max-h-[720px] overflow-auto">
-            <table className="w-full min-w-[1380px] border-collapse text-left text-xs">
+            <table className="w-full min-w-[1620px] border-collapse text-left text-xs">
               <thead className="sticky top-0 z-10 bg-ink text-paper">
                 <tr>
                   <th className="w-12 px-3 py-3 font-medium">#</th>
                   <th className="w-44 px-3 py-3 font-medium">Creator (YouTube)</th>
-                  <th className="w-48 px-3 py-3 font-medium">Content Niche</th>
+                  <th className="w-36 px-3 py-3 font-medium">Outsource Chance</th>
+                  <th className="w-44 px-3 py-3 font-medium">Content Niche</th>
                   <th className="w-28 px-3 py-3 font-medium">YT Scale</th>
-                  <th className="w-40 px-3 py-3 font-medium">TikTok Handle</th>
-                  <th className="w-40 px-3 py-3 font-medium">Instagram Handle</th>
-                  <th className="w-60 px-3 py-3 font-medium">Verified Collab Email</th>
-                  <th className="w-52 px-3 py-3 font-medium">Best Format Match</th>
-                  <th className="w-36 px-3 py-3 font-medium">Pitch</th>
+                  <th className="w-36 px-3 py-3 font-medium">TikTok Handle</th>
+                  <th className="w-36 px-3 py-3 font-medium">Instagram Handle</th>
+                  <th className="w-56 px-3 py-3 font-medium">Verified Collab Email</th>
+                  <th className="w-48 px-3 py-3 font-medium">Best Format Match</th>
+                  <th className="w-72 px-3 py-3 font-medium">Why They Will Hire HiQfluence</th>
+                  <th className="w-32 px-3 py-3 font-medium">Pitch</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-ink/10">
@@ -817,6 +819,11 @@ export function BrandSheetsClient() {
                         >
                           {a.creator} <ArrowUpRight className="size-3 opacity-50" />
                         </a>
+                      </td>
+                      <td className="px-3 py-3">
+                        <span className="rounded-full bg-lime px-2.5 py-0.5 text-[0.68rem] font-semibold text-ink">
+                          {a.hireChance}
+                        </span>
                       </td>
                       <td className="px-3 py-3 text-slate">{a.niche}</td>
                       <td className="px-3 py-3 font-mono text-ink">{a.scale}</td>
@@ -845,6 +852,7 @@ export function BrandSheetsClient() {
                           {a.formatMatch}
                         </span>
                       </td>
+                      <td className="px-3 py-3 leading-relaxed text-ink/80">{a.whyHighChance}</td>
                       <td className="px-3 py-3">
                         <div className="flex flex-col gap-1.5">
                           <button
@@ -852,10 +860,10 @@ export function BrandSheetsClient() {
                             onClick={() =>
                               openModal({
                                 title: a.creator,
-                                subtitle: `${a.niche} · ${a.formatMatch}`,
+                                subtitle: `${a.hireChance} · ${a.niche}`,
                                 contact: a.email,
                                 evidence: `YT: ${a.youtubeUrl} | TT: ${a.tiktokHandle} | IG: ${a.instagramHandle}`,
-                                subject: `2 free ${a.formatMatch.split("/")[0].trim()} cuts for ${a.creator}`,
+                                subject: `2 free custom ${a.formatMatch.split("/")[0].trim()} cuts for ${a.creator}`,
                                 body: a.pitchBody,
                               })
                             }
@@ -866,7 +874,7 @@ export function BrandSheetsClient() {
                           {primaryEmail ? (
                             <a
                               href={`mailto:${encodeURIComponent(primaryEmail)}?subject=${encodeURIComponent(
-                                `2 free ${a.formatMatch.split("/")[0].trim()} cuts for ${a.creator}`,
+                                `2 free custom ${a.formatMatch.split("/")[0].trim()} cuts for ${a.creator}`,
                               )}&body=${encodeURIComponent(a.pitchBody)}`}
                               className="inline-flex items-center justify-center gap-1 rounded-full border border-ink/20 px-2.5 py-1 text-[0.7rem] font-medium text-ink hover:bg-lime"
                             >
