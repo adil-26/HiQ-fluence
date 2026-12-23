@@ -36,7 +36,7 @@ type SheetTab =
   | "raw-api";
 
 const SHEET_TABS: Array<{ id: SheetTab; label: string; count: string }> = [
-  { id: "usuk-100", label: "US/UK Sponsored IG · All Niches", count: String(usUk100CreatorsData.length) },
+  { id: "usuk-100", label: "Creator Animation Leads · USA/UK", count: String(usUk100CreatorsData.length) },
   { id: "anim-creators", label: "High-Chance Animation Leads · YT+TT+IG", count: String(animationCreatorsData.length) },
   { id: "tech-brands", label: "Tech & Desk Brand Leads", count: String(techBrandLeadsData.length) },
   { id: "travel-brands", label: "Travel Brand Leads", count: String(travelBrandLeadsData.length) },
@@ -881,9 +881,9 @@ export function BrandSheetsClient() {
         <div className="overflow-hidden rounded-2xl border border-ink/15 bg-paper">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink/10 bg-paper-2/40 px-4 py-2.5 text-xs text-slate">
             <span>
-              Showing <strong className="text-ink">{filteredUsUk.length}</strong> US &amp; UK sponsored creators across all niches (50 explicitly verified at 100K–1M IG + 106 additional 100K+ scale creators with verified @IG &amp; sponsors)
+              Showing <strong className="text-ink">{filteredUsUk.length}</strong> USA &amp; UK creator/influencer leads (100% direct email + @Instagram handle) ready for animation outreach
             </span>
-            <span>Animation outreach · Zero self-animators</span>
+            <span>First 2 Animations Free · Email + IG DM ready</span>
           </div>
           <div className="max-h-[720px] overflow-auto">
             <table className="w-full min-w-[1680px] border-collapse text-left text-xs">
@@ -960,8 +960,9 @@ export function BrandSheetsClient() {
                                 subtitle: `${u.country} · ${u.niche} · ${u.igFollowers}`,
                                 contact: u.contact,
                                 evidence: `IG: ${u.igHandle} | Verified Sponsors: ${u.verifiedSponsors}`,
-                                subject: `2 free custom ${u.formatMatch.split("/")[0].trim()} cuts for ${u.name}`,
+                                subject: `2 free ${u.formatMatch.split("/")[0].trim()} cuts for ${u.name}`,
                                 body: u.pitchBody,
+                                igDm: u.igDm,
                               })
                             }
                             className="rounded-full bg-ink px-2.5 py-1 text-[0.7rem] font-medium text-paper hover:bg-ink/85"
