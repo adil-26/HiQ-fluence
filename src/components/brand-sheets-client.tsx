@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { creatorsData, type CreatorLead } from "@/lib/creators-data";
 import { newTravelCreatorsData } from "@/lib/new-travel-data";
 import { protoarcCreatorsData } from "@/lib/protoarc-data";
+import { protoarcNewCreatorsData } from "@/lib/protoarc-new-data";
 import { techLineupData, type TechLineupRow } from "@/lib/tech-lineup-data";
 import {
   tech5AuditData,
@@ -28,6 +29,7 @@ import { extractPrimaryEmail } from "@/lib/pitch-builder";
 import { ArrowUpRight, Check } from "@/components/icons";
 
 type SheetTab =
+  | "protoarc-new"
   | "faceless-ai"
   | "usuk-100"
   | "anim-creators"
@@ -41,6 +43,7 @@ type SheetTab =
   | "raw-api";
 
 const SHEET_TABS: Array<{ id: SheetTab; label: string; count: string }> = [
+  { id: "protoarc-new", label: "ProtoArc · New 38 Deep Scrape", count: String(protoarcNewCreatorsData.length) },
   { id: "faceless-ai", label: "Faceless AI & Animated · IG/TT", count: String(facelessAiLeadsData.length) },
   { id: "usuk-100", label: "Creator Animation Leads · USA/UK", count: String(usUk100CreatorsData.length) },
   { id: "anim-creators", label: "High-Chance Animation Leads · YT+TT+IG", count: String(animationCreatorsData.length) },
@@ -89,7 +92,7 @@ type ModalPreview = {
 };
 
 export function BrandSheetsClient() {
-  const [tab, setTab] = useState<SheetTab>("faceless-ai");
+  const [tab, setTab] = useState<SheetTab>("protoarc-new");
   const [search, setSearch] = useState("");
   const [nicheFilter, setNicheFilter] = useState("All");
   const [bandOrTier, setBandOrTier] = useState("All");
@@ -154,6 +157,10 @@ export function BrandSheetsClient() {
   );
   const protoarcNiches = useMemo(
     () => ["All", ...Array.from(new Set(protoarcCreatorsData.map((c) => c.niche || c.category)))],
+    [],
+  );
+  const protoarcNewNiches = useMemo(
+    () => ["All", ...Array.from(new Set(protoarcNewCreatorsData.map((c) => c.niche || c.category)))],
     [],
   );
   const brandVerticals = useMemo(() => {
@@ -268,11 +275,13 @@ export function BrandSheetsClient() {
 
   const filteredCreators: CreatorLead[] = useMemo(() => {
     const src =
-      tab === "protoarc-creators"
-        ? protoarcCreatorsData
-        : tab === "new-travel"
-          ? newTravelCreatorsData
-          : creatorsData;
+      tab === "protoarc-new"
+        ? protoarcNewCreatorsData
+        : tab === "protoarc-creators"
+          ? protoarcCreatorsData
+          : tab === "new-travel"
+            ? newTravelCreatorsData
+            : creatorsData;
     const q = search.trim().toLowerCase();
     return src.filter((c) => {
       const cNiche = c.niche || c.category;
@@ -413,13 +422,15 @@ export function BrandSheetsClient() {
           b.linkedinSearchUrl, b.contact, b.phone || "—", b.priority, b.subject, b.emailBody, b.status,
         ]),
       );
-    } else if (tab === "protoarc-creators" || tab === "travel-creators" || tab === "new-travel") {
+    } else if (tab === "protoarc-new" || tab === "protoarc-creators" || tab === "travel-creators" || tab === "new-travel") {
       downloadCsv(
-        tab === "protoarc-creators"
-          ? "ProtoArc_50_Sheet.csv"
-          : tab === "new-travel"
-            ? "New_Travel_120_View_Segments.csv"
-            : "Travel_70_Niche_Sheet.csv",
+        tab === "protoarc-new"
+          ? "ProtoArc_New_38_DeepScrape.csv"
+          : tab === "protoarc-creators"
+            ? "ProtoArc_50_Sheet.csv"
+            : tab === "new-travel"
+              ? "New_Travel_120_View_Segments.csv"
+              : "Travel_70_Niche_Sheet.csv",
         [
           "#", "Creator", "Location", "Niche", "View Band", "Median Views", "Avg Views",
           "Upload Consistency", "Uploads 90d", "Contact", "Instagram", "Last Sponsors",
@@ -734,22 +745,24 @@ export function BrandSheetsClient() {
             </>
           ) : null}
 
-          {(tab === "protoarc-creators" || tab === "travel-creators" || tab === "new-travel") ? (
+          {(tab === "protoarc-new" || tab === "protoarc-creators" || tab === "travel-creators" || tab === "new-travel") ? (
             <>
               <div className="md:col-span-3">
                 <label className="block text-[0.65rem] font-medium uppercase tracking-[0.12em] text-slate">
-                  {tab === "protoarc-creators" ? "Tech / Desk Niche" : "Travel Sub-Category"}
+                  {tab === "protoarc-creators" || tab === "protoarc-new" ? "Tech / Desk Niche" : "Travel Sub-Category"}
                 </label>
                 <select
                   value={nicheFilter}
                   onChange={(e) => setNicheFilter(e.target.value)}
                   className="mt-1.5 w-full rounded-xl border border-ink/20 bg-paper px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
                 >
-                  {(tab === "protoarc-creators"
-                    ? protoarcNiches
-                    : tab === "new-travel"
-                      ? newTravelNiches
-                      : travelNiches
+                  {(tab === "protoarc-new"
+                    ? protoarcNewNiches
+                    : tab === "protoarc-creators"
+                      ? protoarcNiches
+                      : tab === "new-travel"
+                        ? newTravelNiches
+                        : travelNiches
                   ).map((n) => (
                     <option key={n} value={n}>{n}</option>
                   ))}
@@ -1448,8 +1461,8 @@ export function BrandSheetsClient() {
         </div>
       ) : null}
 
-      {/* TAB 2 & 3: NEW TRAVEL (120), TRAVEL NICHE (70) & PROTOARC SHEET (50) */}
-      {(tab === "travel-creators" || tab === "protoarc-creators" || tab === "new-travel") ? (
+      {/* TAB 2 & 3: NEW PROTOARC (38), NEW TRAVEL (120), TRAVEL NICHE (70) & PROTOARC SHEET (50) */}
+      {(tab === "protoarc-new" || tab === "travel-creators" || tab === "protoarc-creators" || tab === "new-travel") ? (
         <div className="overflow-hidden rounded-2xl border border-ink/15 bg-paper">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink/10 bg-paper-2/40 px-4 py-2.5 text-xs text-slate">
             <div className="flex flex-wrap items-center gap-2">
@@ -1497,7 +1510,7 @@ export function BrandSheetsClient() {
                   <th className="w-56 px-3 py-3 font-medium">Email / Contact</th>
                   <th className="w-32 px-3 py-3 font-medium">Instagram</th>
                   <th className="w-56 px-3 py-3 font-medium">
-                    {tab === "protoarc-creators" ? "Matched SKU" : "Verified Sponsors"}
+                    {tab === "protoarc-creators" || tab === "protoarc-new" ? "Matched SKU" : "Verified Sponsors"}
                   </th>
                   <th className="w-60 px-3 py-3 font-medium">12-Mo YouTube API Sponsors</th>
                   <th className="w-32 px-3 py-3 font-medium">Status</th>
