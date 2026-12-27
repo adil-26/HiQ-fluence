@@ -5,6 +5,7 @@ import { creatorsData, type CreatorLead } from "@/lib/creators-data";
 import { newTravelCreatorsData } from "@/lib/new-travel-data";
 import { protoarcCreatorsData } from "@/lib/protoarc-data";
 import { protoarcNewCreatorsData } from "@/lib/protoarc-new-data";
+import { usUk50to100kCreatorsData } from "@/lib/usuk-50-100k-data";
 import { techLineupData, type TechLineupRow } from "@/lib/tech-lineup-data";
 import {
   tech5AuditData,
@@ -29,6 +30,7 @@ import { extractPrimaryEmail } from "@/lib/pitch-builder";
 import { ArrowUpRight, Check } from "@/components/icons";
 
 type SheetTab =
+  | "usuk-50-100k"
   | "protoarc-new"
   | "faceless-ai"
   | "usuk-100"
@@ -43,6 +45,7 @@ type SheetTab =
   | "raw-api";
 
 const SHEET_TABS: Array<{ id: SheetTab; label: string; count: string }> = [
+  { id: "usuk-50-100k", label: "US & UK · 50K–100K Median", count: String(usUk50to100kCreatorsData.length) },
   { id: "protoarc-new", label: "ProtoArc · New 38 Deep Scrape", count: String(protoarcNewCreatorsData.length) },
   { id: "faceless-ai", label: "Faceless AI & Animated · IG/TT", count: String(facelessAiLeadsData.length) },
   { id: "usuk-100", label: "Creator Animation Leads · USA/UK", count: String(usUk100CreatorsData.length) },
@@ -92,7 +95,7 @@ type ModalPreview = {
 };
 
 export function BrandSheetsClient() {
-  const [tab, setTab] = useState<SheetTab>("protoarc-new");
+  const [tab, setTab] = useState<SheetTab>("usuk-50-100k");
   const [search, setSearch] = useState("");
   const [nicheFilter, setNicheFilter] = useState("All");
   const [bandOrTier, setBandOrTier] = useState("All");
@@ -161,6 +164,10 @@ export function BrandSheetsClient() {
   );
   const protoarcNewNiches = useMemo(
     () => ["All", ...Array.from(new Set(protoarcNewCreatorsData.map((c) => c.niche || c.category)))],
+    [],
+  );
+  const usUk50to100kNiches = useMemo(
+    () => ["All", ...Array.from(new Set(usUk50to100kCreatorsData.map((c) => c.niche || c.category)))],
     [],
   );
   const brandVerticals = useMemo(() => {
@@ -275,19 +282,21 @@ export function BrandSheetsClient() {
 
   const filteredCreators: CreatorLead[] = useMemo(() => {
     const src =
-      tab === "protoarc-new"
-        ? protoarcNewCreatorsData
-        : tab === "protoarc-creators"
-          ? protoarcCreatorsData
-          : tab === "new-travel"
-            ? newTravelCreatorsData
-            : creatorsData;
+      tab === "usuk-50-100k"
+        ? usUk50to100kCreatorsData
+        : tab === "protoarc-new"
+          ? protoarcNewCreatorsData
+          : tab === "protoarc-creators"
+            ? protoarcCreatorsData
+            : tab === "new-travel"
+              ? newTravelCreatorsData
+              : creatorsData;
     const q = search.trim().toLowerCase();
     return src.filter((c) => {
       const cNiche = c.niche || c.category;
       if (nicheFilter !== "All" && cNiche !== nicheFilter) return false;
       if (bandOrTier !== "All") {
-        if (tab === "travel-creators" && (bandOrTier === "USA" || bandOrTier === "Canada")) {
+        if ((tab === "travel-creators" || tab === "usuk-50-100k") && (bandOrTier === "USA" || bandOrTier === "Canada" || bandOrTier === "United Kingdom")) {
           if (c.country !== bandOrTier) return false;
         } else if ((c.viewBand || "") !== bandOrTier) {
           return false;
@@ -422,15 +431,17 @@ export function BrandSheetsClient() {
           b.linkedinSearchUrl, b.contact, b.phone || "—", b.priority, b.subject, b.emailBody, b.status,
         ]),
       );
-    } else if (tab === "protoarc-new" || tab === "protoarc-creators" || tab === "travel-creators" || tab === "new-travel") {
+    } else if (tab === "usuk-50-100k" || tab === "protoarc-new" || tab === "protoarc-creators" || tab === "travel-creators" || tab === "new-travel") {
       downloadCsv(
-        tab === "protoarc-new"
-          ? "ProtoArc_New_38_DeepScrape.csv"
-          : tab === "protoarc-creators"
-            ? "ProtoArc_50_Sheet.csv"
-            : tab === "new-travel"
-              ? "New_Travel_120_View_Segments.csv"
-              : "Travel_70_Niche_Sheet.csv",
+        tab === "usuk-50-100k"
+          ? "HiQfluence_US_UK_50K_100K_Creators_2026.csv"
+          : tab === "protoarc-new"
+            ? "ProtoArc_New_38_DeepScrape.csv"
+            : tab === "protoarc-creators"
+              ? "ProtoArc_50_Sheet.csv"
+              : tab === "new-travel"
+                ? "New_Travel_120_View_Segments.csv"
+                : "Travel_70_Niche_Sheet.csv",
         [
           "#", "Creator", "Location", "Niche", "View Band", "Median Views", "Avg Views",
           "Upload Consistency", "Uploads 90d", "Contact", "Instagram", "Last Sponsors",
@@ -745,24 +756,26 @@ export function BrandSheetsClient() {
             </>
           ) : null}
 
-          {(tab === "protoarc-new" || tab === "protoarc-creators" || tab === "travel-creators" || tab === "new-travel") ? (
+          {(tab === "usuk-50-100k" || tab === "protoarc-new" || tab === "protoarc-creators" || tab === "travel-creators" || tab === "new-travel") ? (
             <>
               <div className="md:col-span-3">
                 <label className="block text-[0.65rem] font-medium uppercase tracking-[0.12em] text-slate">
-                  {tab === "protoarc-creators" || tab === "protoarc-new" ? "Tech / Desk Niche" : "Travel Sub-Category"}
+                  {tab === "protoarc-creators" || tab === "protoarc-new" || tab === "usuk-50-100k" ? "Tech / Desk Niche" : "Travel Sub-Category"}
                 </label>
                 <select
                   value={nicheFilter}
                   onChange={(e) => setNicheFilter(e.target.value)}
                   className="mt-1.5 w-full rounded-xl border border-ink/20 bg-paper px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
                 >
-                  {(tab === "protoarc-new"
-                    ? protoarcNewNiches
-                    : tab === "protoarc-creators"
-                      ? protoarcNiches
-                      : tab === "new-travel"
-                        ? newTravelNiches
-                        : travelNiches
+                  {(tab === "usuk-50-100k"
+                    ? usUk50to100kNiches
+                    : tab === "protoarc-new"
+                      ? protoarcNewNiches
+                      : tab === "protoarc-creators"
+                        ? protoarcNiches
+                        : tab === "new-travel"
+                          ? newTravelNiches
+                          : travelNiches
                   ).map((n) => (
                     <option key={n} value={n}>{n}</option>
                   ))}
@@ -774,15 +787,22 @@ export function BrandSheetsClient() {
                     ? "View Segment"
                     : tab === "travel-creators"
                       ? "View Band / Country"
-                      : "View Band"}
+                      : tab === "usuk-50-100k"
+                        ? "Country"
+                        : "View Band"}
                 </label>
                 <select
                   value={bandOrTier}
                   onChange={(e) => setBandOrTier(e.target.value)}
                   className="mt-1.5 w-full rounded-xl border border-ink/20 bg-paper px-3 py-2 text-sm text-ink focus:border-ink focus:outline-none"
                 >
-                  <option value="All">All View Segments</option>
-                  {tab === "new-travel" ? (
+                  <option value="All">{tab === "usuk-50-100k" ? "USA & UK (All 61)" : "All View Segments"}</option>
+                  {tab === "usuk-50-100k" ? (
+                    <>
+                      <option value="USA">USA Only</option>
+                      <option value="United Kingdom">UK Only</option>
+                    </>
+                  ) : tab === "new-travel" ? (
                     <>
                       <option value="50K-100K">50K–100K (30)</option>
                       <option value="100K-250K">100K–250K (30)</option>
@@ -1462,7 +1482,7 @@ export function BrandSheetsClient() {
       ) : null}
 
       {/* TAB 2 & 3: NEW PROTOARC (38), NEW TRAVEL (120), TRAVEL NICHE (70) & PROTOARC SHEET (50) */}
-      {(tab === "protoarc-new" || tab === "travel-creators" || tab === "protoarc-creators" || tab === "new-travel") ? (
+      {(tab === "usuk-50-100k" || tab === "protoarc-new" || tab === "travel-creators" || tab === "protoarc-creators" || tab === "new-travel") ? (
         <div className="overflow-hidden rounded-2xl border border-ink/15 bg-paper">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink/10 bg-paper-2/40 px-4 py-2.5 text-xs text-slate">
             <div className="flex flex-wrap items-center gap-2">
@@ -1510,7 +1530,7 @@ export function BrandSheetsClient() {
                   <th className="w-56 px-3 py-3 font-medium">Email / Contact</th>
                   <th className="w-32 px-3 py-3 font-medium">Instagram</th>
                   <th className="w-56 px-3 py-3 font-medium">
-                    {tab === "protoarc-creators" || tab === "protoarc-new" ? "Matched SKU" : "Verified Sponsors"}
+                    {tab === "protoarc-creators" || tab === "protoarc-new" || tab === "usuk-50-100k" ? "Matched SKU" : "Verified Sponsors"}
                   </th>
                   <th className="w-60 px-3 py-3 font-medium">12-Mo YouTube API Sponsors</th>
                   <th className="w-32 px-3 py-3 font-medium">Status</th>
