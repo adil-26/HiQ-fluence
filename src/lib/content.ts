@@ -82,7 +82,7 @@ export const clientProofStats = [
   {
     label: "Active regions",
     value: "US & UK Markets",
-    detail: "Vetted creator campaigns across North America, the UK, and Europe.",
+    detail: "Vetted creator campaigns across the United States and the United Kingdom (US & UK).",
   },
   {
     label: "Verified work",
@@ -92,7 +92,7 @@ export const clientProofStats = [
   {
     label: "Brand categories",
     value: "Tech · Travel · SaaS · Gear",
-    detail: "Every channel vetted on median long-form views across the past 12 months.",
+    detail: "Every channel vetted on median views across its last 12 long-form uploads and 12 months of sponsor history.",
   },
   {
     label: "Turnaround",
@@ -109,9 +109,9 @@ export const services: Service[] = [
     short:
       "We find channels whose viewers actually buy what you sell — checked video by video.",
     description:
-      "Subscriber badges lie. A channel with 800K subs might pull 9,000 views on new uploads while a 60K channel quietly averages 75,000 real buyers every Tuesday. We pull the last 12 months of long-form uploads, check real median views, verify past sponsor ads, and hand you a clean shortlist inside 48 hours.",
+      "Subscriber badges lie. A channel with 800K subs might pull 9,000 views on new uploads while a 60K channel quietly pulls 75,000 real buyers every Tuesday. We audit the last 12 long-form (non-Short) uploads for median views, verify 12 months of past sponsor links, and hand you a clean US & UK shortlist inside 48 hours.",
     includes: [
-      "Manual & API check of last 12–15 long-form uploads",
+      "Audit of the last 12 long-form (non-Short) uploads for median views",
       "Median view floor (never skewed by one lucky viral clip)",
       "Past 12-month sponsor history & product fit review",
       "Direct business emails, management lines & IG handles",
@@ -222,7 +222,7 @@ export const steps = [
     title: "Check the real numbers",
     short: "We pull recent long-form uploads and ignore inflated subscriber totals.",
     detail:
-      "Every channel gets audited on median views across its last 10–15 non-Short uploads, upload consistency over the past 90 days, and which brands paid to sponsor them in the last year.",
+      "Every channel gets audited on median views across its last 12 non-Short uploads, upload cadence over the past 90 days, and verified sponsor links across the past 12 months.",
     outputs: ["Median view check", "90-day upload cadence", "12-mo sponsor proof"],
   },
   {

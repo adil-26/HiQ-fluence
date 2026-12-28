@@ -341,7 +341,7 @@ export function TabbedTelemetryConsole({
                     VETTING RULE
                   </p>
                   <p className="mt-1.5 text-lg font-semibold text-paper">
-                    12–15 Long-Form Median
+                    Last 12 Long-Form Median
                   </p>
                   <p className="mt-1 text-xs text-paper/60">
                     Strips out one-hit viral spikes before pricing slots.

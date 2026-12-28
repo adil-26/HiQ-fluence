@@ -99,8 +99,8 @@ export function SpotlightGlassCard({
 const channelTabs = [
   {
     id: "Tech",
-    label: "Tech",
-    median: "68K median",
+    label: "Tech (US/UK)",
+    median: "~70.7K cohort avg",
     cadence: "Weekly uploads",
     path: "M0 86 C45 78, 78 36, 125 46 C172 56, 208 24, 255 34 C290 40, 315 16, 340 20",
     dotX: 255,

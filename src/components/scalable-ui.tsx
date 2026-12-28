@@ -37,7 +37,7 @@ const pacingRanges = [
     path: "M0 84 C52 72, 92 24, 145 38 C198 52, 238 18, 290 26 C332 32, 362 12, 390 16",
     dotX: 198,
     dotY: 36,
-    label: "68K median views · Weekly uploads checked",
+    label: "US/UK Tech cohort (~70.7K avg median across 61 vetted channels)",
   },
   {
     id: "Travel",
@@ -90,7 +90,7 @@ export function ScalableHeroDashboard({
             <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
               {mode === "animation"
                 ? "Send a voiceover or timestamp—test two full cuts inside your next upload."
-                : "Last 12–15 non-Short uploads checked for real median views & sponsor history."}
+                : "Last 12 non-Short uploads checked for real median views & 12-month sponsor history."}
             </p>
           </div>
 
@@ -107,7 +107,7 @@ export function ScalableHeroDashboard({
             <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
               {mode === "animation"
                 ? "Clear pricing by style (2D, 3D, Frame-by-Frame). No contracts—pause anytime."
-                : "50% at locked booking & rough cut, 50% within 15 days of live video upload."}
+                : "50% at creator booking & kit shipment, 50% upon live upload & tracked link verification."}
             </p>
           </div>
 
