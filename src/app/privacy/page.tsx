@@ -43,47 +43,45 @@ const sections = [
 
 export default function PrivacyPage() {
   return (
-    <div className="silk-emerald-canvas overflow-x-clip text-paper">
+    <>
       <PageHero
-        eyebrow="LEGAL"
+        eyebrow="Legal"
         title={
           <>
             Privacy{" "}
-            <span className="serif-accent font-normal text-[#6ee7b7]">notice.</span>
+            <span className="serif-accent text-lime">notice.</span>
           </>
         }
-        intro="Short version: we use your enquiry strictly to reply to your enquiry."
+        intro="Short version: we use your enquiry to reply to your enquiry. That’s it."
         aside={
-          <div className="telemetry-card w-full rounded-xl p-5 md:max-w-xs">
-            <p className="font-mono text-[0.6rem] uppercase tracking-[0.16em] text-[#6ee7b7]">
-              LAST UPDATED
+          <div className="w-full rounded-xl border border-white/12 bg-white/[0.04] p-5 backdrop-blur-sm md:max-w-xs">
+            <p className="text-[0.6rem] font-medium uppercase tracking-[0.16em] text-paper/40">
+              Last updated
             </p>
-            <p className="mt-2 text-sm text-paper/80">19 December 2026</p>
-            <p className="mt-3 text-xs text-paper/50">
+            <p className="mt-2 text-[0.9rem] text-paper/75">22 December 2026</p>
+            <p className="mt-4 text-[0.78rem] leading-relaxed text-paper/50">
               Questions? Email{" "}
-              <a
-                href="mailto:hello@hiqfluence.com"
-                className="text-[#6ee7b7] underline underline-offset-4"
-              >
+              <a href="mailto:hello@hiqfluence.com" className="underline decoration-white/30 underline-offset-2 hover:text-paper">
                 hello@hiqfluence.com
               </a>
+              .
             </p>
           </div>
         }
       />
 
-      <section className="py-14 md:py-20">
+      <section className="bg-paper py-14 md:py-20">
         <div className="shell grid gap-10 md:grid-cols-12">
           <div className="md:col-span-3">
-            <p className="font-mono text-[0.62rem] uppercase tracking-[0.16em] text-[#6ee7b7]">
-              ON THIS PAGE
+            <p className="text-[0.6rem] font-medium uppercase tracking-[0.16em] text-slate/55">
+              On this page
             </p>
-            <ul className="mt-4 space-y-2 border-l border-white/10">
+            <ul className="mt-4 space-y-2 border-l border-ink/15">
               {sections.map((section) => (
                 <li key={section.title}>
                   <a
                     href={`#${section.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
-                    className="block border-l border-transparent pl-4 text-xs text-paper/60 transition hover:border-[#6ee7b7] hover:text-paper"
+                    className="block border-l border-transparent pl-4 text-[0.8rem] leading-snug text-slate transition-colors hover:border-ink hover:text-ink"
                   >
                     {section.title}
                   </a>
@@ -93,40 +91,38 @@ export default function PrivacyPage() {
           </div>
 
           <div className="max-w-[64ch] md:col-span-8 md:col-start-5">
+            <p className="font-serif text-[1.25rem] italic leading-snug text-ink/80">
+              We’re a small team. The information you send us is handled by the people who need it to reply, and nobody else.
+            </p>
+
             {sections.map((section) => (
-              <section key={section.title} className="mb-9">
+              <section key={section.title} className="mt-10">
                 <h2
                   id={section.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}
-                  className="scroll-mt-28 text-lg font-semibold text-paper"
+                  className="scroll-mt-28 font-display text-[1.35rem] font-semibold tracking-[-0.025em] text-ink"
                 >
                   {section.title}
                 </h2>
                 {section.paragraphs.map((paragraph) => (
-                  <p
-                    key={paragraph.slice(0, 40)}
-                    className="mt-2.5 text-sm leading-relaxed text-paper/65"
-                  >
+                  <p key={paragraph.slice(0, 40)} className="mt-3 text-[0.98rem] leading-[1.75] text-ink/75">
                     {paragraph}
                   </p>
                 ))}
               </section>
             ))}
 
-            <div className="mt-10 border-t border-white/10 pt-6">
-              <p className="text-xs text-paper/55">
-                To request data deletion, use our{" "}
-                <Link
-                  href="/contact"
-                  className="text-[#6ee7b7] underline underline-offset-4"
-                >
-                  contact page
-                </Link>
-                .
+            <div className="mt-14 border-t border-ink/15 pt-6">
+              <p className="text-[0.84rem] text-slate">
+                To make a request, use the{" "}
+                <Link href="/contact" className="underline decoration-ink/30 underline-offset-2 hover:text-ink">
+                  contact form
+                </Link>{" "}
+                and mention that your message concerns your personal data.
               </p>
             </div>
           </div>
         </div>
       </section>
-    </div>
+    </>
   );
 }

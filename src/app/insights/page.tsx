@@ -7,43 +7,48 @@ import { articles } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Insights",
   description:
-    "Field notes from live creator campaigns, YouTube channel vetting, and retention animation timelines.",
+    "Practical notes on creator marketing, vetting, briefs and measurement — written from real campaign work.",
 };
 
 export default function InsightsPage() {
   return (
-    <div className="silk-emerald-canvas overflow-x-clip text-paper">
+    <>
       <PageHero
-        eyebrow="FIELD NOTES"
+        eyebrow="Insights"
         title={
           <>
-            Notes from real{" "}
-            <span className="serif-accent font-normal text-[#6ee7b7]">
-              creator deals.
-            </span>
+            Notes from the{" "}
+            <span className="serif-accent text-lime">work.</span>
           </>
         }
-        intro="Short notes written from real campaigns, creator negotiations, and channel audits — no recycled marketing theory."
+        intro="Short, practical reads for marketers planning a creator campaign. No trend reports, no filler — just the decisions that tend to matter."
         aside={
-          <div className="telemetry-card w-full rounded-xl p-5 md:max-w-xs">
-            <p className="font-mono text-[0.62rem] uppercase tracking-[0.16em] text-[#6ee7b7]">
-              WRITTEN FROM LIVE LOGS
+          <div className="w-full rounded-xl border border-white/12 bg-white/[0.04] p-5 backdrop-blur-sm md:max-w-xs">
+            <p className="text-[0.6rem] font-medium uppercase tracking-[0.16em] text-paper/40">
+              How we write these
             </p>
-            <p className="mt-3 text-xs leading-relaxed text-paper/65">
-              Every article comes directly from PC hardware builds like Toasty Bros,
-              AI workflow deals, and creator animation timelines.
+            <p className="mt-3 text-[0.82rem] leading-relaxed text-paper/60">
+              These come from live campaigns and real negotiations. Names and numbers are removed, but the lessons are not.
             </p>
           </div>
         }
       />
 
-      <section className="py-14 md:py-20">
+      <section className="bg-paper py-14 md:py-20">
         <div className="shell">
           <InsightsExplorer articles={articles} />
         </div>
       </section>
 
-      <CtaBand />
-    </div>
+      <CtaBand
+        title={
+          <>
+            Reading is useful.{" "}
+            <span className="serif-accent">A shortlist is better.</span>
+          </>
+        }
+        text="Tell us who you need to reach. We’ll come back with creators worth a conversation, not a directory export."
+      />
+    </>
   );
 }

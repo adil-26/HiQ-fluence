@@ -20,11 +20,10 @@ export function ContactForm() {
     try {
       const params = new URLSearchParams(window.location.search);
       if (params.get("role") === "creator") {
-        // Set on next microtask to stay clean with React effect rules
         queueMicrotask(() => setRole("creator"));
       }
     } catch {
-      // Ignore query parse failures
+      // Ignore query parse failures.
     }
   }, []);
 
@@ -40,18 +39,15 @@ export function ContactForm() {
 
     const nextErrors: Errors = {};
     if (name.length < 2) nextErrors.name = "Please tell us your name.";
-    if (!emailPattern.test(email))
-      nextErrors.email = "Please use a valid email address.";
+    if (!emailPattern.test(email)) nextErrors.email = "Please use a valid email address.";
     if (message.length < 10)
-      nextErrors.message =
-        "A short note about the product or channel helps us reply properly.";
+      nextErrors.message = "A short note helps us reply properly.";
 
     setErrors(nextErrors);
     setServerError("");
     if (Object.keys(nextErrors).length > 0) {
       const first = Object.keys(nextErrors)[0];
-      const el = form.querySelector<HTMLElement>(`[name="${first}"]`);
-      el?.focus();
+      form.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
       return;
     }
 
@@ -64,16 +60,14 @@ export function ContactForm() {
           name,
           email,
           company: String(data.get("company") ?? "").trim(),
-          scope: `${role === "creator" ? "Creator" : "Brand"} · ${String(data.get("scope") ?? "").trim()}`,
+          scope: `${role === "creator" ? "Creator" : "Brand"} — ${String(data.get("scope") ?? "").trim()}`,
           message,
           fax,
         }),
       });
 
       if (!response.ok) {
-        const payload = (await response.json().catch(() => null)) as
-          | { error?: string }
-          | null;
+        const payload = (await response.json().catch(() => null)) as { error?: string } | null;
         throw new Error(payload?.error ?? "Something went wrong.");
       }
 
@@ -81,32 +75,21 @@ export function ContactForm() {
       form.reset();
     } catch (error) {
       setStatus("error");
-      setServerError(
-        error instanceof Error
-          ? error.message
-          : "Something went wrong. Please email us instead.",
-      );
+      setServerError(error instanceof Error ? error.message : "Something went wrong. Please email us instead.");
     }
   }
 
   if (status === "success") {
     return (
-      <div
-        className="telemetry-panel rounded-2xl p-8 md:p-10"
-        role="status"
-        aria-live="polite"
-      >
-        <span className="flex size-11 items-center justify-center rounded-full bg-[#6ee7b7] text-[#050a08]">
+      <div className="rounded-2xl border border-ink/12 bg-paper-2/60 p-8 md:p-10" role="status" aria-live="polite">
+        <span className="flex size-11 items-center justify-center rounded-full bg-lime text-ink">
           <Check className="size-5" />
         </span>
-        <h2 className="display mt-6 text-[2rem] text-paper">Message sent.</h2>
-        <p className="mt-3 max-w-[42ch] text-[0.95rem] leading-relaxed text-paper/65">
-          Thanks — it has landed. We read every enquiry ourselves and reply within two
-          working days. If urgent, email{" "}
-          <a
-            href="mailto:hello@hiqfluence.com"
-            className="font-medium text-[#6ee7b7] underline underline-offset-4"
-          >
+        <h2 className="display mt-6 text-[2rem] text-ink">Message received.</h2>
+        <p className="mt-3 max-w-[42ch] text-[0.96rem] leading-relaxed text-slate">
+          Thanks — it’s with us. We read every enquiry ourselves and reply within two working days.
+          If it’s urgent, email{" "}
+          <a href="mailto:hello@hiqfluence.com" className="font-medium text-ink underline decoration-ink/30 underline-offset-2">
             hello@hiqfluence.com
           </a>
           .
@@ -114,9 +97,9 @@ export function ContactForm() {
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className="mt-7 inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#6ee7b7] hover:underline"
+          className="link-mark mt-7 inline-flex text-[0.85rem] font-medium text-ink"
         >
-          SEND ANOTHER MESSAGE
+          Send another message
           <ArrowUpRight className="size-3.5" />
         </button>
       </div>
@@ -124,48 +107,37 @@ export function ContactForm() {
   }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      noValidate
-      className="telemetry-panel rounded-2xl p-6 md:p-8"
-    >
+    <form onSubmit={handleSubmit} noValidate className="rounded-2xl border border-ink/12 bg-paper-2/50 p-6 md:p-8">
       <div className="mb-6">
-        <p className="font-mono text-[0.68rem] font-medium uppercase tracking-[0.14em] text-paper/60">
-          I AM REACHING OUT AS A
+        <p className="text-[0.68rem] font-medium uppercase tracking-[0.14em] text-ink/65">
+          I’m reaching out as a
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={() => setRole("brand")}
-            className={`rounded-lg px-4 py-2 font-mono text-xs font-semibold transition ${
-              role === "brand"
-                ? "bg-[#6ee7b7] text-[#050a08]"
-                : "border border-white/15 bg-white/[0.03] text-paper/75 hover:border-emerald-400/40"
-            }`}
-          >
-            Influencer Marketing (For Brands)
-          </button>
-          <button
-            type="button"
-            onClick={() => setRole("creator")}
-            className={`rounded-lg px-4 py-2 font-mono text-xs font-semibold transition ${
-              role === "creator"
-                ? "bg-[#6ee7b7] text-[#050a08]"
-                : "border border-white/15 bg-white/[0.03] text-paper/75 hover:border-emerald-400/40"
-            }`}
-          >
-            Creator Animation (First 2 Free)
-          </button>
+          {(["brand", "creator"] as const).map((value) => {
+            const active = role === value;
+            const label = value === "brand" ? "Brand / marketer" : "Creator";
+            return (
+              <button
+                key={value}
+                type="button"
+                onClick={() => setRole(value)}
+                className={`rounded-full px-4 py-2 text-[0.78rem] font-medium transition-colors ${
+                  active
+                    ? "bg-ink text-paper"
+                    : "border border-ink/15 bg-paper text-ink/70 hover:border-ink/35 hover:text-ink"
+                }`}
+              >
+                {label}
+              </button>
+            );
+          })}
         </div>
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label
-            htmlFor="name"
-            className="font-mono text-[0.68rem] font-medium uppercase tracking-[0.12em] text-paper/65"
-          >
-            Name <span className="text-[#6ee7b7]">*</span>
+          <label htmlFor="name" className="text-[0.72rem] font-medium uppercase tracking-[0.12em] text-ink/70">
+            Name <span className="text-signal">*</span>
           </label>
           <input
             id="name"
@@ -175,21 +147,14 @@ export function ContactForm() {
             placeholder="Your name"
             aria-invalid={Boolean(errors.name)}
             aria-describedby={errors.name ? "name-error" : undefined}
-            className="field-dark mt-2"
+            className="field mt-2"
           />
-          {errors.name ? (
-            <p id="name-error" className="mt-1.5 text-[0.75rem] text-red-400">
-              {errors.name}
-            </p>
-          ) : null}
+          {errors.name ? <p id="name-error" className="mt-1.5 text-[0.75rem] text-[#b42318]">{errors.name}</p> : null}
         </div>
 
         <div>
-          <label
-            htmlFor="email"
-            className="font-mono text-[0.68rem] font-medium uppercase tracking-[0.12em] text-paper/65"
-          >
-            Email address <span className="text-[#6ee7b7]">*</span>
+          <label htmlFor="email" className="text-[0.72rem] font-medium uppercase tracking-[0.12em] text-ink/70">
+            Email address <span className="text-signal">*</span>
           </label>
           <input
             id="email"
@@ -199,66 +164,48 @@ export function ContactForm() {
             placeholder="you@company.com"
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? "email-error" : undefined}
-            className="field-dark mt-2"
+            className="field mt-2"
           />
-          {errors.email ? (
-            <p id="email-error" className="mt-1.5 text-[0.75rem] text-red-400">
-              {errors.email}
-            </p>
-          ) : null}
+          {errors.email ? <p id="email-error" className="mt-1.5 text-[0.75rem] text-[#b42318]">{errors.email}</p> : null}
         </div>
       </div>
 
       <div className="mt-5 grid gap-5 sm:grid-cols-2">
         <div>
-          <label
-            htmlFor="company"
-            className="font-mono text-[0.72rem] font-medium uppercase tracking-[0.12em] text-slate-200"
-          >
-            Product URL or Channel Handle
+          <label htmlFor="company" className="text-[0.72rem] font-medium uppercase tracking-[0.12em] text-ink/70">
+            {role === "creator" ? "Channel / handle" : "Company / website"}
           </label>
           <input
             id="company"
             name="company"
             type="text"
             autoComplete="organization"
-            placeholder={
-              role === "creator"
-                ? "e.g. youtube.com/@YourChannel"
-                : "e.g. https://yourbrand.com"
-            }
-            className="field-dark mt-2"
+            placeholder={role === "creator" ? "e.g. youtube.com/@yourchannel" : "Where you work"}
+            className="field mt-2"
           />
         </div>
 
         <div>
-          <label
-            htmlFor="scope"
-            className="font-mono text-[0.72rem] font-medium uppercase tracking-[0.12em] text-slate-200"
-          >
-            {role === "creator" ? "Channel Tier / Goal" : "Campaign Sprint Budget"}
+          <label htmlFor="scope" className="text-[0.72rem] font-medium uppercase tracking-[0.12em] text-ink/70">
+            {role === "creator" ? "What you need" : "What you’re planning"}
           </label>
-          <select
-            id="scope"
-            name="scope"
-            className="field-dark mt-2 bg-[#0b101d]"
-            defaultValue=""
-          >
+          <select id="scope" name="scope" className="field mt-2" defaultValue="">
             <option value="" disabled>
-              {role === "creator" ? "Select your channel focus" : "Select approximate range"}
+              {role === "creator" ? "Pick one" : "Pick one"}
             </option>
             {role === "creator" ? (
               <>
-                <option value="2 Free Animations Trial">First 2 Free Animations ($0)</option>
-                <option value="10K-50K Channel + Animation">10K–50K Views · Per-Cut Pack</option>
-                <option value="50K+ Brand Deals & Animation">50K+ Views · Sponsorships & Animation</option>
+                <option value="2 Free Animations Trial">2 free animation cuts (test)</option>
+                <option value="Per-cut animation">Per-cut animation</option>
+                <option value="Batch animation">Regular/batch animation</option>
+                <option value="Not sure">Not sure yet</option>
               </>
             ) : (
               <>
-                <option value="Sprint Test ($2.5k-$5k)">3–5 Creator Sprint ($2.5k–$5k)</option>
-                <option value="Growth Batch ($5k-$12k)">Growth Batch ($5k–$12k)</option>
-                <option value="Quarterly Pipeline ($12k+)">Quarterly Pipeline ($12k+)</option>
-                <option value="Custom / Need Advice">Not decided — advise on budget</option>
+                <option value="Creator campaign">Creator campaign</option>
+                <option value="Creator shortlist / vetting">Creator shortlist / vetting</option>
+                <option value="Ongoing program">Ongoing program</option>
+                <option value="Not sure">Not sure yet</option>
               </>
             )}
           </select>
@@ -266,74 +213,56 @@ export function ContactForm() {
       </div>
 
       <div className="mt-5">
-        <label
-          htmlFor="message"
-          className="font-mono text-[0.72rem] font-medium uppercase tracking-[0.12em] text-slate-200"
-        >
-          Short Note <span className="text-emerald-300">*</span>
+        <label htmlFor="message" className="text-[0.72rem] font-medium uppercase tracking-[0.12em] text-ink/70">
+          A short note <span className="text-signal">*</span>
         </label>
         <textarea
           id="message"
           name="message"
-          rows={4}
+          rows={5}
           maxLength={1200}
           placeholder={
             role === "creator"
-              ? "Which 2 free animation styles do you want to try (or drop a voiceover note)?"
-              : "Product, target audience, and ideal launch month."
+              ? "What kind of videos do you make, and where would animation help? A link or timestamp is useful."
+              : "What are you launching, who is it for, and when do you want it live?"
           }
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? "message-error" : "message-hint"}
-          className="field-dark mt-2 resize-y"
+          className="field mt-2 resize-y"
         />
         <div className="mt-1.5 flex items-start justify-between gap-4">
           {errors.message ? (
-            <p id="message-error" className="text-xs text-red-400">
-              {errors.message}
-            </p>
+            <p id="message-error" className="text-[0.75rem] text-[#b42318]">{errors.message}</p>
           ) : (
-            <p id="message-hint" className="text-xs text-slate-300">
-              Direct reply from Adil or Areeb within 48 hours · hello@hiqfluence.com
-            </p>
+            <p id="message-hint" className="text-[0.72rem] text-slate/70">A few lines is plenty.</p>
           )}
-          <p className="shrink-0 font-mono text-xs tabular-nums text-slate-400">
-            max 1,200
-          </p>
+          <p className="shrink-0 text-[0.65rem] tabular-nums text-slate/50">max 1,200</p>
         </div>
       </div>
 
-      {/* Honeypot. People never see it; bots usually fill it. */}
+      {/* Honeypot */}
       <div className="absolute left-[-9999px] top-auto h-px w-px overflow-hidden" aria-hidden="true">
         <label htmlFor="fax">Fax number</label>
         <input id="fax" name="fax" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <div className="mt-7 flex flex-col gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
-        <p className="max-w-[34ch] text-[0.72rem] leading-relaxed text-paper/50">
-          Fields marked <span className="text-[#6ee7b7]">*</span> are required. See
-          our{" "}
-          <Link href="/privacy" className="text-paper/75 underline underline-offset-2 hover:text-[#6ee7b7]">
+      <div className="mt-7 flex flex-col gap-4 border-t border-ink/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <p className="max-w-[34ch] text-[0.72rem] leading-relaxed text-slate/70">
+          Fields marked <span className="text-signal">*</span> are required. See our{" "}
+          <Link href="/privacy" className="underline decoration-ink/30 underline-offset-2 hover:text-ink">
             privacy notice
           </Link>
           .
         </p>
-        <Button
-          type="submit"
-          variant="lime"
-          disabled={status === "submitting"}
-          className="shrink-0 !rounded-lg !bg-[#6ee7b7] !font-mono !text-xs !font-bold !text-[#050a08] disabled:cursor-wait disabled:opacity-70"
-        >
-          {status === "submitting" ? "SENDING…" : "SEND MESSAGE"}
+        <Button type="submit" variant="ink" disabled={status === "submitting"} className="shrink-0 disabled:cursor-wait disabled:opacity-70">
+          {status === "submitting" ? "Sending…" : "Send message"}
         </Button>
       </div>
 
       {status === "error" ? (
-        <p className="mt-4 rounded-lg border border-red-400/30 bg-red-500/10 px-4 py-3 text-[0.8rem] text-red-300">
+        <p className="mt-4 rounded-lg border border-[#b42318]/25 bg-[#b42318]/5 px-4 py-3 text-[0.8rem] text-[#b42318]">
           {serverError} You can also email{" "}
-          <a href="mailto:hello@hiqfluence.com" className="underline">
-            hello@hiqfluence.com
-          </a>
-          .
+          <a href="mailto:hello@hiqfluence.com" className="underline">hello@hiqfluence.com</a>.
         </p>
       ) : null}
     </form>
