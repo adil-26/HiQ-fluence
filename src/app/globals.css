@@ -117,9 +117,19 @@ body {
   background-size: 18px 18px;
 }
 .spotlight {
-  background:
+  background-color: var(--color-ink);
+  background-image:
     radial-gradient(ellipse 55% 60% at 72% 28%, color-mix(in srgb, var(--color-lime) 18%, transparent), transparent 70%),
     radial-gradient(ellipse 40% 45% at 18% 70%, color-mix(in srgb, #7aa2ff 14%, transparent), transparent 72%);
+}
+.kingkong-stripes {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.025) 0px,
+    rgba(255, 255, 255, 0.025) 1px,
+    transparent 1px,
+    transparent 14px
+  );
 }
 .photo-frame {
   position: relative;

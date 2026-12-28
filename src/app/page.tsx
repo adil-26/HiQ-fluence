@@ -87,80 +87,65 @@ const creatorStack = [
 export default function HomePage() {
   return (
     <>
-      {/* SECTION 1: HERO — Bold King Kong Direct-Response Promise + In-House Video Reel */}
-      <section className="grain spotlight relative overflow-hidden bg-ink text-paper">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 grid-lines opacity-[0.14]" />
-        <div className="shell relative pb-16 pt-10 md:pb-24 md:pt-14">
-          <div className="inline-flex items-center gap-2.5 rounded-full border border-lime/35 bg-lime/12 px-4 py-1.5 font-mono text-[0.66rem] font-semibold uppercase tracking-[0.16em] text-lime">
-            <span className="pulse-ring inline-block size-2 rounded-full bg-lime" />
-            US &amp; UK Brands + YouTube Creators · Proven with Toasty Bros &amp; AI Labs
+      {/* SECTION 1: KING KONG HERO — Dark Obsidian (#111018), Breaking-News Guarantee Hook + Studio Reel */}
+      <section className="grain spotlight kingkong-stripes relative overflow-hidden bg-[#111018] text-white">
+        <div className="shell relative pb-16 pt-10 text-center md:pb-22 md:pt-14">
+          <div className="mx-auto inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 text-[0.7rem] font-semibold uppercase tracking-[0.14em]">
+            <span className="rounded-full bg-[#ff5a1f] px-2.5 py-0.5 text-[0.64rem] font-bold tracking-[0.14em] text-white">
+              Breaking News
+            </span>
+            <span className="text-white/90">Updated Dec 28, 2026</span>
+            <span className="hidden text-white/35 sm:inline">•</span>
+            <span className="text-[#a8e61d]">US &amp; UK Brands + YouTubers</span>
           </div>
 
-          <div className="mt-7 grid gap-10 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-7">
-              <h1 className="max-w-[14ch] font-display text-[clamp(2.65rem,5.9vw,5.15rem)] font-semibold leading-[0.94] tracking-[-0.045em] text-paper">
-                More Buyers From YouTube In 48 Hours—{" "}
-                <span className="font-serif font-normal italic tracking-[-0.02em] text-lime">
-                  Or $0 In Retainers.
-                </span>
-              </h1>
+          <h1 className="mx-auto mt-6 max-w-[18ch] font-display text-[clamp(2.45rem,5.7vw,4.9rem)] font-semibold leading-[0.98] tracking-[-0.04em] text-white">
+            We Guarantee Qualified YouTube Buyers In 48 Hours—{" "}
+            <span className="font-serif font-normal italic tracking-[-0.02em] text-[#a8e61d]">
+              Or You Pay $0 In Retainers!
+            </span>
+          </h1>
 
-              <p className="mt-6 max-w-[38rem] text-[1.05rem] leading-relaxed text-paper/82 md:text-[1.16rem]">
-                HiQfluence runs two growth engines under one roof: we book{" "}
-                <strong className="text-paper">hand-vetted US &amp; UK creators (50K–500K+ median views)</strong>{" "}
-                that bring brands real product sales, and we build{" "}
-                <strong className="text-lime">custom retention animation (first 2 cuts $0)</strong>{" "}
-                so creators hold viewers past minute three.
-              </p>
+          <p className="mx-auto mt-5 max-w-[44rem] text-[1.04rem] leading-relaxed text-white/85 md:text-[1.16rem]">
+            No, we haven’t lost our marbles. And yes, we put it in writing. HiQfluence books{" "}
+            <strong className="text-white">hand-vetted US &amp; UK creators (50K–500K+ median views)</strong>{" "}
+            for brands like <strong className="text-white">Toasty Bros &amp; AI Labs</strong>—and produces{" "}
+            <strong className="text-[#a8e61d]">retention-boosting creator animations (first 2 cuts $0)</strong>.
+          </p>
 
-              {/* Signature King Kong Double-Line Action Button */}
-              <div className="mt-8 flex flex-wrap items-stretch gap-4">
-                <Link
-                  href="/#contact"
-                  className="group inline-flex flex-col items-start justify-center rounded-2xl bg-lime px-6 py-3.5 text-ink shadow-[0_18px_40px_-14px_rgba(168,230,29,0.55)] transition hover:-translate-y-0.5 hover:bg-[#b8f332]"
-                >
-                  <span className="flex items-center gap-2 font-display text-[1rem] font-semibold tracking-[-0.02em]">
-                    Claim Your Free 48h Creator Shortlist
-                    <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </span>
-                  <span className="mt-0.5 text-[0.7rem] font-medium text-ink/75">
-                    Be quick! Only 4 brand sprint slots open this month · $0 retainers
-                  </span>
-                </Link>
+          {/* Primary King Kong Dual-Line CTAs */}
+          <div className="mt-8 flex flex-wrap items-stretch justify-center gap-4">
+            <Link
+              href="/#contact"
+              className="group inline-flex flex-col items-center justify-center rounded-2xl bg-[#a8e61d] px-7 py-4 text-[#111018] shadow-[0_20px_50px_-14px_rgba(168,230,29,0.6)] transition hover:-translate-y-0.5 hover:bg-[#b8f332]"
+            >
+              <span className="flex items-center gap-2 font-display text-[1.05rem] font-bold tracking-[-0.02em]">
+                Claim Your Free 48h Creator Shortlist
+                <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </span>
+              <span className="mt-0.5 text-[0.72rem] font-semibold text-[#111018]/80">
+                Be quick! Only 4 starter brand sprint slots open · $0 monthly retainers
+              </span>
+            </Link>
 
-                <Link
-                  href="/#animation"
-                  className="inline-flex flex-col items-start justify-center rounded-2xl border border-white/25 bg-white/[0.04] px-5 py-3.5 text-paper transition hover:border-lime hover:bg-white/[0.08]"
-                >
-                  <span className="font-display text-[0.95rem] font-semibold">
-                    Creators: Get 2 Free Cuts →
-                  </span>
-                  <span className="mt-0.5 text-[0.7rem] text-paper/65">
-                    12 animation styles · Zero upfront deposit
-                  </span>
-                </Link>
-              </div>
+            <Link
+              href="/#animation"
+              className="inline-flex flex-col items-center justify-center rounded-2xl border border-white/25 bg-white/[0.06] px-6 py-4 text-white transition hover:border-[#a8e61d] hover:bg-white/[0.1]"
+            >
+              <span className="font-display text-[0.98rem] font-semibold">
+                YouTubers: Claim 2 Free Animations →
+              </span>
+              <span className="mt-0.5 text-[0.72rem] text-white/70">
+                12 formats · Timed to your voiceover · $0 upfront
+              </span>
+            </Link>
+          </div>
 
-              <div className="mt-8 grid max-w-xl grid-cols-3 gap-4 border-t border-white/12 pt-5">
-                <div>
-                  <p className="stat-value text-2xl text-lime sm:text-3xl">48h</p>
-                  <p className="mt-1 text-[0.74rem] text-paper/65">Shortlist turnaround</p>
-                </div>
-                <div>
-                  <p className="stat-value text-2xl text-paper sm:text-3xl">61+</p>
-                  <p className="mt-1 text-[0.74rem] text-paper/65">US/UK 50K–100K creators</p>
-                </div>
-                <div>
-                  <p className="stat-value text-2xl text-paper sm:text-3xl">$0</p>
-                  <p className="mt-1 text-[0.74rem] text-paper/65">Retainer or first 2 cuts</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Live Hero Video Frame */}
-            <div className="lg:col-span-5">
-              <div className="telemetry-panel overflow-hidden rounded-3xl p-3">
-                <div className="relative aspect-[16/11] overflow-hidden rounded-2xl border border-white/10 bg-black">
+          {/* Centered Hero Proof Theater + Live Video Reel */}
+          <div className="mx-auto mt-10 max-w-5xl rounded-3xl border border-white/15 bg-[#191824] p-3 text-left shadow-[0_36px_90px_-24px_rgba(0,0,0,0.85)] sm:p-4">
+            <div className="grid gap-5 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-7">
+                <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-white/12 bg-black">
                   <video
                     src="/videos/hiqfluence-launch.mp4"
                     autoPlay
@@ -171,11 +156,41 @@ export default function HomePage() {
                     className="h-full w-full object-cover"
                   />
                 </div>
-                <div className="mt-3 flex items-center justify-between px-2 py-1 text-xs text-paper/75">
-                  <span>HiQfluence Studio · Motion &amp; Sponsor Reel</span>
-                  <a href="#proof" className="font-semibold text-lime hover:underline">
-                    See YouTube Proof ↓
-                  </a>
+              </div>
+
+              <div className="flex flex-col justify-between space-y-4 px-2 py-1 lg:col-span-5">
+                <div>
+                  <span className="inline-flex items-center gap-2 font-mono text-[0.66rem] font-semibold uppercase tracking-[0.16em] text-[#a8e61d]">
+                    <span className="pulse-ring inline-block size-2 rounded-full bg-[#a8e61d]" />
+                    Two-Sided Agency Engine
+                  </span>
+                  <h2 className="mt-2 font-display text-[1.35rem] font-semibold leading-snug text-white">
+                    Watch our studio reel, then scroll for live Toasty Bros &amp; US/UK creator proof.
+                  </h2>
+                </div>
+
+                <div className="grid grid-cols-3 gap-2.5 border-y border-white/12 py-3.5">
+                  <div>
+                    <p className="stat-value text-xl text-[#a8e61d] sm:text-2xl">48h</p>
+                    <p className="mt-0.5 text-[0.68rem] text-white/70">Vetted shortlist</p>
+                  </div>
+                  <div>
+                    <p className="stat-value text-xl text-white sm:text-2xl">61+</p>
+                    <p className="mt-0.5 text-[0.68rem] text-white/70">US/UK 50K–100K</p>
+                  </div>
+                  <div>
+                    <p className="stat-value text-xl text-white sm:text-2xl">$0</p>
+                    <p className="mt-0.5 text-[0.68rem] text-white/70">Retainer fee</p>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap gap-2 text-[0.72rem] text-white/80">
+                  <span className="rounded-full border border-white/15 bg-white/[0.06] px-3 py-1">
+                    ✓ Toasty Bros &amp; AI Labs Proven
+                  </span>
+                  <span className="rounded-full border border-white/15 bg-white/[0.06] px-3 py-1">
+                    ✓ 50/50 Milestone Payouts
+                  </span>
                 </div>
               </div>
             </div>
