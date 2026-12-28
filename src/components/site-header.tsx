@@ -7,9 +7,10 @@ import { Logo } from "@/components/logo";
 import { ArrowUpRight } from "@/components/icons";
 
 const nav = [
-  { href: "/#proof-videos", label: "Video Proof" },
-  { href: "/creator-animation", label: "Creator Animation" },
-  { href: "/#offer", label: "Offer & Payouts" },
+  { href: "/#proof", label: "Video Proof" },
+  { href: "/#brands", label: "For Brands" },
+  { href: "/#animation", label: "Creator Animation" },
+  { href: "/#guarantee", label: "Guarantee" },
   { href: "/#contact", label: "Contact" },
 ];
 

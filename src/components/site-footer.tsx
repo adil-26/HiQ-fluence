@@ -25,9 +25,10 @@ export function SiteFooter() {
           </a>
         </div>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.8rem] text-paper/55">
-          <Link href="/#proof-videos" className="hover:text-paper">Video Proof</Link>
-          <Link href="/creator-animation" className="hover:text-paper">Creator Animation</Link>
-          <Link href="/#offer" className="hover:text-paper">Offer &amp; Payouts</Link>
+          <Link href="/#proof" className="hover:text-paper">Video Proof</Link>
+          <Link href="/#brands" className="hover:text-paper">For Brands</Link>
+          <Link href="/#animation" className="hover:text-paper">Creator Animation</Link>
+          <Link href="/#guarantee" className="hover:text-paper">Guarantee</Link>
           <Link href="/#contact" className="hover:text-paper">Contact</Link>
           <span className="text-paper/25">|</span>
           <span>© 2026 HiQfluence</span>
