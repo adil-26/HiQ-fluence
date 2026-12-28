@@ -10,7 +10,7 @@ const marqueeItems = [
   "US & UK BRANDS ONLY",
   "48H VETTED CREATOR SHORTLIST",
   "QUOTED PER CREATOR ROSTER · $0 RETAINER",
-  "TOASTY BROS (93.7K MEDIAN VIEWS) & AI LABS",
+  "CYBERGHOST × TOASTY BROS (139.3K VIEWS) & AI LABS",
   "LAST 12 UPLOADS CHECKED",
   "50% BOOKING & KIT SHIPPING / 50% LIVE UPLOAD",
 ];
@@ -46,14 +46,14 @@ const brandChecklist = [
 
 const videoProofCards = [
   {
-    badge: "Toasty Bros · Live Proof",
-    title: "Can This $380 Ryzen 5 Laptop Game? (Toasty Bros)",
-    creator: "Toasty Bros (USA · 958K subs · 93.7K channel median)",
-    metric: "128,466 views · 1,414 likes",
+    badge: "CyberGhost × Toasty Bros",
+    title: "BestBuy $350 Laptop... But Can It Game? (CyberGhost VPN Sponsor)",
+    creator: "Toasty Bros (USA · 958K subs · Dec 6, 2026)",
+    metric: "139,332 views · 1,791 likes",
     summary:
-      "Real on-camera PC hardware testing from our verified partner channel—holding high buyer intent from intro to live benchmark.",
+      "Sponsored by CyberGhost VPN (84% OFF + 4 months free). Natural on-camera tech integration inside a high-intent hardware test.",
     type: "youtube" as const,
-    src: "https://www.youtube-nocookie.com/embed/491KyMcBLyY?rel=0&modestbranding=1",
+    src: "https://www.youtube-nocookie.com/embed/27ww5XM10pM?rel=0&modestbranding=1",
   },
   {
     badge: "Category Benchmark · Setup",
@@ -134,8 +134,8 @@ export default function HomePage() {
               <div className="lg:col-span-7">
                 <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-white/12 bg-black">
                   <iframe
-                    src="https://www.youtube-nocookie.com/embed/491KyMcBLyY?rel=0&modestbranding=1"
-                    title="Toasty Bros PC Hardware Integration Benchmark"
+                    src="https://www.youtube-nocookie.com/embed/27ww5XM10pM?rel=0&modestbranding=1"
+                    title="CyberGhost VPN x Toasty Bros Integration"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowFullScreen
                     className="h-full w-full border-0"
@@ -150,7 +150,7 @@ export default function HomePage() {
                     Verified US &amp; UK Reach
                   </span>
                   <h2 className="mt-2 font-display text-[1.35rem] font-semibold leading-snug text-white">
-                    Proven alongside Toasty Bros (93.7K channel median) &amp; AI Labs.
+                    Proven alongside CyberGhost × Toasty Bros (139.3K views) &amp; AI Labs.
                   </h2>
                   <p className="mt-2 text-[0.82rem] leading-relaxed text-white/70">
                     Right now we maintain 61 vetted US &amp; UK 50K–100K channels averaging{" "}
@@ -336,28 +336,28 @@ export default function HomePage() {
             <article className="rounded-3xl border border-ink/15 bg-paper p-7 shadow-[0_18px_45px_-30px_rgba(17,16,24,0.35)]">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span className="rounded-full bg-ink px-3 py-1 font-mono text-[0.62rem] font-semibold uppercase tracking-[0.14em] text-lime">
-                  Case Study 01 · PC Hardware
+                  Case Study 01 · CyberGhost × Toasty Bros
                 </span>
                 <span className="font-mono text-[0.7rem] font-semibold text-signal">
-                  Toasty Bros (USA · 958K Subs)
+                  Toasty Bros (USA · Dec 6, 2026)
                 </span>
               </div>
               <h3 className="mt-4 font-display text-[1.45rem] font-semibold tracking-[-0.02em] text-ink">
-                Toasty Bros — Buyer-Intent Hardware Integrations
+                CyberGhost VPN on Toasty Bros — Privacy &amp; PC Build Integration
               </h3>
               <p className="mt-2.5 text-[0.88rem] leading-relaxed text-slate">
-                Working with hands-on US PC build channels proves why authentic workbench testing
-                beats polished studio scripts. Buyers watch these builds right before purchasing GPUs,
-                laptops, desks, and peripherals.
+                Featured CyberGhost VPN (84% off + 4 months free bundle) directly inside Toasty
+                Bros’ viral budget laptop test (“BestBuy $350 Laptop... But Can It Game?”), putting
+                the offer in front of active online PC shoppers.
               </p>
               <div className="mt-5 grid grid-cols-3 gap-3 rounded-2xl bg-paper-2 p-4">
                 <div>
-                  <p className="font-display text-lg font-bold text-ink">93,747</p>
-                  <p className="text-[0.68rem] text-slate">Channel median views</p>
+                  <p className="font-display text-lg font-bold text-ink">139,332</p>
+                  <p className="text-[0.68rem] text-slate">Sponsor video views</p>
                 </div>
                 <div>
-                  <p className="font-display text-lg font-bold text-ink">128,466</p>
-                  <p className="text-[0.68rem] text-slate">Laptop test video views</p>
+                  <p className="font-display text-lg font-bold text-ink">93,747</p>
+                  <p className="text-[0.68rem] text-slate">Channel median views</p>
                 </div>
                 <div>
                   <p className="font-display text-lg font-bold text-signal">Under NDA</p>
