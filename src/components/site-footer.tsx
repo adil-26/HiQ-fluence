@@ -25,13 +25,13 @@ export function SiteFooter() {
           </a>
         </div>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.82rem] font-medium text-[#555555]">
-          <Link href="/#services" className="hover:text-[#e3141c]">Solutions</Link>
-          <Link href="/#how-we-work" className="hover:text-[#e3141c]">How We Work</Link>
-          <Link href="/#proof" className="hover:text-[#e3141c]">Case Studies</Link>
-          <Link href="/#animation" className="hover:text-[#e3141c]">Creator Studio</Link>
+          <Link href="/#services" className="hover:text-[#e3141c]">Services</Link>
+          <Link href="/#how-we-work" className="hover:text-[#e3141c]">Process</Link>
+          <Link href="/#faq" className="hover:text-[#e3141c]">FAQs</Link>
           <Link href="/#contact" className="hover:text-[#e3141c]">Contact</Link>
+          <Link href="/privacy" className="hover:text-[#e3141c]">Privacy</Link>
           <span className="text-[#0b0b0b]/25">|</span>
-          <span>US &amp; UK Markets</span>
+          <span>United States &amp; United Kingdom</span>
           <span className="text-[#0b0b0b]/25">|</span>
           <span>© 2026 HiQfluence</span>
         </div>
