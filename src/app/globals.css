@@ -1,18 +1,18 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #111018;
-  --color-ink-2: #191824;
-  --color-ink-3: #242234;
+  --color-ink: #0b0b0b;
+  --color-ink-2: #161616;
+  --color-ink-3: #222222;
   --color-paper: #ffffff;
-  --color-paper-2: #f4f5f7;
-  --color-lime: #a8e61d;
-  --color-signal: #ff5a1f;
-  --color-slate: #434756;
-  --color-mute: #8c91a3;
+  --color-paper-2: #f3f1ec;
+  --color-lime: #e3141c;
+  --color-signal: #e3141c;
+  --color-slate: #555555;
+  --color-mute: #767676;
 
   --font-sans: var(--font-inter);
-  --font-display: var(--font-inter-tight);
+  --font-display: var(--font-anton);
   --font-serif: var(--font-instrument);
 }
 
@@ -35,8 +35,8 @@ body {
 }
 
 ::selection {
-  background: var(--color-lime);
-  color: var(--color-ink);
+  background: #e3141c;
+  color: #ffffff;
 }
 
 /* A quiet, repeatable page frame. */
@@ -119,8 +119,23 @@ body {
 .spotlight {
   background-color: var(--color-ink);
   background-image:
-    radial-gradient(ellipse 55% 60% at 72% 28%, color-mix(in srgb, var(--color-lime) 18%, transparent), transparent 70%),
-    radial-gradient(ellipse 40% 45% at 18% 70%, color-mix(in srgb, #7aa2ff 14%, transparent), transparent 72%);
+    radial-gradient(ellipse 55% 60% at 72% 28%, rgba(227, 20, 28, 0.14), transparent 70%),
+    radial-gradient(ellipse 40% 45% at 18% 70%, rgba(255, 255, 255, 0.05), transparent 72%);
+}
+.elk-mask-x {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.elk-pulse-dot {
+  animation: elkPulse 2.2s ease-in-out infinite;
+}
+@keyframes elkPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(227, 20, 28, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(227, 20, 28, 0);
+  }
 }
 .kingkong-stripes {
   background-image: repeating-linear-gradient(
@@ -212,11 +227,12 @@ body {
   transform: translate(2px, -2px);
 }
 .btn-lime {
-  background: var(--color-lime);
-  color: var(--color-ink);
+  background: #e3141c;
+  color: #ffffff;
 }
 .btn-lime:hover {
-  background: #d7ff57;
+  background: #0b0b0b;
+  color: #ffffff;
 }
 .btn-outline {
   border-color: color-mix(in srgb, var(--color-paper) 40%, transparent);
@@ -753,10 +769,10 @@ details.faq[open] .faq-plus {
 
 @keyframes pulseRing {
   0%, 100% {
-    box-shadow: 0 0 0 0 rgba(200, 245, 60, 0.45);
+    box-shadow: 0 0 0 0 rgba(227, 20, 28, 0.48);
   }
   50% {
-    box-shadow: 0 0 0 7px rgba(200, 245, 60, 0);
+    box-shadow: 0 0 0 7px rgba(227, 20, 28, 0);
   }
 }
 
@@ -768,8 +784,13 @@ details.faq[open] .faq-plus {
 .marquee:hover {
   animation-play-state: paused;
 }
+.elk-mask-x {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.elk-pulse-dot,
 .pulse-ring {
-  animation: pulseRing 2.4s ease-in-out infinite;
+  animation: pulseRing 2.2s ease-in-out infinite;
 }
 .telemetry-panel {
   border: 1px solid rgba(255, 255, 255, 0.12);

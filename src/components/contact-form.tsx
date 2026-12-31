@@ -107,7 +107,7 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="rounded-2xl border border-ink/12 bg-paper-2/50 p-6 md:p-8">
+    <form onSubmit={handleSubmit} noValidate className="rounded-2xl border border-[#0b0b0b]/12 bg-white p-6 shadow-[0_14px_34px_-24px_rgba(11,11,11,0.28)] md:p-8">
       <div className="mb-6">
         <p className="text-[0.68rem] font-medium uppercase tracking-[0.14em] text-ink/65">
           I’m reaching out as a
@@ -254,7 +254,7 @@ export function ContactForm() {
           </Link>
           .
         </p>
-        <Button type="submit" variant="ink" disabled={status === "submitting"} className="shrink-0 disabled:cursor-wait disabled:opacity-70">
+        <Button type="submit" variant="lime" disabled={status === "submitting"} className="shrink-0 disabled:cursor-wait disabled:opacity-70">
           {status === "submitting" ? "Sending…" : "Send message"}
         </Button>
       </div>

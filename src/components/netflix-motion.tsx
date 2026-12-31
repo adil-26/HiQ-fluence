@@ -22,7 +22,7 @@ export function NetflixStyleRail() {
             type="button"
             onClick={() => scrollByAmount(-1)}
             aria-label="Scroll animation styles left"
-            className="flex size-8 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-sm text-paper/80 transition hover:border-indigo-400/50 hover:text-paper"
+            className="flex size-8 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-sm text-white/80 transition hover:border-[#e3141c] hover:text-[#e3141c]"
           >
             ←
           </button>
@@ -30,7 +30,7 @@ export function NetflixStyleRail() {
             type="button"
             onClick={() => scrollByAmount(1)}
             aria-label="Scroll animation styles right"
-            className="flex size-8 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-sm text-paper/80 transition hover:border-indigo-400/50 hover:text-paper"
+            className="flex size-8 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-sm text-white/80 transition hover:border-[#e3141c] hover:text-[#e3141c]"
           >
             →
           </button>
@@ -49,10 +49,10 @@ export function NetflixStyleRail() {
             className="netflix-card group relative flex w-[265px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0b0b12] sm:w-[290px]"
           >
             {/* 16:9 Animated Visual Preview Frame */}
-            <div className="relative aspect-[16/9] w-full overflow-hidden bg-[radial-gradient(circle_at_30%_25%,rgba(79,70,229,0.28),rgba(8,8,14,0.96)_72%)] p-3.5">
+            <div className="relative aspect-[16/9] w-full overflow-hidden bg-[radial-gradient(circle_at_30%_25%,rgba(227,20,28,0.28),rgba(11,11,11,0.98)_72%)] p-3.5">
               <svg
                 viewBox="0 0 240 120"
-                className="absolute inset-0 h-full w-full opacity-55 transition-transform duration-700 group-hover:scale-110"
+                className="absolute inset-0 h-full w-full opacity-60 transition-transform duration-700 group-hover:scale-110"
                 aria-hidden="true"
               >
                 <path
@@ -64,7 +64,7 @@ export function NetflixStyleRail() {
                         : "M-10 70 C75 20, 155 100, 250 45"
                   }
                   fill="none"
-                  stroke={i % 2 === 0 ? "#6ee7b7" : "#38bdf8"}
+                  stroke={i % 2 === 0 ? "#e3141c" : "#ffffff"}
                   strokeWidth="2"
                   className="dash-flow"
                 />
@@ -72,27 +72,27 @@ export function NetflixStyleRail() {
                   cx={60 + ((i * 23) % 120)}
                   cy={35 + ((i * 19) % 50)}
                   r="18"
-                  stroke="rgba(129,140,248,0.35)"
+                  stroke="rgba(227,20,28,0.45)"
                   strokeWidth="1"
-                  fill="rgba(79,70,229,0.08)"
+                  fill="rgba(227,20,28,0.1)"
                 />
               </svg>
 
               <div className="relative z-10 flex h-full flex-col justify-between">
                 <div className="flex items-center justify-between">
-                  <span className="rounded-md bg-black/55 px-2 py-0.5 font-mono text-[0.6rem] font-semibold text-paper/80 ring-1 ring-white/10">
+                  <span className="rounded-md bg-black/65 px-2 py-0.5 font-mono text-[0.6rem] font-semibold text-white/85 ring-1 ring-white/15">
                     #{style.index}
                   </span>
-                  <span className="rounded-full bg-emerald-400/20 px-2 py-0.5 text-[0.6rem] font-semibold text-emerald-300">
+                  <span className="rounded-full bg-[#e3141c] px-2 py-0.5 text-[0.6rem] font-semibold text-white">
                     2 Free
                   </span>
                 </div>
 
                 <div className="flex items-center justify-between">
-                  <span className="text-[0.64rem] font-medium text-paper/70">
+                  <span className="text-[0.64rem] font-medium text-white/75">
                     AI + After Effects
                   </span>
-                  <span className="flex size-7 items-center justify-center rounded-full bg-[#4f46e5] text-[0.65rem] font-bold text-white opacity-90 transition-transform duration-300 group-hover:scale-110">
+                  <span className="flex size-7 items-center justify-center rounded-full bg-[#e3141c] text-[0.65rem] font-bold text-white opacity-95 transition-transform duration-300 group-hover:scale-110">
                     ▶
                   </span>
                 </div>
@@ -101,14 +101,14 @@ export function NetflixStyleRail() {
 
             <div className="flex flex-1 flex-col justify-between p-4">
               <div>
-                <h3 className="text-sm font-semibold text-paper transition-colors group-hover:text-indigo-300">
+                <h3 className="text-sm font-semibold text-white transition-colors group-hover:text-[#e3141c]">
                   {style.name}
                 </h3>
-                <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-paper/60">
+                <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-white/65">
                   {style.bestFor}
                 </p>
               </div>
-              <div className="mt-3 flex items-center justify-between border-t border-white/[0.07] pt-2.5 text-[0.66rem] font-medium text-paper/45 group-hover:text-emerald-300">
+              <div className="mt-3 flex items-center justify-between border-t border-white/[0.08] pt-2.5 text-[0.66rem] font-medium text-white/55 group-hover:text-[#e3141c]">
                 <span>Try free cut</span>
                 <ArrowRight className="size-3" />
               </div>

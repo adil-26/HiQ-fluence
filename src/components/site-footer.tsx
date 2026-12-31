@@ -12,25 +12,27 @@ export function SiteFooter() {
   }
 
   return (
-    <footer className="border-t border-white/10 bg-ink text-paper">
-      <div className="shell flex flex-col gap-6 py-10 md:flex-row md:items-end md:justify-between">
+    <footer className="border-t border-[#0b0b0b]/12 bg-white text-[#0b0b0b]">
+      <div className="shell flex flex-col gap-6 py-12 md:flex-row md:items-end md:justify-between">
         <div>
-          <Logo />
-          <p className="mt-4 max-w-sm text-[0.9rem] leading-relaxed text-paper/60">
-            Influencer marketing for brands, and animation support for creators.
+          <Logo tone="dark" />
+          <p className="mt-4 max-w-sm text-[0.9rem] leading-relaxed text-[#555555]">
+            US &amp; UK creator partnerships that convert — plus in-house retention animation for YouTube creators.
           </p>
-          <a href="mailto:hello@hiqfluence.com" className="link-mark mt-4 inline-flex text-sm text-paper/85 hover:text-lime">
+          <a href="mailto:hello@hiqfluence.com" className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#e3141c] hover:text-[#0b0b0b]">
             hello@hiqfluence.com
             <ArrowUpRight className="size-3.5" />
           </a>
         </div>
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.8rem] text-paper/55">
-          <Link href="/#proof" className="hover:text-paper">Video Proof</Link>
-          <Link href="/#brands" className="hover:text-paper">For Brands</Link>
-          <Link href="/#animation" className="hover:text-paper">Creator Animation</Link>
-          <Link href="/#guarantee" className="hover:text-paper">Guarantee</Link>
-          <Link href="/#contact" className="hover:text-paper">Contact</Link>
-          <span className="text-paper/25">|</span>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.82rem] font-medium text-[#555555]">
+          <Link href="/#services" className="hover:text-[#e3141c]">Solutions</Link>
+          <Link href="/#how-we-work" className="hover:text-[#e3141c]">How We Work</Link>
+          <Link href="/#proof" className="hover:text-[#e3141c]">Case Studies</Link>
+          <Link href="/#animation" className="hover:text-[#e3141c]">Creator Studio</Link>
+          <Link href="/#contact" className="hover:text-[#e3141c]">Contact</Link>
+          <span className="text-[#0b0b0b]/25">|</span>
+          <span>US &amp; UK Markets</span>
+          <span className="text-[#0b0b0b]/25">|</span>
           <span>© 2026 HiQfluence</span>
         </div>
       </div>
