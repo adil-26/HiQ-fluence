@@ -22,24 +22,23 @@ export default function ContactPage() {
         eyebrow="Contact"
         title={
           <>
-            Let’s find the right{" "}
-            <span className="serif-accent text-lime">fit.</span>
+            Let’s find the right <span className="text-[#e3141c]">fit.</span>
           </>
         }
         intro="A few lines is enough to start. Tell us what you’re building, who it’s for, and whether you need creators or animation. No deck required."
         aside={
-          <div className="w-full rounded-xl border border-white/12 bg-white/[0.04] p-5 backdrop-blur-sm md:max-w-xs">
-            <p className="text-[0.6rem] font-medium uppercase tracking-[0.16em] text-paper/40">
+          <div className="w-full rounded-2xl border border-[#0b0b0b]/12 bg-[#f3f1ec] p-5 text-[#0b0b0b] md:max-w-xs">
+            <p className="text-[0.66rem] font-semibold uppercase tracking-[0.18em] text-[#e3141c]">
               Direct email
             </p>
             <a
               href="mailto:hello@hiqfluence.com"
-              className="link-mark mt-2 inline-flex text-[0.95rem] text-paper hover:text-lime"
+              className="mt-2 inline-flex items-center gap-1.5 text-[0.95rem] font-semibold text-[#0b0b0b] hover:text-[#e3141c]"
             >
               hello@hiqfluence.com
               <ArrowUpRight className="size-3.5" />
             </a>
-            <p className="mt-4 text-[0.78rem] leading-relaxed text-paper/55">
+            <p className="mt-3 text-[0.8rem] leading-relaxed text-[#555555]">
               We reply within two working days. No newsletter, no automated follow-up sequence.
             </p>
           </div>

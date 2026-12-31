@@ -1,15 +1,15 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
-import { ButtonLink } from "@/components/button-link";
+import { ArrowUpRight } from "@/components/icons";
 
 export function CtaBand({
   eyebrow = "Next step",
   title = (
     <>
-      Your next campaign starts with the{" "}
-      <span className="serif-accent">right creator.</span>
+      Partnerships built for <span className="text-[#e3141c]">real returns.</span>
     </>
   ),
-  text = "Tell us what you’re launching and who needs to hear about it. We’ll suggest where to start — no deck required.",
+  text = "Tell us what you’re launching and who needs to hear about it. Shortlists in 48 hours—zero monthly retainers.",
   action = "Start a conversation",
 }: {
   eyebrow?: string;
@@ -18,39 +18,36 @@ export function CtaBand({
   action?: string;
 }) {
   return (
-    <section className="grain relative overflow-hidden bg-lime py-18 text-ink md:py-24">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 hidden w-[38%] md:block"
-      >
-        <div className="absolute inset-0 border-l border-ink/10 bg-[repeating-linear-gradient(135deg,transparent,transparent_14px,rgba(10,15,36,0.035)_14px,rgba(10,15,36,0.035)_15px)]" />
-        <div className="absolute bottom-8 right-8 rounded-xl border border-ink/10 bg-paper/55 p-4 backdrop-blur-sm">
-          <p className="text-[0.58rem] font-medium uppercase tracking-[0.14em] text-ink/55">
-            What you’ll get
-          </p>
-          <ul className="mt-2 space-y-1.5 text-[0.76rem] text-ink/75">
-            <li className="flex items-center gap-2"><span className="size-1 rounded-full bg-ink/40" />A straight view on fit</li>
-            <li className="flex items-center gap-2"><span className="size-1 rounded-full bg-ink/40" />A realistic starting scope</li>
-            <li className="flex items-center gap-2"><span className="size-1 rounded-full bg-ink/40" />A reply within two working days</li>
-          </ul>
-        </div>
-      </div>
-      <div className="shell relative grid gap-8 md:grid-cols-12 md:items-end">
+    <section className="border-t border-[#0b0b0b]/12 bg-[#f3f1ec] py-16 text-[#0b0b0b] md:py-22">
+      <div className="shell grid gap-8 md:grid-cols-12 md:items-end">
         <div className="md:col-span-8">
-          <p className="eyebrow text-ink/60">{eyebrow}</p>
-          <h2 className="display mt-5 max-w-[16ch] text-[clamp(2.2rem,5.5vw,4.4rem)]">
+          <div className="inline-flex items-center gap-3 text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-[#e3141c]">
+            <span className="h-[2px] w-7 bg-[#e3141c]" />
+            <span>{eyebrow}</span>
+          </div>
+          <h2 className="mt-4 max-w-[16ch] font-display text-[clamp(2.2rem,5vw,4.2rem)] font-normal uppercase leading-[0.96] tracking-[0.015em] text-[#0b0b0b]">
             {title}
           </h2>
         </div>
         <div className="md:col-span-4">
-          <p className="max-w-[34ch] text-[0.98rem] leading-relaxed text-ink/72">
+          <p className="max-w-[34ch] text-[0.95rem] leading-relaxed text-[#555555]">
             {text}
           </p>
-          <ButtonLink href="/contact" variant="ink" className="mt-6">
-            {action}
-          </ButtonLink>
-          <p className="mt-3 text-[0.72rem] text-ink/55">
-            Or email <a href="mailto:hello@hiqfluence.com" className="underline decoration-ink/30 underline-offset-2 hover:decoration-ink/60">hello@hiqfluence.com</a>
+          <Link
+            href="/contact"
+            className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#e3141c] px-8 py-4 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#0b0b0b]"
+          >
+            <span>{action}</span>
+            <ArrowUpRight className="size-4" />
+          </Link>
+          <p className="mt-3 text-[0.76rem] text-[#555555]">
+            Or email{" "}
+            <a
+              href="mailto:hello@hiqfluence.com"
+              className="font-semibold text-[#e3141c] underline underline-offset-4 hover:text-[#0b0b0b]"
+            >
+              hello@hiqfluence.com
+            </a>
           </p>
         </div>
       </div>

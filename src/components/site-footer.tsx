@@ -25,10 +25,12 @@ export function SiteFooter() {
           </a>
         </div>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.82rem] font-medium text-[#555555]">
-          <Link href="/#services" className="hover:text-[#e3141c]">Services</Link>
-          <Link href="/#how-we-work" className="hover:text-[#e3141c]">Process</Link>
-          <Link href="/#faq" className="hover:text-[#e3141c]">FAQs</Link>
-          <Link href="/#contact" className="hover:text-[#e3141c]">Contact</Link>
+          <Link href="/" className="hover:text-[#e3141c]">Home</Link>
+          <Link href="/services" className="hover:text-[#e3141c]">Our Solutions</Link>
+          <Link href="/brands" className="hover:text-[#e3141c]">Brands</Link>
+          <Link href="/creator-animation" className="hover:text-[#e3141c]">Creators</Link>
+          <Link href="/about" className="hover:text-[#e3141c]">About</Link>
+          <Link href="/contact" className="hover:text-[#e3141c]">Contact</Link>
           <Link href="/privacy" className="hover:text-[#e3141c]">Privacy</Link>
           <span className="text-[#0b0b0b]/25">|</span>
           <span>United States &amp; United Kingdom</span>

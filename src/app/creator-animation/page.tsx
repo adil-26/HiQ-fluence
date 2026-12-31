@@ -1,222 +1,186 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CtaBand } from "@/components/cta-band";
 import { ArrowUpRight, Check } from "@/components/icons";
-import { Reveal } from "@/components/reveal";
-import { animationStyles } from "@/lib/content";
+import { CtaBand } from "@/components/cta-band";
+import { NetflixStyleRail } from "@/components/netflix-motion";
+import { PageHero } from "@/components/page-hero";
 
 export const metadata: Metadata = {
-  title: "Creator animation",
+  title: "For Creators — Deals & Animation Studio",
   description:
-    "Custom animation for creators. 12 formats, made to your voiceover. Try two free cuts before you pay.",
+    "Are you a YouTube creator? Partner with HiQfluence for vetted US & UK brand sponsorships and test 2 custom animations free across 12 formats.",
 };
 
-const steps = [
-  { step: "01", title: "Send a clip", body: "A voiceover or a moment from your next upload, plus the style you want." },
-  { step: "02", title: "We make 2 cuts", body: "Two custom cuts timed to your audio — made for your channel, not a template." },
-  { step: "03", title: "You decide", body: "Post them. If you like the result, we’ll quote the next batch. If not, you pay nothing." },
+const creatorSteps = [
+  {
+    step: "01",
+    title: "Onboarding Review",
+    body: "Share your channel or upload a voiceover clip—let us know your niche, goals, and sponsor boundaries.",
+  },
+  {
+    step: "02",
+    title: "Pitches or 2 Free Cuts",
+    body: "We pitch relevant US & UK brands that fit your audience—or animate 2 custom retention scenes free ($0 upfront).",
+  },
+  {
+    step: "03",
+    title: "Deals & 1-Page Briefs",
+    body: "We negotiate fair rates, handle contracts cleanly, and keep talking points sounding natural in your voice.",
+  },
+  {
+    step: "04",
+    title: "Get Paid & Grow",
+    body: "Deliver your video on schedule, receive 50% booking / 50% live upload payouts, and stack higher watch time.",
+  },
 ];
 
-const faqs = [
-  { q: "What do you need from me?", a: "A voiceover/script, where the animation should land, and any style reference. If you’re unsure, we’ll suggest a format." },
-  { q: "How long does it take?", a: "Most test cuts take a few working days after we get the audio. Bigger 3D/frame-by-frame takes longer — we’ll confirm timing first." },
-  { q: "Do I own it?", a: "Yes. Delivered cuts are yours to use in your videos and channel assets as agreed." },
+const creatorFaqs = [
+  {
+    q: "How does the 2 free animations offer work?",
+    a: "Send one voiceover clip or timestamp from an upcoming video and pick any of our 12 formats. We deliver two custom cuts for $0 upfront so you can check the retention lift live before paying anything.",
+  },
+  {
+    q: "Do I also get access to brand sponsorships?",
+    a: "Yes. Creators in our 300+ roster get pitched directly to US & UK consumer tech, hardware, SaaS, ergonomic, and travel gear brands—with non-exclusive representation.",
+  },
+  {
+    q: "How do sponsor payouts work?",
+    a: "Milestone-backed and clear: 50% at creator booking & test-kit shipment, 50% upon live upload and link verification.",
+  },
 ];
 
 export default function CreatorAnimationPage() {
   return (
     <>
-      <section className="grain spotlight relative overflow-hidden bg-ink text-paper">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 grid-lines opacity-[0.14]" />
-        <div className="shell relative grid gap-10 pb-14 pt-10 md:grid-cols-12 md:items-end md:pb-16 md:pt-14">
-          <div className="md:col-span-7">
-            <Reveal>
-              <p className="eyebrow text-lime">For creators</p>
-              <h1 className="display mt-6 max-w-[11ch] text-[clamp(2.8rem,7vw,5.6rem)] text-paper">
-                Animation that keeps people{" "}
-                <span className="serif-accent text-lime">watching.</span>
-              </h1>
-              <p className="mt-6 max-w-[34rem] text-[1rem] leading-relaxed text-paper/68 md:text-[1.1rem]">
-                Custom animation timed to your voiceover — for storytime,
-                explainers, shorts and sponsor moments. Try two free cuts on
-                your next upload before you pay anything.
-              </p>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <Link href="/contact?role=creator" className="btn btn-lime">
-                  <span>Try two free cuts</span>
-                  <ArrowUpRight className="arrow size-4" />
-                </Link>
-                <a href="#how-it-works" className="btn btn-outline">
-                  <span>How it works</span>
-                  <ArrowUpRight className="arrow size-4" />
-                </a>
-              </div>
-              <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[0.74rem] text-paper/50">
-                {["12 formats", "Timed to your voiceover", "16:9 & 9:16", "You own the cuts"].map((item) => (
-                  <span key={item} className="flex items-center gap-2">
-                    <Check className="size-3.5 text-lime" />
-                    {item}
-                  </span>
-                ))}
-              </div>
-            </Reveal>
+      <PageHero
+        eyebrow="For Creators"
+        title={
+          <>
+            Are you a creator?{" "}
+            <span className="text-[#e3141c]">Let’s work together!</span>
+          </>
+        }
+        intro="Two things built specifically for YouTubers: fair US & UK brand sponsorships handled without paperwork chaos, plus custom animation to hold watch time past minute three (first 2 cuts $0)."
+        aside={
+          <div className="w-full overflow-hidden rounded-2xl border border-[#0b0b0b]/15 bg-[#0b0b0b] p-3 text-white md:max-w-sm">
+            <div className="relative aspect-[16/9] overflow-hidden rounded-xl bg-black">
+              <video
+                src="/videos/hiqfluence-launch.mp4"
+                autoPlay
+                loop
+                muted
+                playsInline
+                controls
+                className="h-full w-full object-cover"
+              />
+            </div>
+            <p className="mt-2.5 px-1 text-xs font-medium text-white/80">
+              HiQfluence Studio Reel · First 2 Cuts Free ($0)
+            </p>
           </div>
+        }
+      />
 
-          <div className="md:col-span-5">
-            <Reveal delay={120}>
-              <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] p-6">
-                <p className="text-[0.58rem] font-medium uppercase tracking-[0.16em] text-lime">The free test</p>
-                <p className="mt-3 font-display text-[2.2rem] font-semibold tracking-[-0.04em] text-paper">
-                  2 cuts. <span className="text-lime">$0.</span>
-                </p>
-                <p className="mt-2 max-w-[28ch] text-[0.88rem] leading-relaxed text-paper/60">
-                  Real cuts for your real upload. No deposit, no commitment.
-                </p>
-                <div className="relative mt-5 aspect-[16/10] overflow-hidden rounded-xl border border-white/10 bg-black">
-                  <video
-                    src="/videos/hiqfluence-launch.mp4"
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    controls
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* How it works */}
-      <section id="how-it-works" className="py-16 md:py-20">
+      {/* 4 Creator Steps */}
+      <section className="bg-[#f3f1ec] py-16 text-[#0b0b0b] md:py-20">
         <div className="shell">
-          <Reveal>
-            <p className="eyebrow text-slate">How it works</p>
-            <h2 className="display mt-4 max-w-[14ch] text-[clamp(2rem,4.5vw,3.4rem)]">
-              Simple. <span className="serif-accent text-slate">No fuss.</span>
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-3 text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-[#e3141c]">
+              <span className="h-[2px] w-6 bg-[#e3141c]" />
+              <span>How It Works</span>
+            </div>
+            <h2 className="mt-3 font-display text-[clamp(2.1rem,4.5vw,3.4rem)] uppercase leading-[0.98] tracking-[0.015em] text-[#0b0b0b]">
+              Simple. No fuss.
             </h2>
-          </Reveal>
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
-            {steps.map((item, i) => (
-              <Reveal key={item.step} delay={i * 70}>
-                <div className="h-full rounded-xl border border-ink/10 bg-paper-2/40 p-6">
-                  <span className="font-mono text-[0.68rem] tracking-[0.14em] text-signal">{item.step}</span>
-                  <h3 className="mt-3 font-display text-[1.25rem] font-semibold tracking-[-0.02em] text-ink">{item.title}</h3>
-                  <p className="mt-2 text-[0.88rem] leading-relaxed text-slate">{item.body}</p>
-                </div>
-              </Reveal>
+          </div>
+
+          <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {creatorSteps.map((s) => (
+              <div
+                key={s.step}
+                className="relative rounded-2xl border border-[#0b0b0b]/12 bg-white p-6"
+              >
+                <span className="absolute right-5 top-5 flex size-8 items-center justify-center rounded-full bg-[#e3141c] text-xs font-bold text-white">
+                  {s.step}
+                </span>
+                <h3 className="pr-10 font-display text-[1.4rem] uppercase tracking-[0.02em] text-[#0b0b0b]">
+                  {s.title}
+                </h3>
+                <p className="mt-2.5 text-[0.88rem] leading-relaxed text-[#555555]">{s.body}</p>
+              </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Formats */}
-      <section id="styles" className="border-y border-ink/10 bg-paper-2/50 py-16 md:py-20">
+      {/* 12 Formats Showcase */}
+      <section className="bg-[#0b0b0b] py-16 text-white md:py-22">
         <div className="shell">
-          <Reveal>
-            <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-              <div>
-                <p className="eyebrow text-slate">12 formats</p>
-                <h2 className="display mt-4 max-w-[16ch] text-[clamp(2rem,4.5vw,3.4rem)]">
-                  Pick what fits <span className="serif-accent text-slate">the moment.</span>
-                </h2>
+          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <div>
+              <div className="inline-flex items-center gap-3 text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-[#e3141c]">
+                <span className="h-[2px] w-6 bg-[#e3141c]" />
+                <span>Animation Studio</span>
               </div>
-              <p className="max-w-[30ch] text-[0.88rem] leading-relaxed text-slate">
-                Not sure which one? Send the clip — we’ll suggest the right format.
-              </p>
+              <h2 className="mt-3 font-display text-[clamp(2.1rem,4.6vw,3.6rem)] uppercase leading-[0.98] tracking-[0.015em] text-white">
+                12 formats. <span className="text-[#e3141c]">First 2 cuts $0.</span>
+              </h2>
             </div>
-          </Reveal>
+            <Link
+              href="/contact?role=creator"
+              className="inline-flex items-center gap-2 rounded-full bg-[#e3141c] px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-white hover:text-[#0b0b0b]"
+            >
+              <span>Claim 2 Free Cuts</span>
+              <ArrowUpRight className="size-4" />
+            </Link>
+          </div>
 
-          <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {animationStyles.map((style, i) => (
-              <Reveal key={style.index} delay={(i % 3) * 40}>
-                <div className="flex h-full items-start gap-4 rounded-xl border border-ink/10 bg-paper p-4">
-                  <span className="mt-0.5 font-mono text-[0.62rem] tracking-[0.12em] text-slate/45">{style.index}</span>
-                  <div>
-                    <h3 className="font-display text-[1.02rem] font-semibold tracking-[-0.01em] text-ink">{style.name}</h3>
-                    <p className="mt-1 text-[0.78rem] leading-relaxed text-slate">{style.bestFor}</p>
-                  </div>
-                </div>
-              </Reveal>
+          <div className="mt-8">
+            <NetflixStyleRail />
+          </div>
+
+          <ul className="mt-8 flex flex-wrap gap-x-8 gap-y-2 border-t border-white/15 pt-6 text-xs font-medium text-white/80">
+            {["Timed frame-for-frame to your voiceover", "16:9 & 9:16 masters", "You own delivered cuts", "Non-exclusive creator roster"].map((item) => (
+              <li key={item} className="flex items-center gap-2">
+                <Check className="size-3.5 text-[#e3141c]" />
+                <span>{item}</span>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
       </section>
 
-      {/* Pricing / after test */}
-      <section className="py-16 md:py-20">
-        <div className="shell grid gap-10 md:grid-cols-12 md:items-start">
-          <div className="md:col-span-5">
-            <Reveal>
-              <p className="eyebrow text-slate">After the test</p>
-              <h2 className="display mt-4 max-w-[12ch] text-[clamp(2rem,4.5vw,3.4rem)]">
-                Like it? <span className="serif-accent text-slate">Keep going.</span>
-              </h2>
-              <p className="mt-4 max-w-[36ch] text-[0.92rem] leading-relaxed text-slate">
-                If the free cuts work for your channel, we’ll quote the next ones based on style, length and turnaround. Clear scope before we start.
-              </p>
-            </Reveal>
-          </div>
-          <div className="md:col-span-6 md:col-start-7">
-            <Reveal delay={80}>
-              <div className="rounded-xl border border-ink/10 bg-paper-2/40 p-6">
-                <ul className="space-y-3">
-                  {[
-                    "Per-cut or batch pricing — quoted upfront",
-                    "Revisions included in the scope",
-                    "16:9 and 9:16 formats",
-                    "Pause anytime, no lock-in",
-                  ].map((item) => (
-                    <li key={item} className="flex items-start gap-3 text-[0.88rem] text-ink/80">
-                      <Check className="mt-0.5 size-4 shrink-0 text-signal" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Link href="/contact?role=creator" className="link-mark mt-6 inline-flex text-[0.84rem] font-medium text-ink">
-                  Ask for a quote
-                  <ArrowUpRight className="size-3.5" />
-                </Link>
-              </div>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      {/* FAQ */}
-      <section className="border-t border-ink/10 py-14 md:py-16">
-        <div className="shell grid gap-8 md:grid-cols-12">
-          <div className="md:col-span-4">
-            <Reveal>
-              <p className="eyebrow text-slate">Quick answers</p>
-              <h2 className="display mt-4 text-[clamp(1.8rem,3.5vw,2.8rem)]">
-                Good to <span className="serif-accent text-slate">know.</span>
-              </h2>
-            </Reveal>
-          </div>
-          <div className="md:col-span-7 md:col-start-6">
-            <div className="border-t border-ink/15">
-              {faqs.map((faq) => (
-                <details key={faq.q} className="faq group border-b border-ink/15">
-                  <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-left">
-                    <span className="font-display text-[1.02rem] font-medium tracking-[-0.02em] text-ink">{faq.q}</span>
-                    <span className="mt-1 flex size-6 shrink-0 items-center justify-center rounded-full border border-ink/20 text-[1rem] leading-none text-ink transition-transform duration-300 group-open:rotate-45">+</span>
-                  </summary>
-                  <p className="max-w-[56ch] pb-6 text-[0.9rem] leading-relaxed text-slate">{faq.a}</p>
-                </details>
-              ))}
-            </div>
+      {/* Creator FAQs */}
+      <section className="bg-white py-16 text-[#0b0b0b] md:py-20">
+        <div className="shell mx-auto max-w-4xl">
+          <h2 className="text-center font-display text-[clamp(2rem,4vw,3.2rem)] uppercase tracking-[0.015em] text-[#0b0b0b]">
+            Creator FAQs
+          </h2>
+          <div className="mt-8 divide-y divide-[#0b0b0b]/12 border-y border-[#0b0b0b]/12">
+            {creatorFaqs.map((item) => (
+              <details key={item.q} className="faq py-5">
+                <summary className="flex items-center justify-between gap-4 font-display text-[1.15rem] uppercase tracking-[0.015em] text-[#0b0b0b] hover:text-[#e3141c]">
+                  <span>{item.q}</span>
+                  <span className="faq-plus flex size-7 shrink-0 items-center justify-center rounded-full border border-[#0b0b0b]/20 text-lg leading-none text-[#e3141c] transition-transform duration-200">
+                    +
+                  </span>
+                </summary>
+                <p className="mt-3 text-[0.9rem] leading-relaxed text-[#555555]">{item.a}</p>
+              </details>
+            ))}
           </div>
         </div>
       </section>
 
       <CtaBand
-        eyebrow="For creators"
-        title={<>Want to see it on <span className="serif-accent">your channel?</span></>}
-        text="Send a voiceover or timestamp. We’ll make two free cuts for your next upload."
-        action="Try two free cuts"
+        eyebrow="Zero Risk Trial"
+        title={
+          <>
+            Send one voiceover—get <span className="text-[#e3141c]">2 cuts free.</span>
+          </>
+        }
+        text="Test our animation quality directly in your next upload for $0 upfront, or join our 300+ US & UK creator sponsorship roster."
+        action="Claim 2 Free Cuts"
       />
     </>
   );

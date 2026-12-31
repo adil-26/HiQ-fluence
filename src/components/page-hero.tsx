@@ -12,26 +12,17 @@ export function PageHero({
   aside?: ReactNode;
 }) {
   return (
-    <section className="grain spotlight relative overflow-hidden bg-ink text-paper">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 grid-lines opacity-[0.14]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-24 -top-24 size-[30rem] rounded-full border border-white/[0.06]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-[55%] top-10 size-[18rem] rounded-full border border-lime/10"
-      />
-      <div className="shell relative grid gap-10 pb-14 pt-12 md:grid-cols-12 md:items-end md:pb-20 md:pt-18">
+    <section className="border-b border-[#0b0b0b]/12 bg-white text-[#0b0b0b]">
+      <div className="shell grid gap-10 pb-14 pt-12 md:grid-cols-12 md:items-end md:pb-18 md:pt-16">
         <div className="md:col-span-8">
-          <p className="eyebrow text-lime">{eyebrow}</p>
-          <h1 className="display mt-6 max-w-[16ch] text-[clamp(2.6rem,6.2vw,5.2rem)] text-paper">
+          <div className="inline-flex items-center gap-3 text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-[#e3141c]">
+            <span className="h-[2px] w-7 bg-[#e3141c]" />
+            <span>{eyebrow}</span>
+          </div>
+          <h1 className="mt-5 max-w-[14ch] font-display text-[clamp(2.8rem,6.4vw,5.4rem)] font-normal uppercase leading-[0.95] tracking-[0.01em] text-[#0b0b0b]">
             {title}
           </h1>
-          <p className="mt-6 max-w-[46ch] text-[1.05rem] leading-relaxed text-paper/68">
+          <p className="mt-5 max-w-[46ch] text-[1.02rem] leading-relaxed text-[#555555]">
             {intro}
           </p>
         </div>
@@ -39,10 +30,6 @@ export function PageHero({
           <div className="md:col-span-4 md:justify-self-end">{aside}</div>
         ) : null}
       </div>
-      <div
-        aria-hidden="true"
-        className="h-px w-full bg-gradient-to-r from-transparent via-lime/40 to-transparent"
-      />
     </section>
   );
 }
