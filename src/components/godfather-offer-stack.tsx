@@ -174,7 +174,7 @@ export function GodfatherOfferStack() {
             <p className="text-center font-mono text-[0.66rem] uppercase tracking-[0.14em] text-paper/45">
               {audience === "brand"
                 ? "Limited to 4 new brand sprints per month"
-                : "Direct founder review — Adil Imteyaz & Areeb Faridy"}
+                : "Direct partnerships review — HiQfluence Team"}
             </p>
           </div>
         </div>

@@ -283,7 +283,7 @@ export default function HomePage() {
             </h2>
             <p className="mt-4 max-w-[34ch] text-[0.94rem] leading-relaxed text-[#555555]">
               Tell us what you’re launching—or request 2 free animation cuts for your YouTube
-              channel. Led directly by Adil Imteyaz &amp; Areeb Faridy.
+              channel. Managed end-to-end by one dedicated partnerships desk.
             </p>
 
             <ul className="mt-6 space-y-2.5 text-[0.86rem] text-[#0b0b0b]">
