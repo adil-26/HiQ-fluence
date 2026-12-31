@@ -119,7 +119,7 @@ export function ElkProcessTabs() {
         <div
           role="tablist"
           aria-label="Process perspective"
-          className="mt-7 inline-flex rounded-full border border-[#0b0b0b]/15 bg-white p-1"
+          className="mt-7 inline-flex rounded-full border border-[#0b0b0b]/15 bg-[#f3f1ec] p-1"
         >
           <button
             type="button"
@@ -154,7 +154,7 @@ export function ElkProcessTabs() {
         {cards.map((card) => (
           <li
             key={`${tab}-${card.num}`}
-            className="relative flex flex-col justify-between rounded-2xl border border-[#0b0b0b]/10 bg-white p-6 shadow-[0_14px_34px_-24px_rgba(11,11,11,0.22)]"
+            className="relative flex flex-col justify-between rounded-2xl border border-[#0b0b0b]/10 bg-[#f3f1ec] p-6"
           >
             <div>
               <span className="absolute right-5 top-5 flex size-8 items-center justify-center rounded-full bg-[#e3141c] text-sm font-bold text-white">
