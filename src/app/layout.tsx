@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Anton, Epilogue, Inter, Instrument_Serif, Lora } from "next/font/google";
+import { Anton, Epilogue, Inter, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -28,14 +28,6 @@ const instrument = Instrument_Serif({
   weight: "400",
   style: ["normal", "italic"],
   variable: "--font-instrument",
-  display: "swap",
-});
-
-const lora = Lora({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  style: ["normal", "italic"],
-  variable: "--font-lora",
   display: "swap",
 });
 
@@ -78,7 +70,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${epilogue.variable} ${anton.variable} ${instrument.variable} ${lora.variable}`}
+      className={`${inter.variable} ${epilogue.variable} ${anton.variable} ${instrument.variable}`}
     >
       <body className="min-h-dvh bg-paper text-ink antialiased">
         <a

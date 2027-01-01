@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Check } from "@/components/icons";
+import Link from "next/link";
+import { ArrowUpRight, Check } from "@/components/icons";
 import { CtaBand } from "@/components/cta-band";
 import { PageHero } from "@/components/page-hero";
 import { faqs } from "@/lib/content";
@@ -59,23 +60,25 @@ export default function BrandsPage() {
         eyebrow="Services for Brands"
         title={
           <>
-            Three ways to grow{" "}
-            <span className="font-serif text-[0.82em] font-bold italic lowercase text-[#e3141c]">
-              with us.
-            </span>
+            Three ways to grow <span className="text-[#e3141c]">with us.</span>
           </>
         }
         intro="Start with a 3–5 creator test sprint or scale across US & UK niches. Quoted per creator roster ($0 monthly retainer + flat sprint fee)."
-        sketchSrc="/images/services-sketch.jpg"
-        sketchAlt="Dual-ink sketch of channel vetting loupe and product sample parcel"
         aside={
-          <div>
+          <div className="w-full rounded-2xl border border-[#0b0b0b]/12 bg-[#f3f1ec] p-5 md:max-w-xs">
             <p className="text-[0.66rem] font-bold uppercase tracking-[0.18em] text-[#e3141c]">
               Payment Milestones
             </p>
-            <p className="mt-1 text-xs font-medium text-[#0b0b0b]">
-              50% at creator booking &amp; kit shipment · 50% upon live upload &amp; tracked link check.
+            <p className="mt-2 text-sm font-semibold text-[#0b0b0b]">
+              50% at creator booking &amp; kit shipment · 50% upon live video upload &amp; tracked link check.
             </p>
+            <Link
+              href="/contact"
+              className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-[#e3141c] hover:text-[#0b0b0b]"
+            >
+              <span>Request 48h Shortlist</span>
+              <ArrowUpRight className="size-3.5" />
+            </Link>
           </div>
         }
       />
