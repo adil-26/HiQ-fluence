@@ -96,31 +96,31 @@ export default function ServicesPage() {
         eyebrow="Our Solutions"
         title={
           <>
-            Grow your reach <span className="text-[#e3141c]">with us.</span>
+            Grow your reach{" "}
+            <span className="font-serif text-[0.82em] font-bold italic lowercase text-[#e3141c]">
+              with us.
+            </span>
           </>
         }
         intro="Whether you’re a brand looking for vetted US & UK buyers or a YouTube creator scaling retention and sponsors, choose one solution or run all four end-to-end."
+        sketchSrc="/images/services-sketch.jpg"
+        sketchAlt="Pen-and-ink sketch of magnifying glass inspecting creator analytics and shipping parcel"
         aside={
-          <div className="w-full rounded-2xl border border-[#0b0b0b]/12 bg-[#f3f1ec] p-5 md:max-w-xs">
-            <p className="text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-[#e3141c]">
-              Explore By Role
-            </p>
-            <div className="mt-3 flex flex-col gap-2">
-              <Link
-                href="/brands"
-                className="flex items-center justify-between rounded-xl bg-white px-3.5 py-2.5 text-sm font-semibold text-[#0b0b0b] transition hover:text-[#e3141c]"
-              >
-                <span>For US &amp; UK Brands</span>
-                <ArrowUpRight className="size-4" />
-              </Link>
-              <Link
-                href="/creator-animation"
-                className="flex items-center justify-between rounded-xl bg-white px-3.5 py-2.5 text-sm font-semibold text-[#0b0b0b] transition hover:text-[#e3141c]"
-              >
-                <span>For YouTube Creators</span>
-                <ArrowUpRight className="size-4" />
-              </Link>
-            </div>
+          <div className="flex flex-wrap gap-2">
+            <Link
+              href="/brands"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#0b0b0b]/25 bg-white px-4 py-2 text-xs font-semibold text-[#0b0b0b] transition hover:border-[#e3141c] hover:text-[#e3141c]"
+            >
+              <span>For US &amp; UK Brands</span>
+              <ArrowUpRight className="size-3.5" />
+            </Link>
+            <Link
+              href="/creator-animation"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#0b0b0b]/25 bg-white px-4 py-2 text-xs font-semibold text-[#0b0b0b] transition hover:border-[#e3141c] hover:text-[#e3141c]"
+            >
+              <span>For Creators (2 Free)</span>
+              <ArrowUpRight className="size-3.5" />
+            </Link>
           </div>
         }
       />

@@ -22,25 +22,25 @@ export default function ContactPage() {
         eyebrow="Contact"
         title={
           <>
-            Let’s find the right <span className="text-[#e3141c]">fit.</span>
+            Let’s find the{" "}
+            <span className="font-serif text-[0.82em] font-bold italic lowercase text-[#e3141c]">
+              right fit.
+            </span>
           </>
         }
         intro="A few lines is enough to start. Tell us what you’re building, who it’s for, and whether you need creators or animation. No deck required."
+        sketchSrc="/images/bridge-sketch.jpg"
+        sketchAlt="Fountain pen and compass sketch bridging brands and creators"
         aside={
-          <div className="w-full rounded-2xl border border-[#0b0b0b]/12 bg-[#f3f1ec] p-5 text-[#0b0b0b] md:max-w-xs">
-            <p className="text-[0.66rem] font-semibold uppercase tracking-[0.18em] text-[#e3141c]">
-              Direct email
-            </p>
+          <div className="flex items-center justify-between gap-3">
             <a
               href="mailto:hello@hiqfluence.com"
-              className="mt-2 inline-flex items-center gap-1.5 text-[0.95rem] font-semibold text-[#0b0b0b] hover:text-[#e3141c]"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0b0b0b] hover:text-[#e3141c]"
             >
               hello@hiqfluence.com
               <ArrowUpRight className="size-3.5" />
             </a>
-            <p className="mt-3 text-[0.8rem] leading-relaxed text-[#555555]">
-              We reply within two working days. No newsletter, no automated follow-up sequence.
-            </p>
+            <span className="text-xs text-[#555555]">Reply in 48h</span>
           </div>
         }
       />

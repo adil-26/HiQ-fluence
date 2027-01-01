@@ -57,26 +57,26 @@ export default function CreatorAnimationPage() {
         title={
           <>
             Are you a creator?{" "}
-            <span className="text-[#e3141c]">Let’s work together!</span>
+            <span className="font-serif text-[0.82em] font-bold italic lowercase text-[#e3141c]">
+              let’s work together!
+            </span>
           </>
         }
         intro="Two things built specifically for YouTubers: fair US & UK brand sponsorships handled without paperwork chaos, plus custom animation to hold watch time past minute three (first 2 cuts $0)."
+        sketchSrc="/images/animation-sketch.jpg"
+        sketchAlt="Animator drafting table pen-and-ink sketch with storyboard frames and crimson Bezier motion curves"
         aside={
-          <div className="w-full overflow-hidden rounded-2xl border border-[#0b0b0b]/15 bg-[#0b0b0b] p-3 text-white md:max-w-sm">
-            <div className="relative aspect-[16/9] overflow-hidden rounded-xl bg-black">
-              <video
-                src="/videos/hiqfluence-launch.mp4"
-                autoPlay
-                loop
-                muted
-                playsInline
-                controls
-                className="h-full w-full object-cover"
-              />
-            </div>
-            <p className="mt-2.5 px-1 text-xs font-medium text-white/80">
-              HiQfluence Studio Reel · First 2 Cuts Free ($0)
+          <div className="flex items-center justify-between gap-3">
+            <p className="text-xs font-medium text-[#555555]">
+              12 animated styles · First 2 cuts free ($0 upfront)
             </p>
+            <Link
+              href="/contact?role=creator"
+              className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#e3141c] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#0b0b0b]"
+            >
+              <span>Claim 2 Free</span>
+              <ArrowUpRight className="size-3.5" />
+            </Link>
           </div>
         }
       />

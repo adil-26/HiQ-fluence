@@ -18,21 +18,19 @@ export default function AboutPage() {
         title={
           <>
             Most agencies know one side.{" "}
-            <span className="text-[#e3141c]">We know both.</span>
+            <span className="font-serif text-[0.82em] font-bold italic lowercase text-[#e3141c]">
+              we know both.
+            </span>
           </>
         }
         intro="HiQfluence is a US & UK influencer marketing and creator animation agency. We match brands with YouTubers their customers trust, and handle every deal from first email to final tracking readout."
+        sketchSrc="/images/bridge-sketch.jpg"
+        sketchAlt="Two-column arch bridge sketch with fountain pen and red ink trajectory curve"
         aside={
-          <div className="w-full rounded-2xl border border-[#0b0b0b]/12 bg-[#f3f1ec] p-5 md:max-w-xs">
-            <p className="text-[0.66rem] font-bold uppercase tracking-[0.18em] text-[#e3141c]">
-              Agency Snapshot
-            </p>
-            <div className="mt-3 space-y-2 text-sm text-[#0b0b0b]">
-              <p><strong className="font-semibold">Roster:</strong> 300+ audited creators</p>
-              <p><strong className="font-semibold">Markets:</strong> United States &amp; UK</p>
-              <p><strong className="font-semibold">Turnaround:</strong> 48h curated shortlists</p>
-            </div>
-          </div>
+          <p className="text-xs font-medium text-[#0b0b0b]">
+            <strong className="text-[#e3141c]">300+</strong> vetted creators ·{" "}
+            <strong>US &amp; UK</strong> markets · <strong>48h</strong> shortlists
+          </p>
         }
       />
 
