@@ -4,6 +4,7 @@ import { ArrowUpRight, Check } from "@/components/icons";
 import { CtaBand } from "@/components/cta-band";
 import { NetflixStyleRail } from "@/components/netflix-motion";
 import { PageHero } from "@/components/page-hero";
+import { PortraitVideoCard } from "@/components/portrait-video-card";
 
 export const metadata: Metadata = {
   title: "For Creators — Deals & Animation Studio",
@@ -116,8 +117,8 @@ export default function CreatorAnimationPage() {
       {/* 12 Formats Showcase */}
       <section className="bg-[#0b0b0b] py-16 text-white md:py-22">
         <div className="shell">
-          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-            <div>
+          <div className="grid items-center gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-8">
               <div className="inline-flex items-center gap-3 text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-[#e3141c]">
                 <span className="h-[2px] w-6 bg-[#e3141c]" />
                 <span>Animation Studio</span>
@@ -125,14 +126,25 @@ export default function CreatorAnimationPage() {
               <h2 className="mt-3 font-display text-[clamp(2.1rem,4.6vw,3.6rem)] uppercase leading-[0.98] tracking-[0.015em] text-white">
                 12 formats. <span className="text-[#e3141c]">First 2 cuts $0.</span>
               </h2>
+              <p className="mt-3 max-w-[48ch] text-[0.94rem] leading-relaxed text-white/75">
+                Delivered in both 16:9 widescreen for long-form YouTube and 9:16 portrait for
+                Shorts, Reels, and mobile viewers—timed cleanly to your voiceover.
+              </p>
+              <Link
+                href="/contact?role=creator"
+                className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#e3141c] px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-white hover:text-[#0b0b0b]"
+              >
+                <span>Claim 2 Free Cuts</span>
+                <ArrowUpRight className="size-4" />
+              </Link>
             </div>
-            <Link
-              href="/contact?role=creator"
-              className="inline-flex items-center gap-2 rounded-full bg-[#e3141c] px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-white hover:text-[#0b0b0b]"
-            >
-              <span>Claim 2 Free Cuts</span>
-              <ArrowUpRight className="size-4" />
-            </Link>
+            <div className="lg:col-span-4">
+              <PortraitVideoCard
+                eyebrow="9:16 Portrait Master"
+                caption="HiQfluence Studio Reel · Native 1080×1920 vertical cut"
+                surface="dark"
+              />
+            </div>
           </div>
 
           <div className="mt-8">

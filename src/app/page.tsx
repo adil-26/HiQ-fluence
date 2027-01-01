@@ -13,6 +13,7 @@ import {
 } from "@/components/icons";
 import { ContactForm } from "@/components/contact-form";
 import { ElkProcessTabs } from "@/components/elk-process-tabs";
+import { PortraitVideoCard } from "@/components/portrait-video-card";
 import { faqs } from "@/lib/content";
 
 const whatWeDoRows = [
@@ -364,32 +365,32 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Separate Creator Animation Banner Strip With Red Pen Drafting Sketch */}
-          <div className="mt-12 grid items-center gap-8 rounded-2xl border border-[#0b0b0b]/18 bg-[#f3f1ec] p-6 text-left md:grid-cols-12 md:p-8">
-            <div className="md:col-span-5">
+          {/* Separate Creator Animation Banner Strip With Red Pen Drafting Sketch + 9:16 Portrait Video */}
+          <div className="mt-12 grid items-center gap-8 rounded-2xl border border-[#0b0b0b]/18 bg-[#f3f1ec] p-6 text-left lg:grid-cols-12 lg:p-8">
+            <div className="lg:col-span-4">
               <Image
                 src="/images/animation-sketch.jpg"
                 alt="Dual-ink pen sketch of storyboard frames, clapperboard, and red Bezier animation curves"
                 width={900}
                 height={700}
-                className="h-auto w-full object-contain mix-blend-multiply"
+                className="mx-auto h-auto max-h-[300px] w-full object-contain mix-blend-multiply"
               />
             </div>
-            <div className="md:col-span-7 md:border-l md:border-[#0b0b0b]/18 md:pl-8">
+            <div className="lg:col-span-5 lg:border-l lg:border-[#0b0b0b]/18 lg:pl-8">
               <p className="inline-flex items-center gap-2.5 text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-[#e3141c]">
                 <span className="h-[1.5px] w-5 bg-[#e3141c]" />
                 <span>Separate Division · For YouTubers</span>
               </p>
-              <h3 className="mt-2 font-display text-[clamp(1.8rem,3.6vw,2.9rem)] uppercase leading-[0.98] tracking-[0.015em] text-[#0b0b0b]">
+              <h3 className="mt-2 font-display text-[clamp(1.8rem,3.4vw,2.75rem)] uppercase leading-[0.98] tracking-[0.015em] text-[#0b0b0b]">
                 12 Animation Formats ·{" "}
                 <span className="font-serif text-[0.82em] font-bold italic lowercase text-[#e3141c]">
                   first 2 cuts $0.
                 </span>
               </h3>
-              <p className="mt-3 max-w-[44ch] text-[0.92rem] leading-relaxed text-[#555555]">
+              <p className="mt-3 max-w-[42ch] text-[0.92rem] leading-relaxed text-[#555555]">
                 Separate from brand sponsorships, our studio crafts custom 2D, 3D, Motion Graphics,
-                and Frame-by-Frame scenes timed to your voiceover—test two cuts free on your next
-                upload.
+                and Frame-by-Frame scenes timed to your voiceover—plus 9:16 portrait cuts ready for
+                Shorts and Reels. Test two cuts free on your next upload.
               </p>
               <Link
                 href="/creator-animation"
@@ -398,6 +399,13 @@ export default function HomePage() {
                 <span>Explore Creator Animation Studio</span>
                 <ArrowRight className="size-4" />
               </Link>
+            </div>
+            <div className="lg:col-span-3">
+              <PortraitVideoCard
+                eyebrow="Studio Portrait Cut"
+                caption="HiQfluence 9:16 portrait reel · Sound optional"
+                surface="light"
+              />
             </div>
           </div>
         </div>
