@@ -1,53 +1,143 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
 type PortraitVideoCardProps = {
   src?: string;
-  eyebrow?: string;
-  caption?: string;
-  surface?: "light" | "dark";
+  className?: string;
 };
 
 /**
- * Editorial 9:16 portrait video frame matched to HiQfluence's charcoal & crimson aesthetic.
+ * Borderless 9:16 portrait video player:
+ * - Plays automatically only while scrolled into view (IntersectionObserver)
+ * - No outer card/frame border; subtle edge fade blends cleanly into #0b0b0b
+ * - Minimalist sound toggle bar anchored at the top
  */
 export function PortraitVideoCard({
   src = "/videos/hiqfluence-launch.mp4",
-  eyebrow = "9:16 Portrait Reel · HiQfluence",
-  caption = "Short-form & channel retention preview",
-  surface = "light",
+  className = "",
 }: PortraitVideoCardProps) {
-  const frameClass =
-    surface === "dark"
-      ? "border-white/20 bg-[#141414] shadow-2xl"
-      : "border-[#0b0b0b]/20 bg-[#0b0b0b] shadow-[0_14px_34px_rgba(11,11,11,0.14)]";
+  const containerRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isMuted, setIsMuted] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  useEffect(() => {
+    const node = containerRef.current;
+    const video = videoRef.current;
+    if (!node || !video) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        if (entry.isIntersecting) {
+          video.play().then(
+            () => setIsPlaying(true),
+            () => setIsPlaying(false),
+          );
+        } else {
+          video.pause();
+          setIsPlaying(false);
+        }
+      },
+      { threshold: 0.4 },
+    );
+
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  const toggleSound = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    const nextMuted = !isMuted;
+    video.muted = nextMuted;
+    setIsMuted(nextMuted);
+    if (video.paused) {
+      video.play().then(
+        () => setIsPlaying(true),
+        () => setIsPlaying(false),
+      );
+    }
+  };
+
+  const togglePlay = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.paused) {
+      video.play().then(
+        () => setIsPlaying(true),
+        () => setIsPlaying(false),
+      );
+    } else {
+      video.pause();
+      setIsPlaying(false);
+    }
+  };
 
   return (
-    <div className="mx-auto w-full max-w-[270px]">
-      <div className={`overflow-hidden rounded-[1.5rem] border p-2.5 text-white ${frameClass}`}>
-        <div className="mb-2 flex items-center justify-between px-1.5">
-          <span className="inline-flex items-center gap-1.5 font-mono text-[0.58rem] uppercase tracking-[0.14em] text-white/80">
-            <span className="size-1.5 rounded-full bg-[#e3141c]" />
-            <span>{eyebrow}</span>
-          </span>
-          <span className="font-mono text-[0.55rem] uppercase tracking-[0.14em] text-[#e3141c]">
-            9:16
-          </span>
-        </div>
-
-        <div className="relative aspect-[9/16] w-full overflow-hidden rounded-[1.1rem] bg-black">
-          <video
-            src={src}
-            controls
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            className="h-full w-full object-cover"
+    <div
+      ref={containerRef}
+      className={`relative w-full max-w-[300px] overflow-hidden bg-[#0b0b0b] ${className}`}
+    >
+      {/* Top sound bar */}
+      <button
+        type="button"
+        onClick={toggleSound}
+        aria-label={isMuted ? "Turn sound on" : "Mute sound"}
+        className="absolute inset-x-3 top-3 z-20 flex items-center justify-between rounded-full bg-black/55 px-3.5 py-1.5 text-[0.66rem] font-semibold uppercase tracking-[0.14em] text-white/95 backdrop-blur-md transition hover:bg-[#e3141c]"
+      >
+        <span className="inline-flex items-center gap-2">
+          <span
+            className={`size-1.5 rounded-full ${
+              isPlaying ? "bg-[#e3141c]" : "bg-white/45"
+            }`}
           />
-        </div>
+          <span>{isMuted ? "Sound Off" : "Sound On"}</span>
+        </span>
 
-        <p className="mt-2 px-1 text-center text-[0.72rem] leading-snug text-white/75">
-          {caption}
-        </p>
+        {/* Animated sound level bars */}
+        <span aria-hidden="true" className="flex h-3 items-end gap-[2.5px]">
+          <span
+            className={`w-[2px] rounded-full bg-white transition-all duration-300 ${
+              !isMuted && isPlaying ? "h-2.5 animate-pulse" : "h-1 opacity-60"
+            }`}
+          />
+          <span
+            className={`w-[2px] rounded-full bg-white transition-all duration-200 ${
+              !isMuted && isPlaying ? "h-3 animate-pulse" : "h-1.5 opacity-60"
+            }`}
+          />
+          <span
+            className={`w-[2px] rounded-full bg-white transition-all duration-300 ${
+              !isMuted && isPlaying ? "h-2 animate-pulse" : "h-1 opacity-60"
+            }`}
+          />
+          <span
+            className={`w-[2px] rounded-full bg-white transition-all duration-150 ${
+              !isMuted && isPlaying ? "h-3 animate-pulse" : "h-1.5 opacity-60"
+            }`}
+          />
+        </span>
+      </button>
+
+      {/* Borderless native 9:16 video surface blending seamlessly into #0b0b0b */}
+      <div className="relative aspect-[9/16] w-full bg-[#0b0b0b]">
+        <video
+          ref={videoRef}
+          src={src}
+          muted={isMuted}
+          loop
+          playsInline
+          preload="metadata"
+          onClick={togglePlay}
+          className="block h-full w-full cursor-pointer object-cover"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 shadow-[inset_0_0_26px_12px_#0b0b0b]"
+        />
       </div>
     </div>
   );

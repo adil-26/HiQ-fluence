@@ -117,8 +117,12 @@ export default function CreatorAnimationPage() {
       {/* 12 Formats Showcase */}
       <section className="bg-[#0b0b0b] py-16 text-white md:py-22">
         <div className="shell">
-          <div className="grid items-center gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-8">
+          <div className="grid items-center gap-10 lg:grid-cols-12">
+            <div className="flex justify-start lg:col-span-5">
+              <PortraitVideoCard />
+            </div>
+
+            <div className="lg:col-span-7">
               <div className="inline-flex items-center gap-3 text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-[#e3141c]">
                 <span className="h-[2px] w-6 bg-[#e3141c]" />
                 <span>Animation Studio</span>
@@ -137,13 +141,6 @@ export default function CreatorAnimationPage() {
                 <span>Claim 2 Free Cuts</span>
                 <ArrowUpRight className="size-4" />
               </Link>
-            </div>
-            <div className="lg:col-span-4">
-              <PortraitVideoCard
-                eyebrow="9:16 Portrait Master"
-                caption="HiQfluence Studio Reel · Native 1080×1920 vertical cut"
-                surface="dark"
-              />
             </div>
           </div>
 

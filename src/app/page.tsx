@@ -364,48 +364,40 @@ export default function HomePage() {
               </p>
             </div>
           </div>
+        </div>
+      </section>
 
-          {/* Separate Creator Animation Banner Strip With Red Pen Drafting Sketch + 9:16 Portrait Video */}
-          <div className="mt-12 grid items-center gap-8 rounded-2xl border border-[#0b0b0b]/18 bg-[#f3f1ec] p-6 text-left lg:grid-cols-12 lg:p-8">
-            <div className="lg:col-span-4">
-              <Image
-                src="/images/animation-sketch.jpg"
-                alt="Dual-ink pen sketch of storyboard frames, clapperboard, and red Bezier animation curves"
-                width={900}
-                height={700}
-                className="mx-auto h-auto max-h-[300px] w-full object-contain mix-blend-multiply"
-              />
+      {/* 5B. CREATOR ANIMATION STUDIO REEL — BORDERLESS PORTRAIT VIDEO LEFT, TEXT RIGHT */}
+      <section aria-label="Creator Animation Studio" className="border-b border-[#0b0b0b]/20 bg-[#0b0b0b] py-16 text-white md:py-22">
+        <div className="shell">
+          <div className="grid items-center gap-10 lg:grid-cols-12">
+            <div className="flex justify-start lg:col-span-5">
+              <PortraitVideoCard />
             </div>
-            <div className="lg:col-span-5 lg:border-l lg:border-[#0b0b0b]/18 lg:pl-8">
+
+            <div className="lg:col-span-7">
               <p className="inline-flex items-center gap-2.5 text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-[#e3141c]">
                 <span className="h-[1.5px] w-5 bg-[#e3141c]" />
                 <span>Separate Division · For YouTubers</span>
               </p>
-              <h3 className="mt-2 font-display text-[clamp(1.8rem,3.4vw,2.75rem)] uppercase leading-[0.98] tracking-[0.015em] text-[#0b0b0b]">
+              <h3 className="mt-3 font-display text-[clamp(2rem,4vw,3.3rem)] uppercase leading-[0.96] tracking-[0.015em] text-white">
                 12 Animation Formats ·{" "}
                 <span className="font-serif text-[0.82em] font-bold italic lowercase text-[#e3141c]">
                   first 2 cuts $0.
                 </span>
               </h3>
-              <p className="mt-3 max-w-[42ch] text-[0.92rem] leading-relaxed text-[#555555]">
+              <p className="mt-4 max-w-[48ch] text-[0.95rem] leading-relaxed text-white/75">
                 Separate from brand sponsorships, our studio crafts custom 2D, 3D, Motion Graphics,
-                and Frame-by-Frame scenes timed to your voiceover—plus 9:16 portrait cuts ready for
-                Shorts and Reels. Test two cuts free on your next upload.
+                and Frame-by-Frame scenes timed to your voiceover—including 9:16 portrait cuts built
+                to hold mobile retention. Test two cuts free on your next upload.
               </p>
               <Link
                 href="/creator-animation"
-                className="mt-6 inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#0b0b0b] bg-white px-7 py-3 text-sm font-semibold text-[#0b0b0b] transition hover:border-[#e3141c] hover:bg-[#e3141c] hover:text-white"
+                className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#e3141c] px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-white hover:text-[#0b0b0b]"
               >
                 <span>Explore Creator Animation Studio</span>
                 <ArrowRight className="size-4" />
               </Link>
-            </div>
-            <div className="lg:col-span-3">
-              <PortraitVideoCard
-                eyebrow="Studio Portrait Cut"
-                caption="HiQfluence 9:16 portrait reel · Sound optional"
-                surface="light"
-              />
             </div>
           </div>
         </div>
