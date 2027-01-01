@@ -1,5 +1,16 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Check } from "@/components/icons";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  BriefcaseSketchIcon,
+  CalendarSketchIcon,
+  Check,
+  FolderSketchIcon,
+  HandshakeSketchIcon,
+  HourglassSketchIcon,
+  LayersSketchIcon,
+} from "@/components/icons";
 import { ContactForm } from "@/components/contact-form";
 import { ElkProcessTabs } from "@/components/elk-process-tabs";
 import { faqs } from "@/lib/content";
@@ -77,115 +88,217 @@ function ServiceSvgTile({ kind }: { kind: (typeof whatWeDoRows)[number]["icon"] 
 export default function HomePage() {
   return (
     <>
-      {/* 1. EXACT ELK TALENT SPLIT-OVERLAP HERO + LEFT .elk-what STACK + RIGHT MEDIA STAGE */}
-      <section id="services" className="scroll-mt-20 border-b border-[#0b0b0b]/12 bg-white text-[#0b0b0b]">
-        <div className="shell pb-10 pt-6 md:pb-16 md:pt-10">
-          {/* Desktop overlaps "Partnerships [Black]" on white left over "that perform [White]" on dark right visual */}
-          <div className="relative">
-            <h1 className="relative z-20 font-display text-[clamp(2.9rem,6.8vw,6.1rem)] font-normal leading-[0.95] tracking-[-0.01em] md:pt-4">
-              <span className="text-[#0b0b0b]">Partnerships </span>
-              <span className="block text-[#e3141c] md:inline md:text-white md:drop-shadow-[0_2px_20px_rgba(0,0,0,0.65)]">
-                that perform
-              </span>
+      {/* 1. VINTAGE EDITORIAL SKETCH-GRID POSTER HERO (Matches Uploaded Sketch Layout) */}
+      <section className="grain border-b border-[#0b0b0b]/20 bg-[#f3f1ec] text-[#0b0b0b]">
+        <div className="shell pb-10 pt-8 md:pb-14 md:pt-12">
+          {/* Top Centered Poster Masthead */}
+          <div className="text-center">
+            <h1 className="font-display text-[clamp(3.3rem,10vw,7.4rem)] font-normal uppercase leading-[0.88] tracking-[0.02em] text-[#0b0b0b]">
+              HIQFLUENCE 2027
             </h1>
+            <div className="mt-3 flex items-center justify-center gap-4 text-[0.72rem] font-semibold uppercase tracking-[0.26em] text-[#0b0b0b]/80 sm:text-[0.8rem]">
+              <span className="h-[1px] w-10 bg-[#0b0b0b]/45 sm:w-20" />
+              <span>US &amp; UK CREATOR AGENCY</span>
+              <span className="h-[1px] w-10 bg-[#0b0b0b]/45 sm:w-20" />
+            </div>
+          </div>
 
-            <div className="mt-6 grid gap-8 md:mt-0 md:grid-cols-12 md:items-stretch">
-              {/* Left Column: 4 Crisp .elk-what Rows + Brand CTA on Pure White */}
-              <div className="flex flex-col justify-between md:col-span-5 md:pr-6 md:pt-10">
-                <div className="divide-y divide-[#0b0b0b]/20">
-                  {whatWeDoRows.map((row) => (
-                    <div
-                      key={row.code}
-                      className="group grid grid-cols-[54px_1fr] items-center gap-4 py-4 sm:grid-cols-[64px_1fr] sm:gap-5"
-                    >
-                      <div className="aspect-square w-full overflow-hidden rounded-xl transition-transform duration-300 group-hover:scale-105">
-                        <ServiceSvgTile kind={row.icon} />
-                      </div>
-                      <div>
-                        <h2 className="font-display text-[clamp(1.25rem,1.9vw,1.65rem)] font-normal uppercase leading-[1.06] tracking-[0.02em] text-[#0b0b0b] transition-colors group-hover:text-[#e3141c]">
-                          {row.title}
-                        </h2>
-                        <p className="mt-1 text-[0.84rem] leading-snug text-[#555555]">
-                          {row.sub}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="mt-6 border-t border-[#0b0b0b]/12 pt-5">
-                  <Link
-                    href="/#contact"
-                    className="inline-flex items-center gap-2.5 rounded-full bg-[#e3141c] px-8 py-3.5 text-[0.92rem] font-semibold text-white transition hover:-translate-y-0.5 hover:bg-[#0b0b0b]"
-                  >
-                    <span>Claim 48h Shortlist</span>
-                    <ArrowUpRight className="size-4" />
-                  </Link>
-                  <p className="mt-2.5 text-[0.76rem] text-[#555555]">
-                    Quoted per roster ($0 retainer) · 50% booking &amp; kit shipment / 50% live upload
-                  </p>
-                </div>
+          {/* Middle Two-Column Sketch & Structured Column Grid */}
+          <div className="mt-8 grid gap-8 lg:mt-10 lg:grid-cols-12 lg:gap-0">
+            {/* Left 7 Columns: Editorial Serif Quote + Pen-and-Ink Studio Etching */}
+            <div className="flex flex-col justify-between lg:col-span-7 lg:pr-8">
+              <div>
+                <h2 className="font-serif text-[clamp(2rem,4.6vw,3.35rem)] font-bold leading-[1.06] tracking-[-0.02em] text-[#0b0b0b]">
+                  “A creator with subscribers”
+                </h2>
+                <p className="mt-1 font-serif text-[clamp(1.45rem,3vw,2.2rem)] font-bold leading-[1.15] text-[#e3141c]">
+                  is just a vanity metric.
+                </p>
+                <p className="mt-4 max-w-[36ch] text-[0.95rem] leading-relaxed text-[#555555]">
+                  Partner with US &amp; UK channels built on real proof: last 12 non-Short uploads
+                  audited, 12-month sponsor history, and shortlists ready in 48 hours.
+                </p>
               </div>
 
-              {/* Right Column: Full-Height Dark Visual Showcase Overlapping Below Title */}
-              <div className="md:col-span-7 md:-mt-24">
-                <div className="relative flex h-full min-h-[380px] flex-col justify-between overflow-hidden rounded-2xl bg-[#0b0b0b] shadow-[0_28px_70px_-30px_rgba(11,11,11,0.45)] md:min-h-[540px]">
-                  <video
-                    src="/videos/hiqfluence-launch.mp4"
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    className="h-full w-full object-cover opacity-80"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0b0b0b]/60 via-transparent to-[#0b0b0b]/92"
-                  />
+              {/* Bespoke Ink-Etching Illustration Blended Smoothly Into Cream Paper */}
+              <div className="relative mt-6 overflow-hidden">
+                <Image
+                  src="/images/hero-sketch.jpg"
+                  alt="Pen-and-ink editorial studio sketch of a clock, cinema camera, and waveform monitor"
+                  width={1280}
+                  height={720}
+                  priority
+                  className="h-auto w-full object-contain mix-blend-multiply"
+                />
+              </div>
+            </div>
 
-                  {/* Bottom Embedded Verified Sponsor Card inside the Hero Stage */}
-                  <div className="absolute inset-x-4 bottom-4 z-10 flex flex-col gap-3 rounded-xl border border-white/15 bg-[#0b0b0b]/85 p-4 text-white backdrop-blur-md sm:flex-row sm:items-center sm:justify-between">
-                    <div>
-                      <p className="inline-flex items-center gap-2 font-mono text-[0.62rem] uppercase tracking-[0.15em] text-[#e3141c]">
-                        <span className="elk-pulse-dot inline-block size-2 rounded-full bg-[#e3141c]" />
-                        Verified Partner Proof · CyberGhost × Toasty Bros
-                      </p>
-                      <p className="mt-1 text-sm font-medium text-white">
-                        “BestBuy $350 Laptop” (Dec 6, 2026) — 139,332 views · AI Labs NDA cohort
-                      </p>
-                    </div>
-                    <a
-                      href="https://www.youtube.com/watch?v=27ww5XM10pM"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#e3141c] px-4 py-2 text-xs font-semibold text-white transition hover:bg-white hover:text-[#0b0b0b]"
-                    >
-                      <span>Watch Video</span>
-                      <ArrowUpRight className="size-3.5" />
-                    </a>
+            {/* Right 5 Columns: 3 Clean Hairline-Divided Icon Rows + Bottom Pill Row */}
+            <div className="flex flex-col justify-between lg:col-span-5 lg:border-l lg:border-[#0b0b0b]/20 lg:pl-8">
+              <div className="divide-y divide-[#0b0b0b]/20 border-t border-[#0b0b0b]/20 lg:mt-16">
+                <Link
+                  href="/brands"
+                  className="group flex items-center gap-5 py-6 transition-colors hover:bg-white/45"
+                >
+                  <BriefcaseSketchIcon className="size-10 shrink-0 text-[#0b0b0b] transition-colors group-hover:text-[#e3141c]" />
+                  <div>
+                    <p className="text-[1.06rem] font-bold tracking-[-0.01em] text-[#0b0b0b] group-hover:text-[#e3141c]">
+                      300+ Vetted Creators
+                    </p>
+                    <p className="mt-0.5 text-[0.84rem] text-[#555555] underline decoration-[#0b0b0b]/35 underline-offset-4">
+                      Last 12 non-Short uploads audited
+                    </p>
                   </div>
-                </div>
+                </Link>
+
+                <Link
+                  href="/services"
+                  className="group flex items-center gap-5 py-6 transition-colors hover:bg-white/45"
+                >
+                  <FolderSketchIcon className="size-10 shrink-0 text-[#0b0b0b] transition-colors group-hover:text-[#e3141c]" />
+                  <div>
+                    <p className="text-[1.06rem] font-bold tracking-[-0.01em] text-[#0b0b0b] group-hover:text-[#e3141c]">
+                      Proven Case Studies
+                    </p>
+                    <p className="mt-0.5 text-[0.84rem] text-[#555555]">
+                      CyberGhost × Toasty Bros (139K+ views) &amp; AI Labs
+                    </p>
+                  </div>
+                </Link>
+
+                <Link
+                  href="/creator-animation"
+                  className="group flex items-center gap-5 py-6 transition-colors hover:bg-white/45"
+                >
+                  <HandshakeSketchIcon className="size-10 shrink-0 text-[#0b0b0b] transition-colors group-hover:text-[#e3141c]" />
+                  <div>
+                    <p className="text-[1.06rem] font-bold tracking-[-0.01em] text-[#0b0b0b] group-hover:text-[#e3141c]">
+                      Creator Partnerships &amp; Studio
+                    </p>
+                    <p className="mt-0.5 text-[0.84rem] text-[#555555]">
+                      US &amp; UK brand deals + 12 animation formats (2 free)
+                    </p>
+                  </div>
+                </Link>
               </div>
             </div>
           </div>
 
-          {/* 2. TRUSTED BY MARQUEE STRIP (.elk-b Inside First Pure White Band) */}
-          <div className="mt-12 border-t border-[#0b0b0b]/12 pt-6">
-            <div className="flex flex-col items-center gap-4 md:flex-row md:justify-between">
-              <p className="inline-flex shrink-0 items-center gap-2.5 text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-[#e3141c]">
-                <span className="h-[2px] w-5 bg-[#e3141c]" />
-                <span>Trusted across US &amp; UK niches</span>
+          {/* Bottom Divided Poster Strip (Metadata Left + Outline Action Pill Right) */}
+          <div className="mt-6 grid items-center gap-4 border-t border-[#0b0b0b]/25 pt-5 lg:mt-0 lg:grid-cols-12 lg:gap-0">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[0.82rem] font-medium text-[#0b0b0b] lg:col-span-7 lg:pr-8">
+              <span className="inline-flex items-center gap-2">
+                <CalendarSketchIcon className="size-4 text-[#e3141c]" />
+                <span>48h Shortlist</span>
+              </span>
+              <span aria-hidden="true" className="text-[#0b0b0b]/35">•</span>
+              <span className="inline-flex items-center gap-2">
+                <HourglassSketchIcon className="size-4 text-[#e3141c]" />
+                <span>$0 Retainer</span>
+              </span>
+              <span aria-hidden="true" className="text-[#0b0b0b]/35">•</span>
+              <span className="inline-flex items-center gap-2">
+                <LayersSketchIcon className="size-4 text-[#e3141c]" />
+                <span>2 Tracks (Brands &amp; Creators)</span>
+              </span>
+            </div>
+
+            <div className="lg:col-span-5 lg:border-l lg:border-[#0b0b0b]/20 lg:pl-8">
+              <Link
+                href="/#contact"
+                className="inline-flex w-full items-center justify-center gap-2.5 rounded-full border-[1.5px] border-[#0b0b0b] bg-white px-7 py-3 text-[0.9rem] font-semibold text-[#0b0b0b] transition hover:border-[#e3141c] hover:bg-[#e3141c] hover:text-white"
+              >
+                <span>Claim your 48h shortlist</span>
+                <ArrowRight className="size-4" />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. TRUSTED MARQUEE STRIP (.elk-b Edge-Fade Mask on Pure White) */}
+      <section className="border-b border-[#0b0b0b]/12 bg-white py-5">
+        <div className="shell flex flex-col items-center gap-4 md:flex-row md:justify-between">
+          <p className="inline-flex shrink-0 items-center gap-2.5 text-[0.7rem] font-semibold uppercase tracking-[0.2em] text-[#e3141c]">
+            <span className="h-[2px] w-5 bg-[#e3141c]" />
+            <span>Trusted across US &amp; UK niches</span>
+          </p>
+          <div className="elk-mask-x w-full overflow-hidden md:max-w-4xl" aria-hidden="true">
+            <div className="marquee items-center py-1">
+              {[...trustedEntities, ...trustedEntities].map((item, idx) => (
+                <span
+                  key={`${item}-${idx}`}
+                  className="whitespace-nowrap px-6 font-display text-[1.05rem] tracking-[0.04em] text-[#0b0b0b]/70 transition hover:text-[#e3141c]"
+                >
+                  {item}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. WHAT WE DO (.elk-what Horizontal Rows) + FEATURED SPONSOR PROOF CARD */}
+      <section id="services" className="scroll-mt-20 border-b border-[#0b0b0b]/12 bg-white py-16 text-[#0b0b0b] md:py-22">
+        <div className="shell">
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-7">
+              <p className="inline-flex items-center gap-2.5 text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-[#e3141c]">
+                <span className="h-[2px] w-6 bg-[#e3141c]" />
+                <span>What We Do</span>
               </p>
-              <div className="elk-mask-x w-full overflow-hidden md:max-w-4xl" aria-hidden="true">
-                <div className="marquee items-center py-1">
-                  {[...trustedEntities, ...trustedEntities].map((item, idx) => (
-                    <span
-                      key={`${item}-${idx}`}
-                      className="whitespace-nowrap px-6 font-display text-[1.05rem] tracking-[0.04em] text-[#0b0b0b]/70 transition hover:text-[#e3141c]"
-                    >
-                      {item}
-                    </span>
-                  ))}
+              <h2 className="mt-3 font-display text-[clamp(2.2rem,4.6vw,3.8rem)] font-normal uppercase leading-[0.98] tracking-[0.015em] text-[#0b0b0b]">
+                Partnerships that perform.
+              </h2>
+
+              <div className="mt-8 divide-y divide-[#0b0b0b]/12 border-y border-[#0b0b0b]/12">
+                {whatWeDoRows.map((row) => (
+                  <div
+                    key={row.code}
+                    className="group grid grid-cols-[54px_1fr] items-center gap-4 py-4 sm:grid-cols-[64px_1fr] sm:gap-5"
+                  >
+                    <div className="aspect-square w-full overflow-hidden rounded-xl transition-transform duration-300 group-hover:scale-105">
+                      <ServiceSvgTile kind={row.icon} />
+                    </div>
+                    <div>
+                      <h3 className="font-display text-[clamp(1.25rem,2vw,1.65rem)] font-normal uppercase leading-[1.06] tracking-[0.02em] text-[#0b0b0b] transition-colors group-hover:text-[#e3141c]">
+                        {row.title}
+                      </h3>
+                      <p className="mt-1 text-[0.86rem] leading-snug text-[#555555]">{row.sub}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Right Column: Live Playable CyberGhost × Toasty Bros Showcase */}
+            <div className="lg:col-span-5">
+              <div className="overflow-hidden rounded-2xl border border-[#0b0b0b]/15 bg-[#0b0b0b] p-3 text-white shadow-[0_24px_60px_-28px_rgba(11,11,11,0.38)]">
+                <div className="relative aspect-[16/9] overflow-hidden rounded-xl bg-black">
+                  <iframe
+                    src="https://www.youtube-nocookie.com/embed/27ww5XM10pM?rel=0&modestbranding=1"
+                    title="CyberGhost VPN x Toasty Bros Integration"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                    className="h-full w-full border-0"
+                  />
+                </div>
+                <div className="mt-3 flex items-center justify-between gap-2 px-2 py-1">
+                  <div>
+                    <p className="font-mono text-[0.62rem] uppercase tracking-[0.14em] text-[#e3141c]">
+                      Verified Proof · CyberGhost × Toasty Bros
+                    </p>
+                    <p className="mt-0.5 text-xs text-white/90">
+                      139,332 views (Dec 6, 2026) · AI Labs NDA cohort
+                    </p>
+                  </div>
+                  <Link
+                    href="/brands"
+                    className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#e3141c] px-3.5 py-1.5 text-xs font-semibold text-white transition hover:bg-white hover:text-[#0b0b0b]"
+                  >
+                    <span>All Proof</span>
+                    <ArrowUpRight className="size-3.5" />
+                  </Link>
                 </div>
               </div>
             </div>
@@ -193,14 +306,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. HOW WE WORK (.elk-p On White Canvas With Warm Stone #f3f1ec Cards) */}
+      {/* 4. HOW WE WORK (.elk-p White Surface + #f3f1ec Warm Stone Cards) */}
       <section id="how-we-work" className="scroll-mt-20 border-b border-[#0b0b0b]/12 bg-white py-16 text-[#0b0b0b] md:py-22">
         <div className="shell">
           <ElkProcessTabs />
         </div>
       </section>
 
-      {/* 4. HIQFLUENCE IN NUMBERS (.elk-s Giant Anton Metrics on Pure White) */}
+      {/* 5. HIQFLUENCE IN NUMBERS (.elk-s Giant Anton Stats on Pure White) */}
       <section aria-label="HiQfluence in numbers" className="border-b border-[#0b0b0b]/12 bg-white py-16 text-center text-[#0b0b0b] md:py-22">
         <div className="shell">
           <p className="inline-flex items-center gap-3 text-[0.72rem] font-semibold uppercase tracking-[0.2em] text-[#e3141c]">
@@ -240,7 +353,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5. FAQs (#f3f1ec Warm Stone Section matching elktalent.com Section 2 Light Theme) */}
+      {/* 6. FAQs (#f3f1ec Warm Stone Band) */}
       <section id="faq" className="scroll-mt-20 border-b border-[#0b0b0b]/12 bg-[#f3f1ec] py-16 text-[#0b0b0b] md:py-20">
         <div className="shell mx-auto max-w-4xl">
           <div className="text-center">
@@ -270,7 +383,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 6. CONTACT INTAKE (Pure White Clean Closer) */}
+      {/* 7. CONTACT INTAKE (Pure White Clean Closer) */}
       <section id="contact" className="scroll-mt-20 bg-white py-16 text-[#0b0b0b] md:py-22">
         <div className="shell grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-5">

@@ -13,7 +13,7 @@
 
   --font-sans: var(--font-inter);
   --font-display: var(--font-anton);
-  --font-serif: var(--font-instrument);
+  --font-serif: var(--font-lora), var(--font-instrument), Georgia, serif;
 }
 
 :root {
