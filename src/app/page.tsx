@@ -18,20 +18,20 @@ import { faqs } from "@/lib/content";
 const whatWeDoRows = [
   {
     code: "01",
-    title: "Matching Brands & Creators",
-    sub: "Curated US & UK YouTubers for your product—last 12 uploads audited.",
+    title: "Custom Brand-Deal Research",
+    sub: "Research built around your product using 300+ audited US & UK creators.",
     icon: "match",
   },
   {
     code: "02",
-    title: "Outreach, Kits & Payments",
-    sub: "Pitches, rate negotiation, kit shipping, and 50/50 payment milestones.",
+    title: "Sponsor & Engagement Audits",
+    sub: "Last 12 uploads & 12-month sponsor history checked—zero engagement bait.",
     icon: "rep",
   },
   {
     code: "03",
-    title: "Campaigns That Convert",
-    sub: "Proven with CyberGhost × Toasty Bros (139K+ views) & AI Labs (NDA).",
+    title: "Campaigns & Direct Contacts",
+    sub: "48h shortlist, verified emails & 50/50 payouts—CyberGhost × Toasty Bros & AI Labs.",
     icon: "media",
   },
   {
@@ -93,12 +93,12 @@ export default function HomePage() {
       <section className="grain border-b border-[#0b0b0b]/20 bg-[#f3f1ec] text-[#0b0b0b]">
         <div className="shell pb-10 pt-8 md:pb-14 md:pt-12">
           <div className="text-center">
-            <h1 className="font-display text-[clamp(3.3rem,10vw,7.4rem)] font-normal uppercase leading-[0.88] tracking-[0.02em] text-[#0b0b0b]">
-              HIQFLUENCE 2027
+            <h1 className="font-display text-[clamp(3.1rem,9.5vw,7.1rem)] font-normal uppercase leading-[0.88] tracking-[0.02em] text-[#0b0b0b]">
+              INFLUENCER AGENCY
             </h1>
-            <div className="mt-3 flex items-center justify-center gap-4 text-[0.72rem] font-semibold uppercase tracking-[0.26em] text-[#0b0b0b]/80 sm:text-[0.8rem]">
+            <div className="mt-3 flex items-center justify-center gap-4 text-[0.72rem] font-semibold uppercase tracking-[0.22em] text-[#0b0b0b]/80 sm:text-[0.8rem]">
               <span className="h-[1px] w-10 bg-[#0b0b0b]/45 sm:w-20" />
-              <span>US &amp; UK CREATOR AGENCY</span>
+              <span>HIQFLUENCE · 300+ AUDITED US &amp; UK CREATORS</span>
               <span className="h-[1px] w-10 bg-[#0b0b0b]/45 sm:w-20" />
             </div>
           </div>
@@ -106,15 +106,17 @@ export default function HomePage() {
           <div className="mt-8 grid gap-8 lg:mt-10 lg:grid-cols-12 lg:gap-0">
             <div className="flex flex-col justify-between lg:col-span-7 lg:pr-8">
               <div>
-                <h2 className="font-serif text-[clamp(2rem,4.6vw,3.35rem)] font-bold leading-[1.06] tracking-[-0.02em] text-[#0b0b0b]">
-                  “A creator with subscribers”
+                <h2 className="font-serif text-[clamp(1.95rem,4.3vw,3.15rem)] font-bold leading-[1.06] tracking-[-0.02em] text-[#0b0b0b]">
+                  Sponsor research backed by 300+ creator audits,
                 </h2>
-                <p className="mt-1 font-serif text-[clamp(1.45rem,3vw,2.2rem)] font-bold leading-[1.15] text-[#e3141c]">
-                  is just a vanity metric.
+                <p className="mt-1 font-serif text-[clamp(1.4rem,2.9vw,2.1rem)] font-bold leading-[1.15] text-[#e3141c]">
+                  not just channel names.
                 </p>
-                <p className="mt-4 max-w-[36ch] text-[0.95rem] leading-relaxed text-[#555555]">
-                  Partner with US &amp; UK channels built on real proof: last 12 non-Short uploads
-                  audited, 12-month sponsor history, and shortlists ready in 48 hours.
+                <p className="mt-4 max-w-[42ch] text-[0.95rem] leading-relaxed text-[#555555]">
+                  We don&apos;t just hand you influencer links. For your brand deal, we research
+                  custom US &amp; UK creators and audit their last 12 non-Short uploads, past
+                  12 months of sponsors, and real engagement—filtering out engagement bait
+                  before you spend $1.
                 </p>
               </div>
 
@@ -139,10 +141,10 @@ export default function HomePage() {
                   <BriefcaseSketchIcon className="size-10 shrink-0 text-[#0b0b0b] transition-colors group-hover:text-[#e3141c]" />
                   <div>
                     <p className="text-[1.06rem] font-bold tracking-[-0.01em] text-[#0b0b0b] group-hover:text-[#e3141c]">
-                      300+ Vetted Creators
+                      300+ Audited Creators (418 Verified)
                     </p>
                     <p className="mt-0.5 text-[0.84rem] text-[#555555] underline decoration-[#e3141c]/55 underline-offset-4">
-                      Last 12 non-Short uploads audited
+                      Last 12 non-Short uploads &amp; engagement audited
                     </p>
                   </div>
                 </Link>
@@ -154,10 +156,10 @@ export default function HomePage() {
                   <FolderSketchIcon className="size-10 shrink-0 text-[#0b0b0b] transition-colors group-hover:text-[#e3141c]" />
                   <div>
                     <p className="text-[1.06rem] font-bold tracking-[-0.01em] text-[#0b0b0b] group-hover:text-[#e3141c]">
-                      Proven Case Studies
+                      12-Mo Sponsor &amp; Engagement-Bait Check
                     </p>
                     <p className="mt-0.5 text-[0.84rem] text-[#555555]">
-                      CyberGhost × Toasty Bros (139K+ views) &amp; AI Labs
+                      Past sponsors, renewals &amp; CyberGhost × Toasty Bros (139K+)
                     </p>
                   </div>
                 </Link>
@@ -169,10 +171,10 @@ export default function HomePage() {
                   <HandshakeSketchIcon className="size-10 shrink-0 text-[#0b0b0b] transition-colors group-hover:text-[#e3141c]" />
                   <div>
                     <p className="text-[1.06rem] font-bold tracking-[-0.01em] text-[#0b0b0b] group-hover:text-[#e3141c]">
-                      Creator Partnerships &amp; Studio
+                      Custom Brand-Deal Research &amp; Studio
                     </p>
                     <p className="mt-0.5 text-[0.84rem] text-[#555555]">
-                      US &amp; UK brand deals + 12 animation formats (2 free)
+                      Shortlists matched to your product + 12 animation formats
                     </p>
                   </div>
                 </Link>
@@ -280,7 +282,7 @@ export default function HomePage() {
                   className="mx-auto h-auto max-h-[260px] w-auto object-contain mix-blend-multiply"
                 />
                 <p className="mt-2 border-t border-[#0b0b0b]/15 pt-2.5 text-center font-serif text-sm italic text-[#0b0b0b]/80">
-                  “Hand-audited channels + tracked sample kits before launch.”
+                  “Past 12-mo sponsor audits, zero engagement bait &amp; tracked kits.”
                 </p>
               </div>
 

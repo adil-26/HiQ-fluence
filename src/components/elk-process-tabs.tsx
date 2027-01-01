@@ -8,13 +8,13 @@ const brandSteps = [
   {
     num: "1",
     title: "Discovery & Audit",
-    text: "We align on goals, target ROI, and audit US & UK channels across their last 12 non-Short uploads.",
+    text: "Starting from your brand deal, we audit 300+ US & UK channels across last 12 uploads & 12-mo sponsors—no engagement bait.",
     stage: "audit",
   },
   {
     num: "2",
     title: "Creator Matching",
-    text: "Curated shortlist inside 48 hours—never a marketplace dump. Quoted per roster ($0 monthly retainer).",
+    text: "Custom brand-fit shortlist inside 48 hours with sponsor history & direct contacts—quoted per roster ($0 retainer).",
     stage: "match",
   },
   {
