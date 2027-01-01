@@ -79,14 +79,14 @@ export function PortraitVideoCard({
   return (
     <div
       ref={containerRef}
-      className={`relative w-full max-w-[300px] overflow-hidden bg-[#0b0b0b] ${className}`}
+      className={`relative w-full max-w-[300px] overflow-hidden bg-transparent ${className}`}
     >
       {/* Top sound bar */}
       <button
         type="button"
         onClick={toggleSound}
         aria-label={isMuted ? "Turn sound on" : "Mute sound"}
-        className="absolute inset-x-3 top-3 z-20 flex items-center justify-between rounded-full bg-black/55 px-3.5 py-1.5 text-[0.66rem] font-semibold uppercase tracking-[0.14em] text-white/95 backdrop-blur-md transition hover:bg-[#e3141c]"
+        className="absolute inset-x-3 top-3 z-20 flex items-center justify-between rounded-full bg-[#0b0b0b]/55 px-3.5 py-1.5 text-[0.66rem] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-md transition hover:bg-[#e3141c]"
       >
         <span className="inline-flex items-center gap-2">
           <span
@@ -122,8 +122,8 @@ export function PortraitVideoCard({
         </span>
       </button>
 
-      {/* Borderless native 9:16 video surface blending seamlessly into #0b0b0b */}
-      <div className="relative aspect-[9/16] w-full bg-[#0b0b0b]">
+      {/* Borderless native 9:16 video surface matching page contrast with zero outer frame */}
+      <div className="relative aspect-[9/16] w-full bg-transparent">
         <video
           ref={videoRef}
           src={src}
@@ -133,10 +133,6 @@ export function PortraitVideoCard({
           preload="metadata"
           onClick={togglePlay}
           className="block h-full w-full cursor-pointer object-cover"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 shadow-[inset_0_0_26px_12px_#0b0b0b]"
         />
       </div>
     </div>

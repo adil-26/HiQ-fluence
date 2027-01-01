@@ -367,8 +367,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 5B. CREATOR ANIMATION STUDIO REEL — BORDERLESS PORTRAIT VIDEO LEFT, TEXT RIGHT */}
-      <section aria-label="Creator Animation Studio" className="border-b border-[#0b0b0b]/20 bg-[#0b0b0b] py-16 text-white md:py-22">
+      {/* 5B. CREATOR ANIMATION STUDIO REEL — SAME LIGHT UI CONTRAST, PORTRAIT VIDEO LEFT, TEXT RIGHT */}
+      <section aria-label="Creator Animation Studio" className="border-b border-[#0b0b0b]/20 bg-white py-14 text-left text-[#0b0b0b] md:py-18">
         <div className="shell">
           <div className="grid items-center gap-10 lg:grid-cols-12">
             <div className="flex justify-start lg:col-span-5">
@@ -380,20 +380,20 @@ export default function HomePage() {
                 <span className="h-[1.5px] w-5 bg-[#e3141c]" />
                 <span>Separate Division · For YouTubers</span>
               </p>
-              <h3 className="mt-3 font-display text-[clamp(2rem,4vw,3.3rem)] uppercase leading-[0.96] tracking-[0.015em] text-white">
+              <h3 className="mt-3 font-display text-[clamp(2rem,4vw,3.3rem)] uppercase leading-[0.96] tracking-[0.015em] text-[#0b0b0b]">
                 12 Animation Formats ·{" "}
                 <span className="font-serif text-[0.82em] font-bold italic lowercase text-[#e3141c]">
                   first 2 cuts $0.
                 </span>
               </h3>
-              <p className="mt-4 max-w-[48ch] text-[0.95rem] leading-relaxed text-white/75">
+              <p className="mt-4 max-w-[48ch] text-[0.95rem] leading-relaxed text-[#555555]">
                 Separate from brand sponsorships, our studio crafts custom 2D, 3D, Motion Graphics,
                 and Frame-by-Frame scenes timed to your voiceover—including 9:16 portrait cuts built
                 to hold mobile retention. Test two cuts free on your next upload.
               </p>
               <Link
                 href="/creator-animation"
-                className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#e3141c] px-7 py-3.5 text-sm font-semibold text-white transition hover:bg-white hover:text-[#0b0b0b]"
+                className="mt-7 inline-flex items-center gap-2 rounded-full border-[1.5px] border-[#0b0b0b] bg-[#f3f1ec] px-7 py-3.5 text-sm font-semibold text-[#0b0b0b] transition hover:border-[#e3141c] hover:bg-[#e3141c] hover:text-white"
               >
                 <span>Explore Creator Animation Studio</span>
                 <ArrowRight className="size-4" />
